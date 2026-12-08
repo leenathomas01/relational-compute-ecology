@@ -196,12 +196,12 @@ def summarize(out, ep_rows, res_rows, auc_rows, conds, archs):
         r = sorted([x for x in ep_rows if x["arch"] == arch and x["cond"] == cond and x["type"] == typ], key=lambda x: x["ep"])
         return np.array([x[key] for x in r], float)
     L = ["# G1A Experiment A — summary\n",
-         "Recall and false alarms at thresholds fixed on the tune split (target 2 FA/h per type); "
+         "Recall and false alarms at thresholds fixed on the tune split (target 4 FA/h per type); "
          "matched-FA recall and event AUC from held-out FROC curves (threshold-free). 95 % episode-bootstrap CIs. "
          "Resources per hour of episode time (modeled counts, not energy).\n"]
     for c in conds:
         L.append(f"## {c}\n")
-        L.append("| arch | type | events | recall | FA/h | weak recall | median latency (s) | recall @ held-out 2 FA/h | event AUC |")
+        L.append("| arch | type | events | recall | FA/h | weak recall | median latency (s) | recall @ held-out 4 FA/h | event AUC |")
         L.append("| --- | --- | --- | --- | --- | --- | --- | --- | --- |")
         for typ in TYPES:
             for a in archs:

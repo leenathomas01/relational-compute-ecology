@@ -10,7 +10,7 @@ specified capability under changing conditions?
 * Protocol and falsification criteria: [`PREREGISTRATION.md`](PREREGISTRATION.md) (committed before
   held-out runs)
 * Design notes and cost model: [`docs/DESIGN.md`](docs/DESIGN.md)
-* Results: `results/` (after the runs)
+* Report: [`results/REPORT.md`](results/REPORT.md); verdicts: [`results/CRITERIA.md`](results/CRITERIA.md); frontiers: [`results/E/frontiers.md`](results/E/frontiers.md)
 
 ```
 cd simulations
@@ -21,6 +21,7 @@ python g1a/scripts/run_c.py --out g1a/results/C    # selective memory
 python g1a/scripts/run_d.py --out g1a/results/D    # utility-sensitive recruitment
 python g1a/scripts/run_e.py --root g1a/results     # frontiers and break-even conditions
 python g1a/scripts/criteria.py                     # mechanical verdicts
+python g1a/scripts/plot_g1a.py                     # figure (matplotlib)
 ```
 
 `--quick` runs use only the `test` split (debugging). Every count in this module is a modeled

@@ -1,0 +1,40 @@
+{
+  "A-1": {
+    "ETD vs CSD": "not met",
+    "AHR vs SRB": "not met"
+  },
+  "A-2": {
+    "ETD vs CSD": "relocates cost: front-end compare+state 0 \u2192 2.16e+05/h",
+    "AHR vs SRB": "relocates cost: front-end compare+state +600 %; feature updates +10 %; temporary buffers 124 \u2192 400 values"
+  },
+  "A-3": "fails in 4/6 cells",
+  "A-4": "late_S: holds; switch_B: holds",
+  "A-5": "TPD suffices",
+  "A-6": "no advantage",
+  "B-1": "not met (3/80 cells outside)",
+  "B-2": "met",
+  "B-3": "met",
+  "B-4": "fixed saturates: True; normalized adapts: False",
+  "B-5": {
+    "savings": 50,
+    "desensitized": 6
+  },
+  "B-6": "met",
+  "C-1": "met",
+  "C-2": "different",
+  "C-3": "no detectable protection benefit",
+  "C-4": "self-assessment overstates retention for 4/4 item stores",
+  "C-5": {
+    "multi_trace|lam0.999": "1.00",
+    "multi_trace": "0.91",
+    "multi_trace|lam1.0": "0.75",
+    "event_fifo|lam0.999": "1.00",
+    "event_fifo": "0.78",
+    "event_fifo|lam1.0": "0.62"
+  },
+  "C-6": "retained for 10/10 policies",
+  "D-1": "utility beats the best simple policy at 0/4 prices (not met)",
+  "D-2": "error-magnitude recruitment rejected",
+  "D-3": "2/6 utility settings dominated by a simple policy",
+  "D-4": "utility reduces calls by \u2265 50 % when the specialist degrades at 2/4 prices"
+}

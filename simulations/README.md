@@ -20,6 +20,7 @@ energy. Results — including the negative ones — are in [`results/`](results/
 | `results/` | Outputs of the commands below |
 | [`g11/`](g11/README.md) | G1.1 mechanism-isolation module (representation, residual semantics, gain estimation, anticipation benchmark, recruitment); [report](g11/results/REPORT.md) |
 | [`g12/`](g12/README.md) | G1.2: representation, supervision and learning isolated (matched comparison, rare-event credit assignment, noise-robustness mechanism, selective coupling); [report](g12/results/REPORT.md) |
+| [`g1a/`](g1a/README.md) | G1A: computational avoidance, selective retention and utility-sensitive recruitment (substrate-agnostic; detection architectures with resource ledgers, gate-saturation theory, bounded memory, recruitment, frontiers); [report](g1a/results/REPORT.md) |
 
 ## Reproduce
 

@@ -264,7 +264,7 @@ def summarize(out, rows):
             "auc_new_lag100_P2_first", "auc_new_lag100_P2_second"]
     L = ["# G1A Experiment C — selective memory\n",
          "Event AUC of the online risk model (outcome within 60 s) per cause class; 95 % CIs over streams. Memory budget "
-         "60 stored values except `raw_full_REF` (complete 3000 s history). Learned-parameter storage (RLS weights + P) "
+         "60 stored values except `raw_full_REF` (complete 3000 s history). Learned-parameter storage (association learner: 2 values per feature + 2) "
          "reported separately.\n",
          "| policy | " + " | ".join(c.replace("auc_", "") for c in cols) + " |", "| --- |" + " --- |" * len(cols)]
     for p in pols:

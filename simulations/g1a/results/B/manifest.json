@@ -1,0 +1,42 @@
+{
+  "base": {
+    "C": 2,
+    "sigma": 1.0,
+    "tau": 0.0,
+    "tail": "gauss",
+    "snr": 4.0,
+    "rate": 0.002,
+    "width": 5,
+    "bandwidth": 1,
+    "N": 30,
+    "nonstat": null,
+    "sigma_eval": null
+  },
+  "variations": {
+    "base": "{}",
+    "C1": "{'C': 1}",
+    "C4": "{'C': 4}",
+    "C8": "{'C': 8}",
+    "snr2": "{'snr': 2.0}",
+    "snr3": "{'snr': 3.0}",
+    "snr6": "{'snr': 6.0}",
+    "hold10": "{'N': 10}",
+    "hold100": "{'N': 100}",
+    "corr3": "{'tau': 3.0}",
+    "corr10": "{'tau': 10.0}",
+    "rare": "{'rate': 0.0002}",
+    "frequent": "{'rate': 0.01}",
+    "bw3": "{'bandwidth': 3}",
+    "bw8": "{'bandwidth': 8}",
+    "t3": "{'tail': 't3'}",
+    "nonstat": "{'nonstat': (3000, (0.5, 1.0, 2.0))}",
+    "noise_x2": "{'sigma_eval': 2.0}"
+  },
+  "target_p_det": 0.9,
+  "K_analytic": 400000,
+  "K_stream": 60000,
+  "n_tune": 4,
+  "n_eval": 8,
+  "Ts_for_rates": 0.01,
+  "wall_s": 445.6
+}

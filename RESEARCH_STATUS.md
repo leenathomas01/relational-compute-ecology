@@ -22,7 +22,7 @@ A first reproducible digital toy model of the minimal three-timescale outline is
 
 This ledger does not change the status column above: all evidence comes from a digital toy model
 ([G1](simulations/results/README.md), [G1.1](simulations/g11/results/REPORT.md),
-[G1.2](simulations/g12/results/REPORT.md)), not hardware, and no energy quantity has been measured or
+[G1.2](simulations/g12/results/REPORT.md), [G1A](simulations/g1a/results/REPORT.md)), not hardware, and no energy quantity has been measured or
 estimated. Criterion IDs refer to the [G1.1](simulations/g11/PREREGISTRATION.md) and
 [G1.2](simulations/g12/PREREGISTRATION.md) preregistrations.
 
@@ -74,6 +74,26 @@ H01–H07.
 **Recommendation from G1.2 (preregistered rule):** for this problem class use the simpler
 architecture — fixed feedback + conventional feature bank + RLS/ridge feedforward on an observable
 target. The reservoir is not supported here; other reservoir designs were not tested.
+
+*Addendum (recorded with G1A, results unchanged):* G1.2 criterion A-4 was scored "met for rcb, lres, nres"
+under an interpretation that also counted learners trained on the privileged target. Under the stricter
+observable-supervision reading it is met for lres and nres and **not met for rcb** (best observable
+learner +27 % vs ridge). See [the addendum](simulations/g12/results/ADDENDUM_A4.md).
+
+**Evidence from G1A** (substrate-agnostic: computational avoidance, selective retention and recruitment;
+[report](simulations/g1a/results/REPORT.md), criteria in [the G1A preregistration](simulations/g1a/PREREGISTRATION.md))
+
+| Finding | Related | Criterion / status |
+| --- | --- | --- |
+| A coincidence threshold + persistence detector matches learned multi-timescale detectors at a matched false-alarm rate with roughly 7–24× fewer downstream operations | H01 (narrowed to conventional components) | A-5 met |
+| Event-triggered / conditionally recruited detection at matched quality cuts downstream work by only about a third and moves work to the sensor front end (comparators, baselines, continuous ADC for pre-trigger buffers) | H01, H05 | A-1 not met; A-2 relocation |
+| Activation gates saturate as P(open) = 1 − q^N predicts; noise-normalized thresholds keep the duty cycle only by losing fixed-amplitude events; no threshold policy is selective and sensitive at SNR ≈ 2 | H01 | B-2, B-3 met; B-4 not met for normalization; A-3 fails in 4/6 noisy cells |
+| A 60-value bounded event store matches a complete 18 000-value history for outcome prediction; fading traces are worse than explicit storage; self-assessed usefulness overstates audited retention | H01 | C-1 met; C-2; C-4 |
+| Utility-sensitive recruitment did not beat a confidence-band rule or "never recruit" once its exploration and bookkeeping were charged; recruitment by error magnitude was worst | H02 (indirect), H03 | D-1 not met (0/4 prices); D-2 met |
+
+No G1A result is a physical or energy result. The only benchtop question G1A motivates is whether a sensor-node
+front end (comparator + persistence + send-on-delta) costs less than the downstream work it avoids; the break-even
+ratios are in the report.
 
 ## Claims explicitly rejected
 
