@@ -1,0 +1,133 @@
+# G1B base configuration. Time unit: one observation block. Observations are standardized block statistics
+# (nominal noise SD 1). Every count produced with this configuration is a modeled count, never energy.
+[meta]
+name = "g1b_base"
+base_seed = 20261212          # fresh: G1 ...08, G1.1 ...09, G1.2 ...10, G1A ...11
+sizes = [8, 16, 32, 64]
+base_size = 32
+
+[protocol]
+T = 3000                      # blocks per episode
+n_dev = 8                     # learning / burn-in episodes per deployment (labels never used by deployable archs)
+n_scored = 2                  # scored episodes per deployment
+tune_deployments = 6
+eval_deployments = 12         # base sweep (B, A); E cells use eval_deployments_e
+eval_deployments_e = 8
+fa_target = 10.0              # false alarms per node per 100 000 blocks, per event type (matched-FA operating point)
+min_events = 30               # fewer scorable events in a cell -> "not evaluable"
+
+[graph]
+kind = "geometric"            # geometric | grid | smallworld
+mean_degree = 6.0
+noise_regions = 4             # spatial quadrants sharing common-mode noise
+
+[noise]
+c = 0.1                       # common-mode variance fraction (within a noise region)
+rho = 0.2                     # lag-1 correlation of node noise and of the common mode
+slow_common = false           # true: common mode has rho_slow (slowly varying common-mode error)
+rho_slow = 0.995
+scale = 1.0                   # multiplies all noise (applied after tuning in the saturation condition)
+tail = "gauss"                # gauss | t3
+
+[nuisance]                    # single-node, single-block transients (not events)
+rate = 0.004                  # per node per block
+amp = [2.0, 3.2]
+
+[decoy]                       # trigger-like transients at any node, never consequential
+rate = 0.0003
+amp = [4.6, 5.4]
+
+[dropout]                     # sensor dropouts (missing observations)
+rate = 0.0002                 # starts per node per block
+mean_len = 100
+
+[events.L]                    # local: one node, two blocks
+rate = 0.0003                 # per node per block
+amp = [6.2, 8.0]
+deadline = 8
+radius = 1                    # alarm must be within this many hops of an affected node
+
+[events.CN]                   # coincidence near: centre + two graph neighbours, same block
+rate = 0.0003
+amp = [2.8, 3.6]
+deadline = 5
+radius = 1
+
+[events.CF]                   # coincidence far: hidden partner pairs (>= 3 hops apart), same block
+pairs_per_node = 0.25
+min_hops = 3
+max_hops = 5
+rate = 0.002                  # per pair per block
+amp = [3.0, 3.6]
+deadline = 5
+radius = 1
+
+[events.P]                    # propagating disturbance: a single-node front that moves one hop every 2 blocks
+rate = 0.00015                # per origin node per block
+amp = [2.8, 3.4]
+speed_blocks_per_hop = 2
+steps = 4                     # path of 5 nodes (random walk without revisits)
+deadline = 10
+radius = 1
+
+[events.W]                    # weak diffuse offset over the 2-hop ball of a centre node
+rate = 0.00005
+amp = 0.35
+duration = 100
+hops = 2
+deadline = 80
+radius = 2
+
+[events.X]                    # context-dependent: member trigger is consequential only while its context node is ON
+groups_per_node = 0.125       # each group: one context node + `members` members (hidden, not spatial)
+members = 4
+min_hops = 2
+max_hops = 5
+on_level = 2.0
+mean_on = 150
+mean_off = 300
+rate_on = 0.006               # triggers per member per block while ON
+amp = [4.6, 5.4]
+deadline = 8
+radius = 1
+
+[detect]                      # common score definitions (identical for every architecture)
+theta_learn = 2.5             # exceedance level used to estimate co-activation structure
+trig = 4.0                    # trigger level for context association
+K = 20                        # rolling mean window for W
+level_every = 10              # the level mean is considered for sending every 10 blocks (send-on-delta)
+Kc = 5                        # context-state window
+ctx_on = 1.5                  # context state hysteresis (on / off levels of the Kc mean)
+ctx_off = 0.5
+lift_pair = 4.0               # structure learning: co-exceedance lift for a long-range pair (>= 3 hops)
+min_pair = 6
+lift_ctx = 1.5
+min_pon = 0.1                 # a context source must be ON at least this fraction of the time
+cap = 3.6                     # coincidence scores (CN, P, CF) clip each value at cap
+x_band = 5.8                  # X scores ignore transients above this (L-sized), a fixed band
+min_trig = 8
+refractory = 6                # blocks between alarms of one type at one location
+dedup_hops = 2
+dedup_blocks = 3
+
+[comm]
+latency = 0.25                # blocks per hop
+header = 3                    # metadata values per transmission: source id, observation time, channel/type id
+flood_extra = 2               # sequence number + TTL
+route_extra = 1               # destination id for routed unicast
+bandwidth = 0                 # 0 = unlimited; else values (payload + metadata) per node per block before loss
+budget = 0                    # 0 = unlimited; else originated messages per node per 100 blocks
+route_repair = 20             # blocks to repair routes after a node failure
+
+[arch]                        # hyperparameter grids (<= 12 settings each); tuned at base_size on tune deployments
+theta_s = [1.8, 2.1, 2.4]     # send-on-threshold level for exceedance messages
+delta = 0.2                   # send-on-delta of the rolling K-mean (fixed, not tuned)
+dmp_h = [2, 3]
+hier_clusters = [0.125, 0.25] # clusters per node
+adapt_eps = [0.1, 0.3]        # exploration probability per exceedance / per trigger query
+adapt_h = [3, 5]              # exploration flood TTL
+adapt_max_links = 3
+adapt_lift_drop = 3.0
+adapt_silent = 500
+cdir_replan = 1000            # blocks between central re-plans during scored episodes
+cdir_sample = 0.2             # fraction of exceedances reported to the directory for re-planning
