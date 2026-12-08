@@ -21,6 +21,7 @@ energy. Results — including the negative ones — are in [`results/`](results/
 | [`g11/`](g11/README.md) | G1.1 mechanism-isolation module (representation, residual semantics, gain estimation, anticipation benchmark, recruitment); [report](g11/results/REPORT.md) |
 | [`g12/`](g12/README.md) | G1.2: representation, supervision and learning isolated (matched comparison, rare-event credit assignment, noise-robustness mechanism, selective coupling); [report](g12/results/REPORT.md) |
 | [`g1a/`](g1a/README.md) | G1A: computational avoidance, selective retention and utility-sensitive recruitment (substrate-agnostic; detection architectures with resource ledgers, gate-saturation theory, bounded memory, recruitment, frontiers); [report](g1a/results/REPORT.md) |
+| [`g1b/`](g1b/README.md) | G1B: emergent coordination, information locality and adaptive computational topology (networks of 8–64 simple nodes; information map with analytical bounds, seven coordination architectures incl. locally adaptive links vs a central directory, specialization and removal, recruitment vs observation, scaling and failure); [report](g1b/results/REPORT.md) |
 
 ## Reproduce
 

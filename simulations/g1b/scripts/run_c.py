@@ -133,7 +133,9 @@ def c2_job(args):
             continue
         ep = Episode(D, e_id, cfg, dict(node_fail=1.0 / N, fail_nodes=[i], fail_at=0))
         det, al, tr, _, _ = _events_detected(name, prm, st, ep, thr, cfg, seed=d * 131 + e_id)
-        not_i = np.array([i not in e["nodes"] for e in base.events], bool)
+        # an X event also requires its context source as a sensor (fix after the held-out run: the first run
+        # counted context-source ablations as coordination losses; see the report's deviations)
+        not_i = np.array([i not in e["nodes"] and e.get("ctx") != i for e in base.events], bool)
         types = np.array([e["type"] for e in base.events])
         row = dict(arch=name, dep=d, node=i, base_det=int(det0.sum()), base_det_noti=int(det0[not_i].sum()),
                    d_all=int(det.sum() - det0.sum()), d_noti=int(det[not_i].sum() - det0[not_i].sum()))

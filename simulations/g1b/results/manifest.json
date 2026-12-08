@@ -1,0 +1,30 @@
+{
+ "preregistration_commit": "81e35e8",
+ "base_seed": 20261212,
+ "python": "3.13.18",
+ "numpy": "2.5.3",
+ "scipy": "1.18.1",
+ "platform": "Linux-6.18.44-fc-v1362-x86_64-with-glibc2.39",
+ "processes": 2,
+ "commands": [
+  "python g1b/scripts/run_tune.py --out g1b/results/tune",
+  "python g1b/scripts/run_d.py --out g1b/results/D",
+  "python g1b/scripts/run_ab.py --tune g1b/results/tune --out g1b/results",
+  "python g1b/scripts/run_c.py --tune g1b/results/tune --out g1b/results/C",
+  "python g1b/scripts/run_e.py --tune g1b/results/tune --out g1b/results/E",
+  "python g1b/scripts/criteria.py --root g1b/results",
+  "post-run: run_c.py re-run after the context-source fix (see REPORT deviations)",
+  "post-run: python g1b/scripts/bounds_conditions.py",
+  "post-run, exploratory: python g1b/scripts/explore_adapt_burnin.py",
+  "python g1b/scripts/plot_g1b.py --root g1b/results"
+ ],
+ "wall_clock_seconds": {
+  "tune": 334,
+  "D": 180,
+  "AB": 317,
+  "C": 102,
+  "E": 565,
+  "C_rerun": "similar to C"
+ },
+ "note": "Modeled counts only; no energy."
+}

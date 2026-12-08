@@ -22,7 +22,7 @@ A first reproducible digital toy model of the minimal three-timescale outline is
 
 This ledger does not change the status column above: all evidence comes from a digital toy model
 ([G1](simulations/results/README.md), [G1.1](simulations/g11/results/REPORT.md),
-[G1.2](simulations/g12/results/REPORT.md), [G1A](simulations/g1a/results/REPORT.md)), not hardware, and no energy quantity has been measured or
+[G1.2](simulations/g12/results/REPORT.md), [G1A](simulations/g1a/results/REPORT.md), [G1B](simulations/g1b/results/REPORT.md)), not hardware, and no energy quantity has been measured or
 estimated. Criterion IDs refer to the [G1.1](simulations/g11/PREREGISTRATION.md) and
 [G1.2](simulations/g12/PREREGISTRATION.md) preregistrations.
 
@@ -94,6 +94,26 @@ learner +27 % vs ridge). See [the addendum](simulations/g12/results/ADDENDUM_A4.
 No G1A result is a physical or energy result. The only benchtop question G1A motivates is whether a sensor-node
 front end (comparator + persistence + send-on-delta) costs less than the downstream work it avoids; the break-even
 ratios are in the report.
+
+**Evidence from G1B** (distributed coordination across networks of 8–64 simple nodes; substrate-agnostic;
+[report](simulations/g1b/results/REPORT.md), criteria in [the G1B preregistration](simulations/g1b/PREREGISTRATION.md))
+
+| Finding | Related | Criterion / status |
+| --- | --- | --- |
+| Nodes can discover hidden long-range partner and context relations from local coincidence statistics alone (no labels, no global instructions), but after 8 development episodes they had found about half of them (60/128 pair links, context for 42/128 members) where a central directory found nearly all | H01 (organization), H07 | descriptive (C) |
+| Locally adaptive topology does not beat fixed local processing, the fixed hierarchy, centralized event-triggered processing, continuous collection or a centrally planned directory once all transmissions are counted; it beats only conventional flooding (equal recall at 15 % of the traffic) | H01, H07 | B-1, B-2 not met |
+| Recommended for this problem class: fixed 1-hop processing plus centrally planned long-range links (directory): macro recall 0.69 at 2.8 transmissions/block and 62 per correct detection at N = 32, lowest cost per correct detection at every size | H07 | B-3 |
+| No task was coordination-limited under the best deployable scheme: central collection reached full-information recall on every event type; coordination limits appeared only for particular schemes, and ADAPT's deficit was missing links (data never arrived), not processing | H01 | A-2, A-3 |
+| A slowly varying regional common mode makes a weak diffuse signal observation-limited (bound 1.00 → 0.006); no coordination scheme can recover it | — | A-1 under common_mode |
+| Specialization followed sensor access, not interaction: provider roles moved with the hidden structure when it was re-drawn on the same network, and position explained almost nothing; the history-dependent part was incomplete discovery | H01 | C-1 not met (after a post-run analysis fix, disclosed), C-2 met |
+| ADAPT was not more robust in any of 12 failure conditions and did not reorganize better than the directory after node removal; its event-triggered traffic grew 4.2× under a noise shift (others 2.2–2.6×) | H07 | E-2, C-4, E-4 |
+| Requesting a new independent observation helps when re-processing does not (and vice versa), but with the bottleneck class hidden no deployable routing policy beat "decide or abstain on cheap evidence"; recruiting more processing by default was worse at every price | H02 (indirect), H03 | D-1 met (construction), D-2 not met, D-3 met |
+| Local decision-making keeps detections in time when the sink is unreachable or slow (partition: 0.63 detected locally vs 0.54 delivered for the directory); centralized schemes have no such fallback | H07 | E-5, descriptive |
+| Headers, timestamps and channel identifiers were 70–83 % of all transmitted values | — | B-5 audit |
+
+No G1B result is a physical or energy result. G1B motivates no benchtop test of adaptive topology; it supports
+treating long-range coordination as a planning problem for conventional infrastructure (a directory or central
+event-triggered processing) with local decisions kept at the nodes for availability.
 
 ## Claims explicitly rejected
 

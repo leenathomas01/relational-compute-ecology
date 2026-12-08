@@ -1,0 +1,86 @@
+{
+ "CC": {
+  "setting": 0,
+  "prm": {
+   "theta_s": 1.8
+  },
+  "macro": 0.7014166418604116,
+  "tx_per_block": 31.0
+ },
+ "CET": {
+  "setting": 1,
+  "prm": {
+   "theta_s": 2.1
+  },
+  "macro": 0.7086568635163596,
+  "tx_per_block": 5.912361111111111
+ },
+ "FLN": {
+  "setting": 2,
+  "prm": {
+   "theta_s": 2.4
+  },
+  "macro": 0.4956728771896557,
+  "tx_per_block": 2.4251944444444447
+ },
+ "DMP": {
+  "setting": 5,
+  "prm": {
+   "theta_s": 2.4,
+   "h": 3
+  },
+  "macro": 0.6132081188783381,
+  "tx_per_block": 32.20777777777778
+ },
+ "HIER": {
+  "setting": 4,
+  "prm": {
+   "theta_s": 2.4,
+   "k": 0.125
+  },
+  "macro": 0.5564596432841203,
+  "tx_per_block": 3.6739444444444445
+ },
+ "CDIR": {
+  "setting": 2,
+  "prm": {
+   "theta_s": 2.4
+  },
+  "macro": 0.6829211169417279,
+  "tx_per_block": 2.7824453125
+ },
+ "ADAPT": {
+  "setting": 9,
+  "prm": {
+   "theta_s": 2.4,
+   "eps": 0.1,
+   "h": 5
+  },
+  "macro": 0.6339380569085912,
+  "tx_per_block": 4.902916666666667
+ },
+ "REF_S": {
+  "setting": 0,
+  "prm": {
+   "theta_s": 1.8
+  },
+  "macro": 0.7063665803024038,
+  "tx_per_block": 0.0
+ },
+ "REF_L": {
+  "setting": 0,
+  "prm": {
+   "theta_s": 1.8
+  },
+  "macro": 0.7046013552362079,
+  "tx_per_block": 0.0
+ },
+ "LOCAL0": {
+  "setting": 0,
+  "prm": {
+   "theta_s": 1.8
+  },
+  "macro": 0.2607241813878533,
+  "tx_per_block": 0.05188888888888889
+ }
+}

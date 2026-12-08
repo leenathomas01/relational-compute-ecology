@@ -10,7 +10,7 @@ information access, communication and coordination costs are counted?
 
 * Protocol and falsification criteria: [`PREREGISTRATION.md`](PREREGISTRATION.md) (committed before held-out runs)
 * Design notes: [`docs/DESIGN.md`](docs/DESIGN.md)
-* Results: `results/` (report and verdicts are added with the results commit)
+* Report: [`results/REPORT.md`](results/REPORT.md); verdicts: [`results/CRITERIA.md`](results/CRITERIA.md); exploratory: [`results/exploratory/`](results/exploratory/README.md)
 
 ```
 cd simulations
@@ -21,6 +21,9 @@ python g1b/scripts/run_c.py    --out g1b/results/C    # specialization, ablation
 python g1b/scripts/run_d.py    --out g1b/results/D    # recruitment vs observation
 python g1b/scripts/run_e.py    --out g1b/results/E    # scaling and failure conditions
 python g1b/scripts/criteria.py                        # mechanical verdicts (committed with the preregistration)
+python g1b/scripts/bounds_conditions.py               # A-1 bounds under correlated / common-mode noise (added post run)
+python g1b/scripts/plot_g1b.py                        # figure (matplotlib)
+python g1b/scripts/explore_adapt_burnin.py            # exploratory: ADAPT/CDIR vs development length
 ```
 
 `--quick` runs use only the `test` split (debugging). `G1B_PROCS` sets the number of worker processes.
