@@ -21,9 +21,10 @@ A first reproducible digital toy model of the minimal three-timescale outline is
 ## Evidence ledger from the numerical models (added 2026-12-08)
 
 This ledger does not change the status column above: all evidence comes from a digital toy model
-([G1](simulations/results/README.md), [G1.1](simulations/g11/results/REPORT.md)), not hardware,
-and no energy quantity has been measured or estimated. Criterion IDs refer to
-[the G1.1 preregistration](simulations/g11/PREREGISTRATION.md).
+([G1](simulations/results/README.md), [G1.1](simulations/g11/results/REPORT.md),
+[G1.2](simulations/g12/results/REPORT.md)), not hardware, and no energy quantity has been measured or
+estimated. Criterion IDs refer to the [G1.1](simulations/g11/PREREGISTRATION.md) and
+[G1.2](simulations/g12/PREREGISTRATION.md) preregistrations.
 
 **Negative evidence from G1** (for that specific implementation)
 
@@ -51,6 +52,28 @@ H01–H07.
 | Gain-estimation noise accounts for about a quarter of RCE's stationary error; safety policies mitigate it but do not solve the polarity-detection trade-off for any controller | — | C-1 met for RCE; C-2 not met |
 | Medium/slow regions are functionally almost unused by the G1-tuned readout (removal ≤ +2.7 % RMS); activation-gated recruitment works mechanically but saves little | H01 | E-2 met; E-1 not met |
 | A surprise-gated bypass preserves open-loop cue information while transmitting on 9.5 % of samples | H01 | Descriptive (open loop only) |
+
+**Negative evidence from G1.2** (representation, supervision and learning isolated; matched structure, access, supervision and exposure)
+
+| Claim (as implemented) | Related | Evidence |
+| --- | --- | --- |
+| Recurrent physical-style reservoirs (G1 equations, linear or tanh) give independent representational utility over conventional causal feature banks for anticipatory feedforward | H01 | A-1 not met: thresholded raised-cosine bank pulse error 0.024 vs 0.063–0.068 (+157 % to +176 %), also with privileged supervision and 3× privileged re-tuning (exploratory); conventional bank learns faster and retains better on rare-event streams in every condition (B-2) |
+| Reservoir noise robustness is a property of reservoir dynamics | H01 | Replicates vs linear banks (C-0 met), but is explained by an input-side static nonlinearity (tanh units without recurrence match; recurrence and fatigue ≈ 0) and is exceeded by a thresholded conventional bank (C-1, C-2) |
+| A learned surprise predictor justifies its cost as a coupling gate | H01 | D-2 not met: same performance as a 4-operation threshold detector; all fixed gates open ≥ 99.9 % at cue noise 0.2 |
+| Selective coupling into reservoir slow units has a reservoir-specific benefit | H01 | D-3: a raised-cosine bank fed by the identical gated stream is better in every condition (−3 % to −61 % pulse error) |
+
+**Narrowed or supported by G1.2**
+
+| Finding | Related | Criterion / status |
+| --- | --- | --- |
+| The G1.1 online/offline anticipation gap (0.03 vs 0.63) came from learning structure (integrated readout learning from its own error → separate feedforward branch learning from the closed-loop error) and algorithm (filtered-x → RLS), not from the supervision target | H02 (indirect) | A-5 descriptive; A-3 met for 6/6 (observable delayed target within 5 % of privileged) |
+| Observable, delayed supervision suffices; RLS matches offline ridge for reservoirs and, on streams, for conventional banks; filtered-x/NLMS lag | — | A-3, A-4 [interp], B-1 met |
+| Unlearning of a misleading cue vs retention across quiet periods is a trade-off set by forgetting, independent of representation | — | B-4, B-5 |
+| Event-triggered transmission (threshold gate, ~8 % of samples) loses ≤ 10 % at low noise, but needs noise-adaptive thresholds; it works as well with a conventional bank | H01 | D-1 met in 2/12 cells; descriptive |
+
+**Recommendation from G1.2 (preregistered rule):** for this problem class use the simpler
+architecture — fixed feedback + conventional feature bank + RLS/ridge feedforward on an observable
+target. The reservoir is not supported here; other reservoir designs were not tested.
 
 ## Claims explicitly rejected
 

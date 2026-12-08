@@ -1,0 +1,67 @@
+{
+  "duration": 240.0,
+  "n_streams": 8,
+  "n_generalization": 5,
+  "split": "eval",
+  "offset": 1000,
+  "conditions": {
+    "base": {},
+    "delay_0.25": {
+      "cue_lead": 0.25
+    },
+    "delay_0.8": {
+      "cue_lead": 0.8
+    },
+    "delay_1.5": {
+      "cue_lead": 1.5
+    },
+    "sparse_6s": {
+      "min_gap": 6.0,
+      "rate": 0.2
+    },
+    "sparse_15s": {
+      "min_gap": 15.0,
+      "rate": 0.1
+    },
+    "amp_variable": {
+      "amp": [
+        0.1,
+        0.9
+      ]
+    },
+    "noisy_cue": {
+      "cue_noise_std": 0.2
+    },
+    "incomplete_cue": {
+      "dropout": 0.3
+    },
+    "misleading": {
+      "switch_t": 160.0
+    },
+    "quiet_gap": {
+      "quiet": [
+        100.0,
+        180.0
+      ]
+    }
+  },
+  "reps": [
+    [
+      "rcb",
+      null
+    ],
+    [
+      "nres",
+      7
+    ],
+    [
+      "nres",
+      101
+    ],
+    [
+      "nres",
+      202
+    ]
+  ],
+  "wall_s": 1298.3
+}

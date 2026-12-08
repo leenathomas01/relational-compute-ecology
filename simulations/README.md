@@ -19,6 +19,7 @@ energy. Results — including the negative ones — are in [`results/`](results/
 | `tests/` | Automated tests (pytest) |
 | `results/` | Outputs of the commands below |
 | [`g11/`](g11/README.md) | G1.1 mechanism-isolation module (representation, residual semantics, gain estimation, anticipation benchmark, recruitment); [report](g11/results/REPORT.md) |
+| [`g12/`](g12/README.md) | G1.2: representation, supervision and learning isolated (matched comparison, rare-event credit assignment, noise-robustness mechanism, selective coupling); [report](g12/results/REPORT.md) |
 
 ## Reproduce
 

@@ -153,4 +153,5 @@ def run_cascade(net, s_n, o_n, cfg, defn, rce_p, mu_scale=1.0, H=30, record=True
         R1[:, k], R2[:, k] = r1, r2
         res.drive = rce_p["in_scale"] * (sk[:, None] * bF + r1[:, None] * bM + r2[:, None] * bS) + net.bias
         res.advance(Ts, m)
+    # NOTE (G1.2 audit, see results/ERRATUM.md): final-state max |x|, not the trajectory maximum.
     return Z, R1, R2, float(np.abs(res.x).max())

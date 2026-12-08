@@ -1,0 +1,22 @@
+{
+  "splits": {
+    "tr": "dev",
+    "va": "tune",
+    "te": "eval"
+  },
+  "noises": [
+    0.05,
+    0.2,
+    0.5
+  ],
+  "network_seeds": [
+    7,
+    101,
+    202,
+    303,
+    404
+  ],
+  "n_candidates": 12,
+  "base_seed": 20261210,
+  "wall_s": 1181.6
+}

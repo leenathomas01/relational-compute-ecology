@@ -122,6 +122,8 @@ def reservoir_states(net: Network, cue_in: np.ndarray, cfg: dict, in_scale, coup
             gate_open += bp
         res.drive = in_scale[:, None] * (c @ Bc + bp[:, None] * (c @ Bbp)) + net.bias
         res.advance(Ts, m)
+    # NOTE (G1.2 audit, see results/ERRATUM.md): "max_abs_x" is max |x| of the FINAL state only, not the
+    # maximum over the trajectory. Kept unchanged so that the committed G1.1 results stay reproducible.
     return Z, {"bypass_open_frac": gate_open / K, "max_abs_x": float(np.abs(res.x).max())}
 
 

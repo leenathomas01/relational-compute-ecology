@@ -1,0 +1,58 @@
+{
+  "conditions": {
+    "unit_cue_s0.05": {
+      "cue_noise_std": 0.05
+    },
+    "weak_cue_s0.05": {
+      "cue_noise_std": 0.05,
+      "weak": [
+        0.15,
+        1.0
+      ]
+    },
+    "unit_cue_s0.2": {
+      "cue_noise_std": 0.2
+    },
+    "weak_cue_s0.2": {
+      "cue_noise_std": 0.2,
+      "weak": [
+        0.15,
+        1.0
+      ]
+    }
+  },
+  "constants": {
+    "theta": 0.3,
+    "hold": 0.3,
+    "delta": 0.3,
+    "heartbeat": 0.5,
+    "surprise": 0.3
+  },
+  "n": {
+    "dev": 20,
+    "val": 10,
+    "eval": 20
+  },
+  "splits": {
+    "dev": [
+      "dev",
+      3000
+    ],
+    "val": [
+      "tune",
+      3000
+    ],
+    "eval": [
+      "eval",
+      3000
+    ]
+  },
+  "network_seeds": [
+    7,
+    101,
+    202,
+    303,
+    404
+  ],
+  "wall_s": 320.0
+}

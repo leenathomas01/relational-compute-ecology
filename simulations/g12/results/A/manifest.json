@@ -1,0 +1,31 @@
+{
+  "best_conventional_by_validation": "trb",
+  "splits": {
+    "dev": [
+      "dev",
+      0
+    ],
+    "val": [
+      "tune",
+      0
+    ],
+    "eval": [
+      "eval",
+      0
+    ]
+  },
+  "n": {
+    "dev": 20,
+    "val": 10,
+    "eval": 100
+  },
+  "network_seeds": [
+    7,
+    101,
+    202,
+    303,
+    404
+  ],
+  "base_seed": 20261210,
+  "wall_s": 424.6
+}

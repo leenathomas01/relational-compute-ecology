@@ -10,7 +10,7 @@
 | G5 | Transfer, shadow and incorporation extensions | Retention after disconnection, calibrated predictions, net benefit |
 | G6 | Scaling and workload inventory | Evidence of reduced infrastructure demand, not just relocated load |
 
-G1 progress (2026-12-08): a reproducible toy model with convergence checks, matched comparators and automated tests exists in [simulations/](simulations/README.md). Its first results do not meet the outline's decision rule (see [results](simulations/results/README.md)); G1 remains open. A G1.1 mechanism-isolation study ([report](simulations/g11/results/REPORT.md)) localizes the failure mainly to cue routing and online readout learning.
+G1 progress (2026-12-08): a reproducible toy model with convergence checks, matched comparators and automated tests exists in [simulations/](simulations/README.md). Its first results do not meet the outline's decision rule (see [results](simulations/results/README.md)); G1 remains open. A G1.1 mechanism-isolation study ([report](simulations/g11/results/REPORT.md)) localizes the failure mainly to cue routing and online readout learning. G1.2 ([report](simulations/g12/results/REPORT.md)) isolates representation, supervision and learning: with matched structure, access and supervision, conventional feature banks outperform the reservoirs, so the simpler architecture is recommended for this problem class.
 
 ## Open questions
 

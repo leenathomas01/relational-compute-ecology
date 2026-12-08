@@ -1,0 +1,14 @@
+{
+  "A-1": "not met",
+  "A-3": "met for 6/6 representations",
+  "A-4": "met for rcb, lres, nres",
+  "B-1": "met",
+  "B-2": "delay_0.25 (S2_nlms): rcb only; delay_0.25 (S2_fx_closed): rcb only; delay_0.8 (S2_nlms): rcb only; delay_0.8 (S2_fx_closed): rcb only; sparse_6s (S2_nlms): rcb only; amp_variable (S2_nlms): rcb only; amp_variable (S2_fx_closed): rcb only; noisy_cue (S2_nlms): rcb only; incomplete_cue (S2_nlms): rcb only; misleading (S2_nlms): rcb only; misleading (S2_fx_closed): rcb only; quiet_gap (S2_nlms): rcb only; quiet_gap (S2_fx_closed): rcb only",
+  "B-3": "sensitive in 4/8 mismatch variants",
+  "C-0": "met",
+  "C-1": "reproduced by conventional nonlinear features",
+  "C-3": "G1.1 logged final-state values; trajectory maximum up to 0.50",
+  "D-1": "sufficient in 2/12 policy \u00d7 condition cells",
+  "D-2": "not justified",
+  "D-3": "no reservoir-specific benefit"
+}

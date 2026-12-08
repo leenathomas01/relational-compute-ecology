@@ -1,5 +1,9 @@
 # G1.1 scientific report — where the first model failed and why
 
+> **Erratum (added by G1.2, 2026-12-08):** the `max_abs_x` diagnostic reported in A and B was the
+> final-state value, not the trajectory maximum. One statement below is corrected in place; details
+> in [`ERRATUM.md`](ERRATUM.md). No other G1.1 number or verdict depends on it.
+
 2026-12-08. Digital toy model; no hardware, **no energy**. Preregistration: `../PREREGISTRATION.md`
 (committed as `bb5665b` before any held-out G1.1 run; deviations listed there). Every criterion
 verdict below is computed mechanically in [`CRITERIA.md`](CRITERIA.md); per-experiment tables are in
@@ -42,7 +46,7 @@ rely on.
 
 | Mechanism | Evidence | Diagnosis |
 | --- | --- | --- |
-| Reservoir representation | A: direct/bypass access → pulse prediction R² 0.84–0.91 (A-1 met); memory capacity 0.40–0.44, below a raised-cosine delay bank's 0.60 (A-3 "falls short"); at cue noise σ = 0.2 direct-access and bypass reservoirs predict the pulse better than linear banks (0.79–0.83 vs ≤ 0.49); open-loop states stay within \|x\| < 0.29 (near-linear regime) | Sufficient for anticipation when the cue reaches slow units. Worse at exact lag reconstruction, more noise-robust on the task target. Not the primary failure. |
+| Reservoir representation | A: direct/bypass access → pulse prediction R² 0.84–0.91 (A-1 met); memory capacity 0.40–0.44, below a raised-cosine delay bank's 0.60 (A-3 "falls short"); at cue noise σ = 0.2 direct-access and bypass reservoirs predict the pulse better than linear banks (0.79–0.83 vs ≤ 0.49); ~~open-loop states stay within \|x\| < 0.29 (near-linear regime)~~ *[erratum: 0.29 was the final-state value; the trajectory maximum is ≈ 0.48–0.50, reached by fast units at cue events — mildly nonlinear; see `ERRATUM.md`]* | Sufficient for anticipation when the cue reaches slow units. Worse at exact lag reconstruction, more noise-robust on the task target. Not the primary failure. |
 | Cue routing / access | A: G1 deployed states R² 0.24 at +40 ms; fast-only open loop 0.32; adding access to M/S fixes it; A-2 not met because direct access reconstructs the exact 0.3 s-old pulse at only R² 0.29 even though it predicts the task target well | **Primary cause of the G1 cue failure**, compounded by learning |
 | Online readout learning | D: AI ≤ 0.07 for all reservoir arms incl. re-tuned reduced architecture and 4× tuning budget; offline readout of the same reservoir AI 0.63 (exploratory) | **Primary cause of the anticipation failure** |
 | Residual semantics | B: predictive removes slow drift downstream (−0.32), not the weak precursor; correction/representation lose more; frequency split keeps most (B-2 met for slow drift) | Contributing: the G1 residual definition suits transient novelty, not slow accumulation |
