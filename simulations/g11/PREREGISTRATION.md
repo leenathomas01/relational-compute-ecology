@@ -191,3 +191,20 @@ the regions matter at all?
 ## Deviations
 
 (none at freezing time)
+
+Recorded 2026-12-08, after the held-out runs (preregistration commit `bb5665b`):
+
+1. **B-2 implementation omission.** The frozen `run_b.py` computed paired differences only against
+   parallel access, not against the predictive definition that B-2 names. The comparison was added
+   and B re-run; all previously produced outputs were byte-identical (deterministic), so no result
+   changed. No criterion was changed.
+2. **Exploratory analysis added (D).** `scripts/explore_d_offline_readout.py` (PID plus a
+   feedforward read from cue-driven features with an offline-fitted ridge readout) was written
+   after seeing that no online-learning reservoir arm anticipated. It is post hoc, hypothesis-
+   generating, and not used for any criterion.
+3. **Mechanical criteria evaluation.** `scripts/criteria.py` was added to evaluate every criterion
+   from the saved CSVs; it does not change any criterion. Interpretation note: D-3 is met
+   trivially by arms that never learned the cue, and ORACLE's anticipation index is 0 by
+   construction (it uses the true future pulse, not the cue).
+4. **Operational.** The first launch of the C/D/E chain started from the wrong directory and ran
+   nothing; it was relaunched unchanged.

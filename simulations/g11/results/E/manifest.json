@@ -1,0 +1,19 @@
+{
+  "split": "eval",
+  "n_seeds": 20,
+  "recruit_constants": {
+    "th_M_on": 0.04,
+    "th_M_off": 0.025,
+    "tau_M": 0.1,
+    "th_S_on": 0.03,
+    "th_S_off": 0.02,
+    "tau_S": 1.0,
+    "dwell": 1.0,
+    "cue_th": 0.5
+  },
+  "et_pid": {
+    "delta": 0.02,
+    "T_max": 0.2
+  },
+  "wall_s": 65.9
+}

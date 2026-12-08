@@ -328,3 +328,22 @@ def test_ridge_recovers_linear_map():
     W = rng.normal(size=(5, 2))
     Y = X @ W + 0.3
     assert np.all(r2(Y, Ridge(1e-8).fit(X, Y).predict(X)) > 0.9999)
+
+
+def test_exploratory_feedforward_features_are_causal(cfg, net, tuned):
+    """FeatureFFPID (post-hoc diagnostic) only sees past cues: future cue changes cannot affect u[:k0]."""
+    ep = make_episode("3_cue", cfg, "test", 4)
+    k0 = 250
+    for proto in (exp_d.RCBFeatures(cfg["time"]["Ts"]),
+                  exp_d.ReservoirFeatures(network_variant(net, "direct_all"), cfg, 0.5, 0.5, tuned["rce"])):
+        n_f = proto.features().shape[1]
+        rng = np.random.default_rng(6)
+        readout = (rng.normal(size=n_f), np.zeros(n_f), np.ones(n_f), 0.0)
+        outs = []
+        for shift in (0.0, 2.0):
+            b = stack([ep])
+            b["cue"][:, k0:] += shift
+            c = exp_d.FeatureFFPID(1, cfg, tuned["pid"], readout, proto.clone(1))
+            outs.append(simulate(c, b, cfg, "eval")["u_cmd"])
+        np.testing.assert_array_equal(outs[0][:, :k0 + 1], outs[1][:, :k0 + 1])  # cue at k0 enters features at k0+1
+        assert not np.allclose(outs[0][:, k0 + 2:], outs[1][:, k0 + 2:])

@@ -131,6 +131,18 @@ def main(argv=None):
                 r[tn] = float(est[j])
                 r[tn + "_lo"], r[tn + "_hi"] = float(np.quantile(bs[:, j], 0.025)), float(np.quantile(bs[:, j], 0.975))
             diffs.append(r)
+    # B-2: paired differences vs the predictive definition (downstream M+S view)
+    diffs_pred = []
+    for name in ("correction", "representation", "parallel", "frequency"):
+        a, b = stats[(name, "M+S")], stats[("predictive", "M+S")]
+        est = pooled(a, allidx) - pooled(b, allidx)
+        bs = np.stack([pooled(a, i) - pooled(b, i) for i in boots])
+        r = {"condition": name, "view": "M+S", "vs": "predictive"}
+        for j, tn in enumerate(TARGETS):
+            r[tn] = float(est[j])
+            r[tn + "_lo"], r[tn + "_hi"] = float(np.quantile(bs[:, j], 0.025)), float(np.quantile(bs[:, j], 0.975))
+        diffs_pred.append(r)
+    write_csv(out / "paired_vs_predictive.csv", diffs_pred)
     write_csv(out / "probes.csv", rows)
     write_csv(out / "paired_vs_parallel.csv", diffs)
     write_csv(out / "residual_variance.csv", energy_rows)
@@ -146,6 +158,9 @@ def main(argv=None):
     L.append(md_table(hdr, body) + "\n")
     L.append("## Paired difference vs parallel access (negative = information lost relative to parallel)\n")
     body = [[r["condition"], r["view"]] + [fmt_ci(r[t], r[t + "_lo"], r[t + "_hi"], 2) for t in TARGETS] for r in diffs]
+    L.append(md_table(hdr, body) + "\n")
+    L.append("## Paired difference vs the predictive definition, M+S view (criterion B-2; positive = preserves more)\n")
+    body = [[r["condition"], r["view"]] + [fmt_ci(r[t], r[t + "_lo"], r[t + "_hi"], 2) for t in TARGETS] for r in diffs_pred]
     L.append(md_table(hdr, body) + "\n")
     L.append("## Transmitted residual variance relative to the observation\n")
     L.append(md_table(["condition", "mu scale", "var(rho1)/var(s)", "var(rho2)/var(s)", "max |x|"],

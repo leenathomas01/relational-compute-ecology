@@ -1,0 +1,13 @@
+{
+  "actuator_delay_s": 0.15,
+  "earliest_feedback_effect_s": 0.16,
+  "pulse_width_s": 0.12,
+  "cue_lead_s": 0.4,
+  "plant_tau_s": 0.1,
+  "open_loop_peak_per_unit_amp": 0.3989500034471287,
+  "open_loop_peak_time_s": 0.1,
+  "peak_before_feedback": true,
+  "pulse_over_before_feedback": true,
+  "intervention_margin_s": 0.24000000000000002,
+  "max_response_reachable_before_feedback": 1.0
+}

@@ -1,0 +1,5 @@
+condition,view,vs,T1_event_in_0.3s,T1_event_in_0.3s_lo,T1_event_in_0.3s_hi,T2_slow_drift,T2_slow_drift_lo,T2_slow_drift_hi,T3_precursor_within_1s,T3_precursor_within_1s_lo,T3_precursor_within_1s_hi
+correction,M+S,predictive,-0.123254,-0.143811,-0.100594,-0.0922865,-0.23732,0.0331035,-0.144261,-0.181871,-0.110661
+representation,M+S,predictive,-0.0190026,-0.0336756,-0.00356176,-0.189555,-0.29617,-0.0881318,-0.0801469,-0.10371,-0.0534926
+parallel,M+S,predictive,4.64974e-05,-0.0149149,0.0165053,0.318849,0.24374,0.432906,-0.0597454,-0.0783749,-0.041246
+frequency,M+S,predictive,0.0558526,0.0375844,0.0760408,0.309947,0.235662,0.422522,0.0531093,0.0131937,0.0890964

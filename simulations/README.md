@@ -18,6 +18,7 @@ energy. Results — including the negative ones — are in [`results/`](results/
 | `scripts/network_seed_sensitivity.py` | Re-evaluation of reservoir arms on other random network draws |
 | `tests/` | Automated tests (pytest) |
 | `results/` | Outputs of the commands below |
+| [`g11/`](g11/README.md) | G1.1 mechanism-isolation module (representation, residual semantics, gain estimation, anticipation benchmark, recruitment); [report](g11/results/REPORT.md) |
 
 ## Reproduce
 

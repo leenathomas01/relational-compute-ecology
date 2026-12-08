@@ -244,8 +244,11 @@ integrator substeps and would not exist as digital operations in a physical rese
 * "Bypass starts disabled" is read as a static default; a residual-gated bypass that opens
   during the run is not implemented.
 * Reservoir units are noise-free; intrinsic device noise would change memory and learning.
-* Single network realization (`network_seed = 7`, not selected); sensitivity to the reservoir
-  draw is not yet measured.
+* The primary run uses a single network realization (`network_seed = 7`, not selected).
+  Sensitivity to three further draws was measured afterwards without re-tuning
+  (`results/network_seed_sensitivity.md`): RCE stage-1 RMS 0.047–0.053 and STATIC 0.028–0.034
+  across draws, so the conclusions do not depend on draw 7. *(Corrected 2026-12-08; the earlier
+  text said this was not yet measured.)*
 * The fatigue term is only continuous (not smooth) at `|x| = θ_f`, which reduces the observed
   RK4 order at very small steps (see `results/convergence.md`).
 * The gain estimator and both learning rules assume nominal `τ_p` and `D0`; the 4_delay stage

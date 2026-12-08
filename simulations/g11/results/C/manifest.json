@@ -1,0 +1,33 @@
+{
+  "n_seeds": 20,
+  "split": "eval",
+  "policies": [
+    "ORACLE_ND",
+    "ORACLE",
+    "PASSIVE",
+    "E0",
+    "EB",
+    "EC",
+    "EH",
+    "EF",
+    "EFULL"
+  ],
+  "const": {
+    "b_lo": 0.25,
+    "b_hi": 4.0,
+    "tau_m": 1.0,
+    "prior_sd": 0.5,
+    "z_flip": 3.0,
+    "g_fb": 3.0
+  },
+  "scenarios": [
+    "known",
+    "unknown_low",
+    "unknown_high",
+    "gain_up",
+    "gain_down",
+    "polarity",
+    "delay"
+  ],
+  "wall_s": 127.6
+}

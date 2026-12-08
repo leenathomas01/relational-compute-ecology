@@ -1,0 +1,61 @@
+{
+  "duration": 40.0,
+  "burn_s": 10.0,
+  "signal": {
+    "fast_tau": 0.02,
+    "fast_std": 0.1,
+    "drift_tau": 5.0,
+    "drift_std": 0.15,
+    "prec_amp": -0.25,
+    "prec_width": 0.5,
+    "event_amp": 0.6,
+    "event_width": 0.2,
+    "prec_to_event": 0.8,
+    "min_gap": 2.5,
+    "rate": 0.3,
+    "white": 0.05,
+    "outcome_noise": 0.02,
+    "s_scale": 0.3,
+    "T1_horizon": 0.3,
+    "T3_window": 1.0
+  },
+  "conditions": [
+    [
+      "predictive",
+      1.0
+    ],
+    [
+      "correction",
+      1.0
+    ],
+    [
+      "representation",
+      1.0
+    ],
+    [
+      "parallel",
+      1.0
+    ],
+    [
+      "frequency",
+      1.0
+    ],
+    [
+      "predictive",
+      0.1
+    ],
+    [
+      "predictive",
+      10.0
+    ],
+    [
+      "correction",
+      0.1
+    ],
+    [
+      "correction",
+      10.0
+    ]
+  ],
+  "wall_s": 39.8
+}

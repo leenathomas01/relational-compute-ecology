@@ -1,0 +1,13 @@
+{
+  "split": "eval",
+  "n_seeds": 20,
+  "stages": [
+    "1_stationary",
+    "3_cue",
+    "3_no_cue",
+    "3_cue_shuffled",
+    "6_misleading_cue"
+  ],
+  "base_seed": 20261209,
+  "wall_s": 245.1
+}

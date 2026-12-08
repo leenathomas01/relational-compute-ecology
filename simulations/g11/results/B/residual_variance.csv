@@ -1,0 +1,10 @@
+definition,mu_scale,rho1_var_over_s_var,rho2_var_over_s_var,max_abs_x
+predictive,1,0.34997,0.343541,0.535602
+correction,1,0.218087,0.185672,0.535602
+representation,1,0.207814,0.19654,0.535602
+parallel,1,1,1,0.535602
+frequency,1,0.175099,0.412876,0.535602
+predictive,0.1,0.560091,0.478412,0.535602
+predictive,10,0.325997,0.333681,0.535602
+correction,0.1,0.371856,0.30428,0.535602
+correction,10,0.0994986,0.0773579,0.535602
