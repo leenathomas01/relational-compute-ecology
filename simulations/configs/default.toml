@@ -1,0 +1,202 @@
+# Default configuration for the minimal three-timescale model (G1 toy model).
+#
+# Units: time in seconds; plant output y, actuator command u, disturbance d and
+# reference are in normalized illumination units (n.u., dimensionless deviation
+# from an operating point). Reservoir states are dimensionless in (-1, 1).
+#
+# Parameter tables under [arms.*.params] use two forms:
+#   name = value                          -> fixed (not tuned)
+#   name = [default, low, high, "log"|"lin"] -> tunable; random search samples
+#                                            within [low, high]; candidate 0 is
+#                                            always the default.
+# All equations are documented in ../docs/MODEL.md.
+
+[meta]
+name = "default"
+base_seed = 20261208       # root of every SeedSequence used for exogenous signals
+network_seed = 7           # fixes the random reservoir realization (not selected)
+tuning_seed = 11           # random-search sampler
+
+[time]
+Ts = 0.01                  # control / observation sample period [s]
+duration = 30.0            # episode length [s]
+burn_in = 2.0              # excluded from metrics [s]
+substeps = 2               # RK4 substeps per sample (numerical; see convergence)
+
+[plant]
+tau_p = 0.1                # plant time constant [s]
+u_max = 1.0                # symmetric actuator saturation [n.u.]
+g_nominal = 1.0            # nominal actuator gain (sign = polarity)
+delay_samples = 3          # nominal actuator transport delay [samples]
+obs_noise_std = 0.01       # additive white observation noise [n.u.]
+y0 = 0.0
+reference = 0.0
+
+[disturbance]
+offset_max = 0.15          # constant offset ~ U(-max, max)
+n_sines = 2
+sine_freq = [0.2, 1.2]     # Hz
+sine_amp = [0.05, 0.12]
+ou_tau = 0.5               # Ornstein-Uhlenbeck correlation time [s]
+ou_std = 0.04              # stationary OU std [n.u.]
+shift_freq_factor = [1.8, 2.5]
+shift_amp_factor = [1.2, 1.5]
+switch_window = [0.4, 0.6] # switch time ~ U(window) * duration
+
+[events]
+start = 2.0                # first possible cue [s]
+min_gap = 1.2              # [s]
+rate = 0.5                 # extra exponential spacing rate [1/s]
+end_margin = 1.5           # [s]
+spike_amp = [0.25, 0.45]   # channel-1 pulse amplitude (positive flash)
+spike_width = 0.3          # raised-cosine width [s]
+cue_lead = 0.2             # cue onset precedes channel-1 pulse onset [s]
+cue_width = 0.05           # cue pulse width [s]
+cue_noise_std = 0.05       # additive cue-sensor noise on both channels
+cue2_amp = [0.2, 0.35]     # channel-2 dip magnitude (applied negative)
+cue2_width = 0.5
+cue2_lead = 0.3
+joint_amp = 0.4            # amplitude of the joint (interaction) term in stage 7b
+joint_fraction_eval = 0.5  # fraction of stage-7a/7b events where both cues fire
+
+[actuator_switch]
+polarity_gain = -1.0       # 4_polarity: g -> g * polarity_gain
+gain_up = 2.5              # 4_gain_up
+gain_down = 0.4            # 4_gain_down
+delay_extra_samples = 3    # 4_delay
+
+[splits]
+dev_curriculum = ["1_stationary", "2_shift", "3_cue", "7_train"]
+dev_rounds = 3
+tune_stages = ["1_stationary", "2_shift", "3_cue", "4_polarity", "4_gain_up", "4_gain_down", "4_delay"]
+tune_seeds_per_stage = 2
+eval_stages = ["1_stationary", "2_shift", "3_cue", "3_cue_shuffled", "3_no_cue",
+               "4_polarity", "4_gain_up", "4_gain_down", "4_delay",
+               "5_disconnect", "6_misleading_cue", "7a_additive", "7b_interaction"]
+eval_seeds_per_stage = 20
+
+[tuning]
+n_candidates = 24          # identical random-search budget for every tuned arm
+
+[metrics]
+recovery_window = 1.0      # rolling RMS window [s]
+recovery_hold = 2.0        # must stay recovered for this long [s]
+recovery_rel = 1.5         # threshold = max(rel * pre-event RMS, pre-event RMS + abs)
+recovery_abs = 0.02
+baseline_window = 5.0      # pre-event window for baseline RMS [s]
+spike_window = 0.5         # window after pulse onset for spike peak [s]
+cue_window = [-0.05, 0.45] # window relative to expected pulse onset for cue-locked error [s]
+
+[reservoir]
+n_units = [20, 20, 20]                         # fast, medium, slow
+tau_ranges = [[0.02, 0.05], [0.1, 0.3], [0.6, 2.0]]  # log-uniform per unit [s]
+density = 0.25
+row_budget = 1.5          # sum_j |W_ij| <= row_budget before runtime coupling gain
+bias_std = 0.1
+bypass_fraction = 0.25    # fraction of M and S units receiving the raw bypass
+eps_scale = 0.1           # residual normalization [n.u.]
+
+[cue_basis]
+n_basis = 8
+max_lag = 0.8             # [s]
+
+# ---------------------------------------------------------------- comparators
+[arms.pid]
+kind = "pid"
+[arms.pid.params]
+Kp = [1.18, 0.2, 6.0, "log"]      # IMC/lambda default for the nominal FOPDT plant
+Ki = [11.8, 0.5, 60.0, "log"]     # [1/s]
+Kd = [0.005, 0.0005, 0.05, "log"] # [s]
+Tt = [0.1, 0.02, 1.0, "log"]      # anti-windup tracking time [s]
+tau_d = 0.01                      # derivative filter [s]
+
+[arms.adaptive]
+kind = "adaptive"
+[arms.adaptive.params]
+Kp = [0.5, 0.05, 3.0, "log"]
+Ki = [3.0, 0.1, 30.0, "log"]
+Tt = 0.1
+ff = [1.0, 0.3, 1.0, "lin"]       # feedforward fraction of predicted disturbance
+lam_theta = [0.995, 0.98, 0.9995, "lin"]
+lam_cue = [0.9995, 0.995, 1.0, "lin"]     # forgetting of cue/interaction coefficients
+tau_q = [0.03, 0.005, 0.2, "log"] # disturbance-observer low-pass [s]
+P0 = 100.0
+P_max = 1.0e4
+dither = [0.03, 0.005, 0.1, "log"]
+lam_g = [0.998, 0.99, 0.9995, "lin"]
+gain_prior = 1.0                   # prior weight relative to steady-state data weight
+g_min = 0.2
+g_max = 3.0
+ar_order = 6
+ar_spacing = 2
+interaction_features = 1
+
+[arms.static]
+kind = "rce"
+[arms.static.params]
+eta = [10.0, 0.5, 80.0, "log"]    # control readout NLMS rate [1/s]
+mu = [5.0, 0.2, 50.0, "log"]      # local cascade readout NLMS rate [1/s]
+lam = [0.01, 0.0001, 0.5, "log"]  # leak (applied only while gate open) [1/s]
+th_on = [0.03, 0.012, 0.1, "log"] # relevance gate on threshold [n.u.]
+th_off_ratio = [0.6, 0.3, 0.9, "lin"]
+tau_r = 0.1
+C_w = [6.0, 1.0, 20.0, "log"]     # L1 budget of control readout
+C_v = 4.0
+coupling = [0.8, 0.3, 1.0, "lin"] # recurrent coupling multiplier
+in_scale = [1.0, 0.3, 3.0, "log"]
+fat_alpha = [5.0, 0.5, 20.0, "log"]
+fat_theta = 0.7
+fat_max = 0.5
+fat_trec = 1.0
+tau_e = 0.1                        # eligibility trace time constant = nominal tau_p
+dither = 0.0
+lam_g = 0.998
+gain_prior = 1.0
+g_min = 0.2
+g_max = 3.0
+bypass = 0
+fatigue_on = 1
+cascade_on = 1
+gain_est_on = 0
+gate_on = 1
+learn_eval = 0
+
+[arms.rce]
+kind = "rce"
+[arms.rce.params]
+eta = [10.0, 0.5, 80.0, "log"]
+mu = [5.0, 0.2, 50.0, "log"]
+lam = [0.01, 0.0001, 0.5, "log"]
+th_on = [0.03, 0.012, 0.1, "log"]
+th_off_ratio = [0.6, 0.3, 0.9, "lin"]
+tau_r = 0.1
+C_w = [6.0, 1.0, 20.0, "log"]
+C_v = 4.0
+coupling = [0.8, 0.3, 1.0, "lin"]
+in_scale = [1.0, 0.3, 3.0, "log"]
+fat_alpha = [5.0, 0.5, 20.0, "log"]
+fat_theta = 0.7
+fat_max = 0.5
+fat_trec = 1.0
+tau_e = 0.1
+dither = [0.03, 0.005, 0.1, "log"]
+lam_g = [0.998, 0.99, 0.9995, "lin"]
+gain_prior = 1.0
+g_min = 0.2
+g_max = 3.0
+bypass = 0                          # outline: "bypass available but starts disabled"
+fatigue_on = 1
+cascade_on = 1
+gain_est_on = 1
+gate_on = 1
+learn_eval = 1
+
+# Ablations inherit the TUNED parameters of [arms.rce] and override flags only.
+# They are not re-tuned (stated limitation).
+[ablations]
+rce_bypass_on = { bypass = 1 }
+rce_no_fatigue = { fatigue_on = 0 }
+rce_no_cascade = { cascade_on = 0 }
+rce_no_gain_estimator = { gain_est_on = 0, dither = 0.0 }
+rce_ungated = { gate_on = 0 }
+rce_frozen_eval = { learn_eval = 0 }

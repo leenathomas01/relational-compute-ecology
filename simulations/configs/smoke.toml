@@ -1,0 +1,32 @@
+# Fast configuration for automated tests and quick pipeline checks.
+# Results from this file are NOT research results.
+inherit = "default.toml"
+
+[meta]
+name = "smoke"
+
+[time]
+duration = 8.0
+burn_in = 1.0
+
+[disturbance]
+switch_window = [0.45, 0.55]
+
+[events]
+start = 1.0
+min_gap = 0.8
+
+[splits]
+dev_curriculum = ["1_stationary", "3_cue", "7_train"]
+dev_rounds = 1
+tune_stages = ["1_stationary", "4_polarity"]
+tune_seeds_per_stage = 1
+eval_stages = ["1_stationary", "3_cue", "4_polarity", "6_misleading_cue", "7b_interaction"]
+eval_seeds_per_stage = 2
+
+[tuning]
+n_candidates = 3
+
+[metrics]
+baseline_window = 2.0
+recovery_hold = 1.0

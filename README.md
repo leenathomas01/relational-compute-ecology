@@ -45,6 +45,7 @@ The diagram describes responsibilities, not a centralized scheduler. Safety inte
 | [Formal sketch](mathematics/formal-model.md) | Equations, observables, transfer and composition |
 | [Mechanisms](mechanisms/README.md) | Physical proposals and their limits |
 | [Experimental protocol](experiments/optical-benchmark.md) | Five comparators and seven challenges |
+| [Simulation workbench](simulations/README.md) | G1 toy model, matched comparators, executed results including negative ones |
 | [Transfer and shadow experiments](experiments/transfer-and-shadows.md) | Beyond a single feedback task |
 | [Energy accounting](energy-accounting/README.md) | Full-system cost and break-even criteria |
 | [Failure register](failure-modes/README.md) | How to break the architecture |

@@ -1,0 +1,26 @@
+# EXPLORATORY sensitivity configuration (post hoc, not preregistered).
+#
+# Written after the primary run showed that, with a 30 ms delay and 300 ms
+# pulses, a well-tuned PID rejects cued pulses by feedback alone, so stage 3
+# could not discriminate whether any arm uses the predictive cue. Here the
+# actuator delay is longer than half the pulse width, so feedback cannot react
+# in time and anticipation from the cue is necessary to reject the pulses.
+# The full protocol (tuning budget, splits, seeds) is unchanged.
+inherit = "default.toml"
+
+[meta]
+name = "sensitivity_long_delay"
+
+[plant]
+delay_samples = 10          # 100 ms
+
+[events]
+spike_width = 0.15
+cue_lead = 0.3
+cue2_lead = 0.35
+cue2_width = 0.3
+
+[arms.pid.params]
+# IMC/lambda default re-derived for theta = 0.105 s, lambda = 0.05 s
+Kp = [0.65, 0.1, 4.0, "log"]
+Ki = [6.5, 0.3, 40.0, "log"]

@@ -10,6 +10,8 @@
 | G5 | Transfer, shadow and incorporation extensions | Retention after disconnection, calibrated predictions, net benefit |
 | G6 | Scaling and workload inventory | Evidence of reduced infrastructure demand, not just relocated load |
 
+G1 progress (2026-12-08): a reproducible toy model with convergence checks, matched comparators and automated tests exists in [simulations/](simulations/README.md). Its first results do not meet the outline's decision rule (see [results](simulations/results/README.md)); G1 remains open.
+
 ## Open questions
 
 Can the nine primitives be reduced to constrained adaptive coupling? What task equivalence survives heterogeneous transfer? How should residuals represent uncertainty rather than merely amplitude? Can local normalization and credit assignment beat their own overhead? When should a system retain a rare observation despite costly storage? Can exploration be made stable and compositional? When is physical shadow modeling cheaper than a small digital predictor? Which tasks justify their boundary-to-bulk ratio? Where does communication latency dominate?
