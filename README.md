@@ -60,3 +60,17 @@ The diagram describes responsibilities, not a centralized scheduler. Safety inte
 We welcome skeptics, physicists, control engineers, circuit designers, computer scientists and people with a working multimeter. A result that narrows the design space is progress. Do not claim novelty merely because an established mechanism has acquired an evocative name.
 
 Maintained by the repository owner and contributors. This initial research text was synthesized with AI assistance from an exploratory conversation; no hardware measurements are claimed. Cite an exact commit or release when referring to the proposal. See [LICENSE](LICENSE).
+
+## Research collaboration and provenance
+
+Project ABYSS was initiated and is maintained by [leenathomas01](https://github.com/leenathomas01). AI-assisted contributions are acknowledged by role:
+
+- **ChatGPT (OpenAI):** architectural synthesis, initial research documentation, experimental design, hypothesis refinement and critical review of numerical findings.
+- **Grok (xAI):** initial three-timescale numerical model outline.
+- **Claude (Anthropic):** implementation, execution, testing and reporting of the G1–G1.2 numerical investigations, including negative results and methodological corrections.
+
+These acknowledgments identify assistance, not institutional sponsorship, endorsement, independent peer review or human authorship. The project maintainer and human contributors retain responsibility for published claims. See the [origin record](origins/abyss-checkpoint.md), [claim ledger](RESEARCH_STATUS.md) and commit history for provenance.
+
+## Research keywords
+
+Physical computing · embodied computation · computational ecology · computational avoidance · event-driven computing · edge computing · energy-efficient computing · neuromorphic computing · reservoir computing · adaptive systems · dynamical systems · distributed computing · signal processing · information theory · resource-aware computing · open research · reproducible research · negative results · alternative computing architectures.
