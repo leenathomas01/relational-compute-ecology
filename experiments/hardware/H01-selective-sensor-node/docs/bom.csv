@@ -1,0 +1,39 @@
+group,ref,qty,function,candidate,alternatives,key requirement,boundary,register_id,notes
+node,DK1,1,Node MCU board,Nordic nRF52840 DK (PCA10056),"custom board with a certified nRF52840 module (e.g. Raytac MDBT50Q-1MV2) for revision 2","nRF52840; P22/SB40 current-measurement option",node,"P01-P20,P27","DK board overhead on the measured domain is unknown: measured in K0"
+node,PD1,1,Sensor photodiode,Vishay BPW34,"Osram BPW 34; Vishay VBPW34S (SMD)","PIN photodiode, C_D <= 40 pF at 3 V, dark current <= 30 nA",node,P24,
+node,U1,1,Sensor buffer op amp,TI LPV811 (SOT-23-5),"TI TLV8811; Microchip MCP6041 (verify Iq and GBW)","Iq <= 0.6 uA, GBW >= 5 kHz, CMOS input, rail-to-rail output",node,P23,
+node,R_L,1,Photodiode load,1.00 Mohm 0.1 % thin film 0805,,low TCR,node,,
+node,C_L,1,First filter pole,1.5 nF C0G 0805,,C0G/NP0,node,,
+node,R_F,1,Second filter pole,15.0 kohm 0.1 % 0805,,,node,,
+node,C_F,1,Second filter pole / ADC reservoir,100 nF C0G 1206,"100 nF PPS film",C0G or film (no X7R: voltage coefficient),node,,
+node,U2 U3,2,Comparators (threshold; persistence),TI TLV3691 (SC70-5),"TI TLV7032 (dual, 315 nA, 8 mV max offset); TI TLV7031","push-pull, <= 0.2 uA, rail-to-rail input, internal hysteresis",node,"P21,P22",
+node,C_AC,1,AC coupling (tau_b),1.0 uF film 63 V (PET or PPS),,"low leakage, low dielectric absorption",node,,"leakage x 10 Mohm appears as threshold offset: measure"
+node,R_HA R_HB,2,Bias of AC-coupled node,20.0 Mohm 1 % 1206,,high-value thick film acceptable; keep surface clean,node,,
+node,R1 R2 R4,3,Reference ladder,"11.0 Mohm, 3.32 Mohm, 15.0 Mohm 1 % 1206",,,node,,
+node,R3*,1,Threshold adjust,200 kohm 1 % + 1 Mohm multiturn trimmer (Bourns 3296W or similar),,stable; lockable,node,,"set by measurement (CIRCUITS.md)"
+node,C_TAP,3,Ladder tap bypass,100 nF C0G/X7R,,,node,,
+node,R_P,1,Persistence resistor,2.00 Mohm 1 % 0805,,,node,,
+node,C_P,1,Persistence capacitor,10 nF C0G 0805,,C0G,node,,
+node,D_P R_D,1+1,Optional strict persistence (J3),nexperia BAS416 + 10 kohm,"BAV199 (low leakage)",leakage < 5 nA,node,U03,optional
+node,R_T1 R_T2,2,Analog trace resistors,680 kohm 1 % 0805,,,node,,
+node,C_T1,1,Trace 1 (tau ~1 s),1.5 uF film,,low leakage,node,,
+node,C_T2,1,Trace 2 (tau ~4.6 s),6.8 uF film,,low leakage,node,,
+node,J1 J1b J2 J3,4,Jumpers (C-board signal; traces; C-board supply; strict persistence),2.54 mm header + shunts,,,node,,"positions recorded in the manifest"
+node,C_DEC,4,Local decoupling,100 nF + 1 uF X7R per IC,,,node,,
+node,PCB,1,S-board + C-board,2-layer PCB or high-quality perfboard with guard rings,,"surface leakage < 1 nA at 3 V across 20 Mohm nodes",node,,"clean with IPA after soldering"
+fixture,DK2,1,Fixture controller (stimulus/reference/sync/receiver),Nordic nRF52840 DK,,HFXO timebase,fixture,,
+fixture,U4,1,LED driver op amp,Microchip MCP6001/MCP6002,"any RRIO op amp, GBW >= 100 kHz",,fixture,U01,
+fixture,Q1,1,LED driver transistor,nexperia 2N7002,BC547 + 1 kohm base resistor,,fixture,,
+fixture,R_S,1,LED current sense,150 ohm 1 %,,sets I_LED max ~22 mA,fixture,,
+fixture,LED1,1,Stimulus emitter,Vishay TSAL6200 (940 nm),"any 850-950 nm IR LED with datasheet",,fixture,U02,
+fixture,RC_PWM,2+2,PWM reconstruction filter,10 kohm + 10 nF (x2),,f_c 1.6 kHz per pole,fixture,,
+fixture,PD2 U5,1+1,Reference photodiode + buffer,BPW34 + MCP6001,,,fixture,,
+fixture,ENCL,1,Light-tight enclosure,black ABS box or aluminium box with foam,,"no ambient light; check with LED off",fixture,,
+fixture,DIFF,1,Diffuser,opal glass or 1 mm PTFE sheet,,,fixture,,
+fixture,F1,1,Fixture 5 V polyfuse,50 mA hold,,,fixture,,
+instrument,MTR,1,Power meter (tier 1),Nordic Power Profiler Kit II,"tier 2: Joulescope JS220 / Qoitech Otii Arc; tier 3: Keysight N6705C + N6781A",source mode 3.000 V; synchronous digital inputs,instrument,"P25,P26","PPK2 alone may not meet the uncertainty target; see POWER_MEASUREMENT.md"
+instrument,DMM,1,Calibration reference,6.5-digit DMM (e.g. Keysight 34465A or Fluke 8846A),"5.5-digit with current calibration certificate",traceable calibration,instrument,,
+instrument,RCAL,7,Calibration loads,"1.00 Mohm, 300 kohm, 100 kohm, 30 kohm, 10 kohm, 1.00 kohm, 200 ohm, 0.1 %",,,instrument,,
+instrument,PULSE,1,Pulse-load fixture,2N7002 + 200 ohm 0.1 % + function generator,"Joulescope EVK1",known on-time,instrument,,
+instrument,SCOPE,1,Oscilloscope (characterization only),any >= 20 MHz 2-channel,,never connected during energy runs,instrument,,
+instrument,TEMP,1,Temperature logger,any USB logger,,record bench temperature per run,instrument,,

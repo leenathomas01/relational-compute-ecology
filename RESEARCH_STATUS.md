@@ -115,6 +115,17 @@ No G1B result is a physical or energy result. G1B motivates no benchtop test of 
 treating long-range coordination as a planning problem for conventional infrastructure (a directory or central
 event-triggered processing) with local decisions kept at the nodes for availability.
 
+## Hardware experiment H01 (added 2026-12-08) — design only
+
+A design package for the benchtop test G1A motivated is in
+[experiments/hardware/H01-selective-sensor-node/](experiments/hardware/H01-selective-sensor-node/README.md):
+three arms (continuous digital sampling; competent event-driven MCU sensing; analog comparator +
+persistence front end with event-triggered ADC), send-on-delta as a separately measured option, a
+pre-trigger information study, complete-system energy accounting and a quality gate that must pass
+before energy is interpreted. **Nothing has been built or measured.** Its simulations (idealized
+circuit models) and datasheet estimates are kept apart from measurements and change no status in the
+table above, including C02. The hardware experiment ID H01 is unrelated to claim H01.
+
 ## Claims explicitly rejected
 
 Reality is not free RAM. Passive forgetting does not violate thermodynamics. Topological features are not universally error-proof. Non-reciprocity does not guarantee escape from local minima. Resonance is not semantic understanding. Critical slowing down is not a universal precursor. Closed-loop regulation and prediction remain within control theory. Verification is not universally cheaper than search. The world does not execute our hypothetical interventions for free. A new physical representation does not imply consciousness.

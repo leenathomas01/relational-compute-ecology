@@ -47,6 +47,7 @@ The diagram describes responsibilities, not a centralized scheduler. Safety inte
 | [Experimental protocol](experiments/optical-benchmark.md) | Five comparators and seven challenges |
 | [Simulation workbench](simulations/README.md) | G1 toy model, matched comparators, executed results including negative ones |
 | [Transfer and shadow experiments](experiments/transfer-and-shadows.md) | Beyond a single feedback task |
+| [Hardware experiment H01](experiments/hardware/H01-selective-sensor-node/README.md) | First physical demonstrator design: selective sensor front end vs event-driven digital sensing (designed, not built) |
 | [Energy accounting](energy-accounting/README.md) | Full-system cost and break-even criteria |
 | [Failure register](failure-modes/README.md) | How to break the architecture |
 | [Research status](RESEARCH_STATUS.md) | Claim ledger and falsification |
@@ -67,7 +68,7 @@ Project ABYSS was initiated and is maintained by [leenathomas01](https://github.
 
 - **ChatGPT (OpenAI):** architectural synthesis, initial research documentation, experimental design, hypothesis refinement and critical review of numerical findings.
 - **Grok (xAI):** initial three-timescale numerical model outline.
-- **Claude (Anthropic):** implementation, execution, testing and reporting of the G1–G1.2 numerical investigations, including negative results and methodological corrections.
+- **Claude (Anthropic):** implementation, execution, testing and reporting of the G1–G1.2 numerical investigations, including negative results and methodological corrections; design package for hardware experiment H01 (not built or executed).
 
 These acknowledgments identify assistance, not institutional sponsorship, endorsement, independent peer review or human authorship. The project maintainer and human contributors retain responsibility for published claims. See the [origin record](origins/abyss-checkpoint.md), [claim ledger](RESEARCH_STATUS.md) and commit history for provenance.
 

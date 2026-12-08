@@ -1,0 +1,362 @@
+{
+ "note": "SIMULATION ONLY: idealized discrete-time behavioral models; synthetic noise",
+ "minutes": 60.0,
+ "seed": 7,
+ "delta_sigma": 5.0,
+ "conditions": [
+  {
+   "sigma_mV": 20.0,
+   "delta_mV": 100.0,
+   "n_events": 92,
+   "analog": {
+    "by_class": {
+     "strong": {
+      "n": 18,
+      "recall": 1.0,
+      "median_latency_ms": 25.838326978032455
+     },
+     "nominal": {
+      "n": 15,
+      "recall": 0.9333333333333333,
+      "median_latency_ms": 79.46722222072822
+     },
+     "weak": {
+      "n": 24,
+      "recall": 0.0,
+      "median_latency_ms": null
+     },
+     "slow": {
+      "n": 4,
+      "recall": 1.0,
+      "median_latency_ms": 2426.638329033949
+     },
+     "nuisance": {
+      "n": 31,
+      "recall": 0.0,
+      "median_latency_ms": null
+     }
+    },
+    "fa_per_h": 0.0,
+    "duplicates_per_h": 2.0,
+    "wakes_per_h": 38.0,
+    "raw_comparator1_rises_per_h": 307.0,
+    "comparator1_duty": 0.0017876519097222222
+   },
+   "digital": {
+    "1024": {
+     "by_class": {
+      "strong": {
+       "n": 18,
+       "recall": 1.0,
+       "median_latency_ms": 25.54655253686633
+      },
+      "nominal": {
+       "n": 15,
+       "recall": 0.9333333333333333,
+       "median_latency_ms": 91.08269493168564
+      },
+      "weak": {
+       "n": 24,
+       "recall": 0.0,
+       "median_latency_ms": null
+      },
+      "slow": {
+       "n": 4,
+       "recall": 1.0,
+       "median_latency_ms": 2427.126610283949
+      },
+      "nuisance": {
+       "n": 31,
+       "recall": 0.0,
+       "median_latency_ms": null
+      }
+     },
+     "fa_per_h": 0.0,
+     "duplicates_per_h": 1.0,
+     "event_decision_agreement_with_analog": 1.0,
+     "median_latency_minus_analog_ms": -0.244140625,
+     "raw_threshold_crossings_per_h": 282.0
+    },
+    "512": {
+     "by_class": {
+      "strong": {
+       "n": 18,
+       "recall": 1.0,
+       "median_latency_ms": 26.199577711949473
+      },
+      "nominal": {
+       "n": 15,
+       "recall": 0.9333333333333333,
+       "median_latency_ms": 93.03581993168564
+      },
+      "weak": {
+       "n": 24,
+       "recall": 0.0,
+       "median_latency_ms": null
+      },
+      "slow": {
+       "n": 4,
+       "recall": 1.0,
+       "median_latency_ms": 2429.079735283949
+      },
+      "nuisance": {
+       "n": 31,
+       "recall": 0.0,
+       "median_latency_ms": null
+      }
+     },
+     "fa_per_h": 0.0,
+     "duplicates_per_h": 1.0,
+     "event_decision_agreement_with_analog": 1.0,
+     "median_latency_minus_analog_ms": 0.0,
+     "raw_threshold_crossings_per_h": 252.0
+    },
+    "256": {
+     "by_class": {
+      "strong": {
+       "n": 18,
+       "recall": 1.0,
+       "median_latency_ms": 27.474359827124317
+      },
+      "nominal": {
+       "n": 15,
+       "recall": 0.9333333333333333,
+       "median_latency_ms": 87.7154496532313
+      },
+      "weak": {
+       "n": 24,
+       "recall": 0.0,
+       "median_latency_ms": null
+      },
+      "slow": {
+       "n": 4,
+       "recall": 1.0,
+       "median_latency_ms": 1895.1809644222521
+      },
+      "nuisance": {
+       "n": 31,
+       "recall": 0.0,
+       "median_latency_ms": null
+      }
+     },
+     "fa_per_h": 0.0,
+     "duplicates_per_h": 5.0,
+     "event_decision_agreement_with_analog": 1.0,
+     "median_latency_minus_analog_ms": 1.708984375,
+     "raw_threshold_crossings_per_h": 195.0
+    },
+    "128": {
+     "by_class": {
+      "strong": {
+       "n": 18,
+       "recall": 1.0,
+       "median_latency_ms": 24.77907971501736
+      },
+      "nominal": {
+       "n": 15,
+       "recall": 0.9333333333333333,
+       "median_latency_ms": 85.7623246532313
+      },
+      "weak": {
+       "n": 24,
+       "recall": 0.0,
+       "median_latency_ms": null
+      },
+      "slow": {
+       "n": 4,
+       "recall": 1.0,
+       "median_latency_ms": 1965.4934644222521
+      },
+      "nuisance": {
+       "n": 31,
+       "recall": 0.0,
+       "median_latency_ms": null
+      }
+     },
+     "fa_per_h": 0.0,
+     "duplicates_per_h": 9.0,
+     "event_decision_agreement_with_analog": 0.9782608695652174,
+     "median_latency_minus_analog_ms": -1.220703125,
+     "raw_threshold_crossings_per_h": 136.0
+    }
+   }
+  },
+  {
+   "sigma_mV": 40.0,
+   "delta_mV": 100.0,
+   "n_events": 92,
+   "analog": {
+    "by_class": {
+     "strong": {
+      "n": 18,
+      "recall": 1.0,
+      "median_latency_ms": 25.780124239304314
+     },
+     "nominal": {
+      "n": 15,
+      "recall": 1.0,
+      "median_latency_ms": 88.80100353599119
+     },
+     "weak": {
+      "n": 24,
+      "recall": 0.0,
+      "median_latency_ms": null
+     },
+     "slow": {
+      "n": 4,
+      "recall": 1.0,
+      "median_latency_ms": 2148.562157158949
+     },
+     "nuisance": {
+      "n": 31,
+      "recall": 0.0,
+      "median_latency_ms": null
+     }
+    },
+    "fa_per_h": 0.0,
+    "duplicates_per_h": 12.0,
+    "wakes_per_h": 49.0,
+    "raw_comparator1_rises_per_h": 5140.0,
+    "comparator1_duty": 0.005664333767361111
+   },
+   "digital": {
+    "1024": {
+     "by_class": {
+      "strong": {
+       "n": 18,
+       "recall": 1.0,
+       "median_latency_ms": 25.594186353032455
+      },
+      "nominal": {
+       "n": 15,
+       "recall": 1.0,
+       "median_latency_ms": 88.55686291099119
+      },
+      "weak": {
+       "n": 24,
+       "recall": 0.0,
+       "median_latency_ms": null
+      },
+      "slow": {
+       "n": 4,
+       "recall": 1.0,
+       "median_latency_ms": 1760.010884925805
+      },
+      "nuisance": {
+       "n": 31,
+       "recall": 0.0,
+       "median_latency_ms": null
+      }
+     },
+     "fa_per_h": 0.0,
+     "duplicates_per_h": 14.0,
+     "event_decision_agreement_with_analog": 1.0,
+     "median_latency_minus_analog_ms": -0.244140625,
+     "raw_threshold_crossings_per_h": 4357.0
+    },
+    "512": {
+     "by_class": {
+      "strong": {
+       "n": 18,
+       "recall": 1.0,
+       "median_latency_ms": 26.422417854064406
+      },
+      "nominal": {
+       "n": 15,
+       "recall": 0.9333333333333333,
+       "median_latency_ms": 82.51761271486657
+      },
+      "weak": {
+       "n": 24,
+       "recall": 0.0,
+       "median_latency_ms": null
+      },
+      "slow": {
+       "n": 4,
+       "recall": 1.0,
+       "median_latency_ms": 1758.546041175805
+      },
+      "nuisance": {
+       "n": 31,
+       "recall": 0.0,
+       "median_latency_ms": null
+      }
+     },
+     "fa_per_h": 0.0,
+     "duplicates_per_h": 14.0,
+     "event_decision_agreement_with_analog": 0.9891304347826086,
+     "median_latency_minus_analog_ms": 0.0,
+     "raw_threshold_crossings_per_h": 3316.0
+    },
+    "256": {
+     "by_class": {
+      "strong": {
+       "n": 18,
+       "recall": 1.0,
+       "median_latency_ms": 27.777761439210735
+      },
+      "nominal": {
+       "n": 15,
+       "recall": 1.0,
+       "median_latency_ms": 60.734015915329564
+      },
+      "weak": {
+       "n": 24,
+       "recall": 0.041666666666666664,
+       "median_latency_ms": 171.59153517843606
+      },
+      "slow": {
+       "n": 4,
+       "recall": 1.0,
+       "median_latency_ms": 1627.6028394222521
+      },
+      "nuisance": {
+       "n": 31,
+       "recall": 0.0,
+       "median_latency_ms": null
+      }
+     },
+     "fa_per_h": 0.0,
+     "duplicates_per_h": 14.0,
+     "event_decision_agreement_with_analog": 0.9891304347826086,
+     "median_latency_minus_analog_ms": 0.732421875,
+     "raw_threshold_crossings_per_h": 2012.0
+    },
+    "128": {
+     "by_class": {
+      "strong": {
+       "n": 18,
+       "recall": 1.0,
+       "median_latency_ms": 24.77907971501736
+      },
+      "nominal": {
+       "n": 15,
+       "recall": 1.0,
+       "median_latency_ms": 71.84506686371606
+      },
+      "weak": {
+       "n": 24,
+       "recall": 0.08333333333333333,
+       "median_latency_ms": 133.08043819307613
+      },
+      "slow": {
+       "n": 4,
+       "recall": 1.0,
+       "median_latency_ms": 1683.499446190126
+      },
+      "nuisance": {
+       "n": 31,
+       "recall": 0.0,
+       "median_latency_ms": null
+      }
+     },
+     "fa_per_h": 1.0,
+     "duplicates_per_h": 19.0,
+     "event_decision_agreement_with_analog": 0.9782608695652174,
+     "median_latency_minus_analog_ms": -1.708984375,
+     "raw_threshold_crossings_per_h": 1056.0
+    }
+   }
+  }
+ ]
+}

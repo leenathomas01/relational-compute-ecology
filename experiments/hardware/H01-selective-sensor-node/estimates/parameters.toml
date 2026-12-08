@@ -1,0 +1,60 @@
+# H01 energy-budget parameters — DATASHEET VALUES AND ASSUMPTIONS, NOT MEASUREMENTS.
+#
+# Every entry has [low, nominal, high] and a provenance id from docs/DATASHEET_REGISTER.md
+# (column `id`). Status meanings:
+#   verified   — value read from the cited vendor page on 2026-12-08 (typical unless stated)
+#   derived    — computed here from verified values plus a stated assumption
+#   assumption — engineering guess with no source; the measurement plan pins it down
+#   forum      — vendor support-forum statement, not a datasheet value
+# Supply voltage for all conversions: 3.00 V at the node entry point.
+
+vdd_V = 3.0
+
+[shared]
+# Photodiode reverse current drawn from VDD at the design baseline (0.50 V across 1.00 Mohm).
+photocurrent_uA      = { v = [0.45, 0.50, 0.55], status = "assumption", id = "D01", note = "set by optical calibration to 0.50 V at S; +/-10 % calibration band" }
+opamp_LPV811_uA      = { v = [0.40, 0.45, 0.54], status = "verified",   id = "P23", note = "450 nA typ, 540 nA max at 3.3 V (low end is a guess)" }
+# MCU System ON idle with RTC. PS: 1.50 uA no RAM retained, 3.16 uA full 256 kB (LFRC).
+# Design retains ~48 kB (code data + 12 kB ring + log) -> linear interpolation 1.81 uA (derived).
+mcu_idle_rtc_uA      = { v = [1.50, 1.81, 3.16], status = "derived", id = "P01,P02", note = "LFXO instead of LFRC may differ; DK board overhead NOT included (measure K0)" }
+# Wake source cost in idle: GPIOTE PORT event (C) vs any-event (A/B). PS gives 2.36 vs 2.35 uA with full retention -> ~0.
+gpiote_port_adder_uA = { v = [0.0, 0.01, 0.05], status = "derived", id = "P04,P06" }
+
+[saadc]
+# Charge drawn per isolated SAADC conversion triggered from idle (acquisition + conversion +
+# clock/peripheral start-up). Not given in the PS. Low: 3 us TACQ + 2 us at ~1 mA. Nominal: adds
+# ~5-10 us of clock start-up/overhead at ~1.5 mA. High: the PS continuous-run figure divided by
+# rate (1.24 mA / 16 ksps = 77.5 nC), which includes a continuously running HFXO.
+q_per_sample_nC      = { v = [5.0, 15.0, 77.5], status = "assumption", id = "P09,P19", note = "THE central unknown; characterization step K2" }
+# Extra continuous current while EasyDMA holds a multi-sample buffer between samples (vendor
+# example warns of 'high current'; not quantified). Scenario values.
+dma_idle_uA          = { v = [0.0, 5.0, 400.0], status = "assumption", id = "P18", note = "characterization step K3; high end ~ errata-class static SAADC current" }
+
+[cpu]
+cpu_active_mA        = { v = [3.1, 3.3, 6.3], status = "verified", id = "P12,P13", note = "64 MHz CoreMark from flash; DC/DC 3.1-3.3 mA, LDO 6.3 mA" }
+wake_overhead_us     = { v = [5.0, 15.0, 40.0], status = "assumption", id = "P20", note = "ISR entry/exit + HF clock start; characterization step K4" }
+per_sample_proc_us   = { v = [0.3, 0.6, 1.5], status = "assumption", id = "A01", note = "fixed-point EWMA + compare + persistence per sample" }
+features_ms          = { v = [0.3, 1.0, 3.0], status = "assumption", id = "A02", note = "downstream characterization of a 6.5 s window, once per detection" }
+
+[arm_c]
+comparator_TLV3691_nA = { v = [60.0, 75.0, 150.0], status = "verified", id = "P21", note = "per comparator; two used" }
+ladder_nA             = { v = [99.0, 100.0, 101.0], status = "derived", id = "D02", note = "3.0 V / 30.0 Mohm" }
+hbias_nA              = { v = [74.0, 75.0, 76.0], status = "derived", id = "D03", note = "3.0 V / 40 Mohm (AC-coupled node bias)" }
+persistence_R_Mohm    = { v = [2.0, 2.0, 2.0], status = "derived", id = "D04", note = "charging current ~ duty(comparator 1) * VDD / R_P (upper bound)" }
+
+[radio]
+tx_0dBm_mA           = { v = [6.4, 6.4, 10.8], status = "verified", id = "P10", note = "DC/DC 6.4 mA; regulator unstated 10.8 mA" }
+rx_mA                = { v = [6.26, 6.26, 10.1], status = "verified", id = "P11" }
+# One event report with ACK: ramp-up + 28 B at 1 Mbit/s + turnaround + ACK listen; HFXO start.
+tx_on_us             = { v = [250.0, 300.0, 400.0], status = "assumption", id = "A03", note = "ramp-up (~40-140 us) + 224 us airtime" }
+rx_on_us             = { v = [200.0, 300.0, 500.0], status = "assumption", id = "A04" }
+hfxo_start_uC        = { v = [0.1, 0.3, 1.0], status = "assumption", id = "A05", note = "crystal start-up charge per radio use" }
+retries_mean         = { v = [0.0, 0.05, 0.5], status = "assumption", id = "A06" }
+
+[design]
+capture_samples      = 512     # post-trigger capture for arms B-adc-lp and C (0.5 s at 1024 Hz)
+block_A              = 32      # arm A DMA block length
+block_ring           = 256     # ring-buffer DMA block length (B-adc-ring, C-ring)
+fs_A_Hz              = 1024
+baseline_update_Hz   = 1.0     # B-adc-lp: CPU wake to update baseline/limits
+candidate_ms         = 60.0    # B-adc-lp: per-sample CPU handling after a limit event (~3 tau_p)

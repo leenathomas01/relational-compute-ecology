@@ -1,0 +1,62 @@
+* H01 shared sensor chain: small-signal frequency response
+* SIMULATION ONLY. Idealized models: photodiode = current source + junction capacitance;
+* LPV811 = single-pole op amp (A0 = 120 dB, GBW = 8 kHz, datasheet typical), no noise, no offset,
+* no output-stage limits. Not a vendor model. Not validated against hardware.
+*
+* Case 1: S-board alone (arms A and B).  Case 2: S-board with the arm-C board connected
+* (AC-coupling branch on S, trace branches on N2), to check that connecting the C board
+* does not change the observation bandwidth seen by the ADC.
+
+.param CL=1.5n CF=100n RL=1Meg RF=15k CD=30p
+
+VDD vdd 0 DC 3.0
+* photocurrent flows from VDD (cathode) into N1 (anode) for a reverse-biased photodiode
+IPH vdd n1 DC 0.5u AC 1u
+CDJ n1 vdd {CD}
+RLOAD n1 0 {RL}
+CLOAD n1 0 {CL}
+
+* single-pole op amp as unity-gain buffer: out = A(s)*(n1 - n2)
+E1 a 0 n1 n2 1
+G1 0 b a 0 1
+RP b 0 1Meg
+CPOLE b 0 19.9u
+E2 n2 0 b 0 1
+
+RFILT n2 s {RF}
+CFILT s 0 {CF}
+
+* ---- arm-C board loads (enabled by .alter below) ----
+CAC s h 1u
+RHA vdd h 20Meg
+RHB h 0 20Meg
+VMIDSRC vmid 0 DC 1.5
+RT1 n2 tr1 680k
+CT1 tr1 0 1.5u
+RT2 n2 tr2 680k
+CT2 tr2 0 6.8u
+
+.control
+set wr_singlescale
+set wr_vecnames
+option numdgt=7
+* case 2 (C board connected) first, then remove the loads
+ac dec 200 0.01 10k
+let gain_c = vdb(s) - vdb(s)[0]
+meas ac f3db_cboard WHEN gain_c=-3 FALL=1
+let mag_s_c = mag(v(s))
+wrdata ../results/ac_with_cboard.txt mag_s_c
+alter CAC=1f
+alter RT1=1e15
+alter RT2=1e15
+ac dec 200 0.01 10k
+let gain_s = vdb(s) - vdb(s)[0]
+meas ac f3db_sboard WHEN gain_s=-3 FALL=1
+let mag_s = mag(v(s))
+wrdata ../results/ac_sboard_only.txt mag_s
+* DC operating point (case 1)
+op
+print v(n1) v(n2) v(s)
+quit
+.endc
+.end
