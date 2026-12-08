@@ -1,4 +1,5 @@
 # Python >= 3.11 (uses the standard-library tomllib)
 numpy>=1.24
+scipy>=1.10   # G1A module (signal filtering, distributions)
 # tests only
 pytest>=7

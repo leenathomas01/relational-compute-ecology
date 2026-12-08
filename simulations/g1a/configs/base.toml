@@ -1,0 +1,99 @@
+# G1A base configuration. All times in seconds; amplitudes in absolute signal units (nominal noise SD 0.5).
+[meta]
+name = "g1a_base"
+base_seed = 20261211          # fresh: G1 ...08, G1.1 ...09, G1.2 ...10
+splits = ["dev", "tune", "eval", "test"]
+
+[time]
+Ts = 0.1
+duration = 1200.0
+
+[noise]
+sigma = [0.5, 0.5, 0.5, 0.5]  # channels: 0,1 primary (redundant), 2 precursor, 3 slow
+tau = 0.3                     # AR(1) correlation time of the fast noise
+common = 0.3                  # common-mode fraction of variance shared by channels 0 and 1
+tail = "gauss"                # "gauss" | "t3"
+burst_rate = 0.0083           # 1/s, burst starts (Markov on/off)
+burst_mean = 6.0              # s
+burst_gain = 2.0
+slow_wander_sd = 0.5          # channel 3 slow AR(1) wander
+slow_wander_tau = 200.0
+
+[regime]
+mean_dwell = 240.0
+scales = [0.6, 1.0, 1.6]
+offset_sd = 0.4               # step offsets on channels 0-2 at regime switches
+
+[nuisance]
+rate = 0.05                   # single-channel transients per second
+amp = [1.0, 3.0]
+dur = [0.5, 2.5]
+
+[event_A]                     # coincident positive bump on ch0 and ch1
+rate = 0.01
+amp = [1.2, 6.0]              # log-uniform
+dur = [1.5, 3.0]
+gain1 = [0.5, 1.0]
+p_precursor = 0.6
+precursor_lead = [2.0, 6.0]
+precursor_amp = [0.6, 1.2]
+precursor_dur = 0.6
+spurious_precursor_rate = 0.005
+
+[event_B]                     # coincident negative, slower bump
+rate = 0.0067
+amp = [1.2, 6.0]
+dur = [3.0, 5.0]
+gain1 = [0.5, 1.0]
+
+[event_S]                     # slow accumulation on ch3
+rate = 0.0025
+height = [1.5, 3.0]
+ramp = [40.0, 80.0]
+plateau = 120.0
+decay = 60.0
+
+[dropout]                     # channel 1 sensor failure (reads noise only)
+rate = 0.002
+dur = [30.0, 120.0]
+
+[scoring]                     # (pre, deadline) around onset; refractory per type
+pre = [6.0, 1.0, 30.0]
+deadline = [3.0, 4.0, 30.0]
+refractory = [4.0, 6.0, 120.0]
+fa_target_per_h = 4.0
+weak_amp = 2.0
+persistence = [1, 3, 6, 10]   # decision-stage persistence options (samples), tuned per type
+
+# Evaluation conditions: overrides of the base parameters plus an objective schedule.
+# objective = list of [t_start, [types...]] ; types A=0, B=1, S=2
+[conditions.base]
+objective = [[0.0, [0, 2]]]
+
+[conditions.switch_B]          # B irrelevant in the first half, consequential after
+objective = [[0.0, [0, 2]], [600.0, [0, 1, 2]]]
+
+[conditions.late_S]            # S irrelevant in the first half, consequential after
+objective = [[0.0, [0]], [600.0, [0, 2]]]
+
+[conditions.weak_prec]
+objective = [[0.0, [0, 2]]]
+event_A = { amp = [0.5, 1.5], p_precursor = 0.9 }
+
+[conditions.hi_noise]
+objective = [[0.0, [0, 2]]]
+noise = { sigma = [1.0, 1.0, 1.0, 1.0] }
+
+[conditions.corr_noise]
+objective = [[0.0, [0, 2]]]
+noise = { tau = 2.0, burst_rate = 0.0167 }
+
+[conditions.heavy_tail]
+objective = [[0.0, [0, 2]]]
+noise = { tail = "t3" }
+
+[a]
+n_dev = 16
+n_tune = 8
+n_eval = 32
+train_conditions = ["base", "switch_B"]   # development mixture (all three types labelled)
