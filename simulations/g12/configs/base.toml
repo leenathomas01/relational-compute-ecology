@@ -1,0 +1,19 @@
+# G1.2 base configuration: the G1.1 "anticipation necessary" benchmark (actuator delay 0.15 s,
+# pulses 0.12 s, cue lead 0.40 s; g11/configs/d_benchmark.toml) with FRESH seeds.
+inherit = "../../g11/configs/d_benchmark.toml"
+
+[meta]
+name = "g12_base"
+base_seed = 20261210
+
+[g12]
+network_seeds = [7, 101, 202, 303, 404]   # reservoir realizations (none selected)
+n_dev = 20            # development (training) episodes, split "dev", stage 3_cue
+n_val = 10            # validation episodes, split "tune", stage 3_cue
+n_eval = 20           # held-out seeds per evaluation stage, split "eval"
+n_features = 60       # matched feature capacity (30 per cue channel; reservoirs: 60 units)
+rep_candidates = 12   # equal representation-hyperparameter budget
+alphas = [1e-6, 1e-5, 1e-4, 1e-3, 1e-2, 1e-1, 1.0]
+eval_stages = ["1_stationary", "3_cue", "3_no_cue", "3_cue_shuffled", "6_misleading_cue"]
+cue_gate_threshold = 0.3   # observable cue detector used by event-gated learning
+cue_gate_window = 1.0      # s after a detected cue during which event-gated learning is open
