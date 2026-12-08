@@ -1,0 +1,17 @@
+# Roadmap — gates, not promises
+
+| Gate | Deliverable | Go/no-go |
+| --- | --- | --- |
+| G0 (current) | Architecture, claim ledger, protocols, references | Public critique of definitions, scope, baselines |
+| G1 | Reproducible digital toy models, dimensional checks, stability sweeps | Numerical convergence and matched controls |
+| G2 | Low-voltage E01 fixture, schematic, BOM, power calibration | Safe repeatable measurements |
+| G3 | Frozen preregistration and five comparator runs | Equal service, complete energy, honest negative results |
+| G4 | Adaptive routing, bypass, fatigue and mixing ablations | Incremental measured benefit, no hidden supervisor |
+| G5 | Transfer, shadow and incorporation extensions | Retention after disconnection, calibrated predictions, net benefit |
+| G6 | Scaling and workload inventory | Evidence of reduced infrastructure demand, not just relocated load |
+
+## Open questions
+
+Can the nine primitives be reduced to constrained adaptive coupling? What task equivalence survives heterogeneous transfer? How should residuals represent uncertainty rather than merely amplitude? Can local normalization and credit assignment beat their own overhead? When should a system retain a rare observation despite costly storage? Can exploration be made stable and compositional? When is physical shadow modeling cheaper than a small digital predictor? Which tasks justify their boundary-to-bulk ratio? Where does communication latency dominate?
+
+Start by opening issues linked to a claim ID and include evidence, an experiment, or a concrete counterexample. No dates or performance promises are implied.
