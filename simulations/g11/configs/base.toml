@@ -1,0 +1,18 @@
+# G1.1 base configuration: identical model parameters to G1 (configs/default.toml),
+# NEW seeds. Every G1.1 split (dev/tune/eval) is therefore disjoint from every G1 split.
+inherit = "../../configs/default.toml"
+
+[meta]
+name = "g11_base"
+base_seed = 20261209
+
+[g11]
+# probe datasets (experiments A, B): split "dev" = probe training, "tune" = alpha selection,
+# "eval" = held-out test
+n_train = 20
+n_val = 10
+n_test = 20
+probe_alphas = [1e-6, 1e-5, 1e-4, 1e-3, 1e-2, 1e-1, 1.0]   # penalty per sample on standardized features
+lags_s = [0.01, 0.02, 0.05, 0.1, 0.2, 0.3, 0.5, 0.75, 1.0, 1.5, 2.0]
+pred_horizons_s = [0.04, 0.2]
+n_boot = 2000

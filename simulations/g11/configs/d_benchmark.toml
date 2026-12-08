@@ -1,0 +1,199 @@
+# Experiment D — "make anticipation necessary". FROZEN before held-out evaluation
+# (see PREREGISTRATION.md §D). Timing (docs/DESIGN.md §D):
+#   actuator delay D*Ts = 0.15 s; earliest feedback effect after a pulse onset = (D+1)*Ts = 0.16 s
+#   pulse width W = 0.12 s < 0.16 s  -> no feedback-only controller can act during the pulse
+#   cue lead L = 0.40 s >= (D+1)*Ts  -> a valid cue leaves 0.24 s of intervention margin
+inherit = "base.toml"
+
+[meta]
+name = "g11_d_benchmark"
+
+[plant]
+delay_samples = 15
+
+[events]
+spike_amp = [0.4, 0.6]
+spike_width = 0.12
+cue_lead = 0.4
+min_gap = 1.5
+rate = 0.5
+
+[splits]
+dev_curriculum = ["1_stationary", "3_cue"]
+dev_rounds = 3
+tune_stages = ["1_stationary", "3_cue"]
+tune_seeds_per_stage = 3
+eval_stages = ["1_stationary", "3_cue", "3_no_cue", "3_cue_shuffled", "6_misleading_cue"]
+eval_seeds_per_stage = 20
+
+[tuning]
+n_candidates = 24
+
+# Arms (re-tuned on this benchmark with equal budgets). Ranges as in G1 unless noted.
+[arms.pid]
+kind = "pid"
+[arms.pid.params]
+Kp = [0.49, 0.05, 4.0, "log"]   # IMC/lambda default for theta = 0.155 s, lambda = 0.05 s
+Ki = [4.9, 0.2, 40.0, "log"]
+Kd = [0.005, 0.0005, 0.05, "log"]
+Tt = [0.1, 0.02, 1.0, "log"]
+tau_d = 0.01
+
+[arms.static_g1]
+kind = "rce"
+[arms.static_g1.params]
+eta = [10.0, 0.5, 80.0, "log"]
+mu = [5.0, 0.2, 50.0, "log"]
+lam = [0.01, 0.0001, 0.5, "log"]
+th_on = [0.03, 0.012, 0.1, "log"]
+th_off_ratio = [0.6, 0.3, 0.9, "lin"]
+tau_r = 0.1
+C_w = [6.0, 1.0, 20.0, "log"]
+C_v = 4.0
+coupling = [0.8, 0.3, 1.0, "lin"]
+in_scale = [1.0, 0.3, 3.0, "log"]
+fat_alpha = [5.0, 0.5, 20.0, "log"]
+fat_theta = 0.7
+fat_max = 0.5
+fat_trec = 1.0
+tau_e = 0.1
+dither = 0.0
+lam_g = 0.998
+gain_prior = 1.0
+g_min = 0.2
+g_max = 3.0
+bypass = 0
+fatigue_on = 1
+cascade_on = 1
+gain_est_on = 0
+gate_on = 1
+learn_eval = 0
+
+[arms.static_direct]
+kind = "rce"
+[arms.static_direct.params]
+eta = [10.0, 0.5, 80.0, "log"]
+mu = [5.0, 0.2, 50.0, "log"]
+lam = [0.01, 0.0001, 0.5, "log"]
+th_on = [0.03, 0.012, 0.1, "log"]
+th_off_ratio = [0.6, 0.3, 0.9, "lin"]
+tau_r = 0.1
+C_w = [6.0, 1.0, 20.0, "log"]
+C_v = 4.0
+coupling = [0.8, 0.3, 1.0, "lin"]
+in_scale = [1.0, 0.3, 3.0, "log"]
+fat_alpha = [5.0, 0.5, 20.0, "log"]
+fat_theta = 0.7
+fat_max = 0.5
+fat_trec = 1.0
+tau_e = 0.1
+dither = 0.0
+lam_g = 0.998
+gain_prior = 1.0
+g_min = 0.2
+g_max = 3.0
+bypass = 0
+fatigue_on = 1
+cascade_on = 1
+gain_est_on = 0
+gate_on = 1
+learn_eval = 0
+
+[arms.rce_g1]
+kind = "rce"
+[arms.rce_g1.params]
+eta = [10.0, 0.5, 80.0, "log"]
+mu = [5.0, 0.2, 50.0, "log"]
+lam = [0.01, 0.0001, 0.5, "log"]
+th_on = [0.03, 0.012, 0.1, "log"]
+th_off_ratio = [0.6, 0.3, 0.9, "lin"]
+tau_r = 0.1
+C_w = [6.0, 1.0, 20.0, "log"]
+C_v = 4.0
+coupling = [0.8, 0.3, 1.0, "lin"]
+in_scale = [1.0, 0.3, 3.0, "log"]
+fat_alpha = [5.0, 0.5, 20.0, "log"]
+fat_theta = 0.7
+fat_max = 0.5
+fat_trec = 1.0
+tau_e = 0.1
+dither = [0.03, 0.005, 0.1, "log"]
+lam_g = [0.998, 0.99, 0.9995, "lin"]
+gain_prior = 1.0
+g_min = 0.2
+g_max = 3.0
+bypass = 0
+fatigue_on = 1
+cascade_on = 1
+gain_est_on = 1
+gate_on = 1
+learn_eval = 1
+
+[arms.rce_direct]
+kind = "rce"
+[arms.rce_direct.params]
+eta = [10.0, 0.5, 80.0, "log"]
+mu = [5.0, 0.2, 50.0, "log"]
+lam = [0.01, 0.0001, 0.5, "log"]
+th_on = [0.03, 0.012, 0.1, "log"]
+th_off_ratio = [0.6, 0.3, 0.9, "lin"]
+tau_r = 0.1
+C_w = [6.0, 1.0, 20.0, "log"]
+C_v = 4.0
+coupling = [0.8, 0.3, 1.0, "lin"]
+in_scale = [1.0, 0.3, 3.0, "log"]
+fat_alpha = [5.0, 0.5, 20.0, "log"]
+fat_theta = 0.7
+fat_max = 0.5
+fat_trec = 1.0
+tau_e = 0.1
+dither = [0.03, 0.005, 0.1, "log"]
+lam_g = [0.998, 0.99, 0.9995, "lin"]
+gain_prior = 1.0
+g_min = 0.2
+g_max = 3.0
+bypass = 0
+fatigue_on = 1
+cascade_on = 1
+gain_est_on = 1
+gate_on = 1
+learn_eval = 1
+
+# Re-tuned REDUCED architecture: direct cue access, no cascade, no gain estimator,
+# no dither, no fatigue; only the reservoir + gated filtered-x readout learning remain.
+[arms.rce_min]
+kind = "rce"
+[arms.rce_min.params]
+eta = [10.0, 0.5, 80.0, "log"]
+mu = 1.0
+lam = [0.01, 0.0001, 0.5, "log"]
+th_on = [0.03, 0.012, 0.1, "log"]
+th_off_ratio = [0.6, 0.3, 0.9, "lin"]
+tau_r = 0.1
+C_w = [6.0, 1.0, 20.0, "log"]
+C_v = 4.0
+coupling = [0.8, 0.3, 1.0, "lin"]
+in_scale = [1.0, 0.3, 3.0, "log"]
+fat_alpha = 0.0
+fat_theta = 0.7
+fat_max = 0.5
+fat_trec = 1.0
+tau_e = 0.1
+dither = 0.0
+lam_g = 0.998
+gain_prior = 1.0
+g_min = 0.2
+g_max = 3.0
+bypass = 0
+fatigue_on = 0
+cascade_on = 0
+gain_est_on = 0
+gate_on = 1
+learn_eval = 1
+
+# No-retuning ablations of RCE_DIRECT (tuned rce_direct parameters, one change each)
+[ablations]
+rce_direct_no_cascade = { cascade_on = 0 }
+rce_direct_no_gain_estimator = { gain_est_on = 0, dither = 0.0 }
+rce_direct_no_fatigue = { fatigue_on = 0 }
+rce_direct_frozen_eval = { learn_eval = 0 }

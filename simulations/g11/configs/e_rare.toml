@@ -1,0 +1,9 @@
+# Experiment E — rare cued events (otherwise identical to base.toml)
+inherit = "base.toml"
+
+[meta]
+name = "g11_e_rare"
+
+[events]
+min_gap = 7.0
+rate = 0.1
