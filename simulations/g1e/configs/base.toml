@@ -1,0 +1,47 @@
+# G1E — relational composition. Frozen with the preregistration.
+[meta]
+base_seed = 20261209
+
+[signal]
+T = 512            # samples per scene
+L = 5              # FIR length of each component relationship (known design fact for all methods)
+fband = [0.03, 0.22]  # carrier band, cycles/sample (sum frequencies stay below Nyquist)
+sx = 0.01          # sensor noise on every channel
+sy = 0.05          # target noise
+amp = [0.5, 1.5]   # scene amplitude range per active component
+
+[dev]
+n_single = 3       # scenes per component alone (the third is the internal validation scene)
+n_pair = 3         # scenes per training pair (the third is the internal validation scene)
+n_test = 2         # scenes per held-out combination
+
+[task]
+floor = 0.2        # NRMSE quality floor
+floor_frac = 0.75  # fraction of worlds that must meet it
+
+[B]
+K = 8
+tune_worlds = 10
+eval_worlds = 30
+lam = [0.5, 1.0]   # |interaction strength|
+c = [0.5, 1.5]     # |component attribute| in structural families
+
+[C]
+K = 8
+eval_worlds = 30
+Q = 4000           # unsupervised samples after the teacher is removed
+fade_tau = [1000, 4000]
+
+[D]
+K = [4, 8, 16, 32]
+n_true = 3
+B_max = 8
+n_dev = 6
+n_val = 2
+n_test = 4
+tune_worlds = 10
+eval_worlds = 30
+
+[E]
+K = 8
+eval_worlds = 30
