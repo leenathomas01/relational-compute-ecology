@@ -1,0 +1,40 @@
+# G1F — selective shadow dynamics and interventional decisions. Frozen with the preregistration.
+[meta]
+base_seed = 20261210
+
+[env]
+dt = 0.1
+n_sub = 4          # RK4 substeps per sample in the true environment
+U = 1.0            # push magnitude
+D = 10             # push duration (samples)
+H = 40             # decision horizon (samples)
+Td = 40            # samples between decision points
+sv = 0.005         # sensor noise (both outputs)
+c_act = 0.02       # cost of any intervention
+P_viol = 2.0       # loss added if the safety bound is crossed within the horizon
+M_gt = 64          # ground-truth disturbance draws per action (draw 0 = the realized disturbance)
+
+[lin]
+sw = 1.0
+xmax = 1.5
+
+[nl]
+sw = 0.7
+xmax = 1.6
+
+[dev]
+n_dec = 100        # development decision points (random exploratory actions, logged)
+warm = 200
+
+[eval]
+n_dec = 100
+M = 32             # model rollouts per action
+W_sync = 400       # window that stands in for continuous synchronization
+W_od = 40          # on-demand estimation window
+budget = 0.25      # matched activation budget
+tune_worlds = 8
+eval_worlds = 30
+
+[task]
+capture_floor = 0.8   # fraction of the available improvement a method must capture
+viol_margin = 0.02    # allowed excess violation rate over the privileged planner
