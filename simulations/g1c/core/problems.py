@@ -148,8 +148,33 @@ def decode(theta):
 
 
 def round_xy(theta, inst):
-    """Rotation-aware rounding of an XY state: best of the n + 1 distinct half-plane cuts.
+    """Rotation-aware rounding of an XY state: best over every distinct half-plane cut.
+
+    s_i(alpha) = sign(cos(theta_i - alpha)) changes sign at alpha = theta_i + pi/2 (mod pi); alpha and
+    alpha + pi give globally flipped partitions (equal H). With k distinct boundaries on [0, pi) there are k
+    distinct partitions up to global flip, one per arc between consecutive boundaries; one candidate is taken at
+    the midpoint of every arc (including the wrap-around arc). Corrected 2026-12-09 (G1C erratum; the original
+    enumeration, kept as round_xy_superseded, tested alpha = theta_i and could miss partitions).
     Returns (s, H(s), operations) where operations counts sign evaluations and energy-term evaluations."""
+    b = np.sort(np.mod(np.asarray(theta, float) + np.pi / 2, np.pi))
+    keep = np.r_[True, np.diff(b) > 1e-12]
+    b = b[keep]
+    if len(b) > 1 and (b[0] + np.pi - b[-1]) <= 1e-12:  # boundaries at 0 and pi coincide modulo pi
+        b = b[:-1]
+    nxt = np.r_[b[1:], b[0] + np.pi]
+    cand = np.mod((b + nxt) / 2, np.pi)
+    best, bs = np.inf, None
+    for c in cand:
+        s = np.where(np.cos(theta - c) >= 0, 1.0, -1.0)
+        e = inst.H(s)
+        if e < best:
+            best, bs = e, s
+    return bs, float(best), len(cand) * (inst.n + inst.edges)
+
+
+def round_xy_superseded(theta, inst):
+    """ORIGINAL G1C implementation (defective: candidates at theta_i mod pi, not between boundaries
+    theta_i + pi/2 mod pi; misses partitions when phases cluster). Kept only to reproduce superseded results."""
     th = np.mod(theta, np.pi)
     cand = np.concatenate([[0.0], np.sort(th) + 1e-9])
     best, bs = np.inf, None

@@ -7,6 +7,8 @@ before any held-out run ([`../PREREGISTRATION.md`](../PREREGISTRATION.md)). Mech
 [`CRITERIA.md`](CRITERIA.md); raw rows: `A/`, `B/`, `C/`, `D/`, `E/`. Instances are fresh (base seed 20261213);
 optima for n ≤ 20 come from exhaustive enumeration. Implementation and analysis were AI-assisted (Claude).
 
+> **Erratum (2026-12-09).** `round_xy` (rotation-aware rounding) skipped some partitions; corrected and only A-6 rounding columns re-run — see [`ERRATUM_round_xy.md`](ERRATUM_round_xy.md). Effect: one cell changed (sk, n = 16: 0.84 → 0.91); the quoted range 84–100 % becomes **88–100 %**; no verdict and nothing in B–E changes. Superseded text is kept below and marked.
+
 ![G1C overview](figures/g1c_overview.png)
 
 ## Answer to the central question
@@ -39,7 +41,7 @@ magnitude.
 Two positive findings concern the reciprocal physics itself, not adaptivity:
 * The reciprocal dynamics behave exactly as the mathematics says (A passes every check).
 * Pure XY relaxation followed by rotation-aware rounding found the exact optimum in 84–100 % of runs on these
-  small instances (A-6). That is a relaxation plus a digital post-processing step, not a property of
+  small instances (A-6; 88–100 % after the rounding erratum — originally reported as 84–100 %). That is a relaxation plus a digital post-processing step, not a property of
   binarizing dynamics.
 
 ## A — correctness (all checks passed)
@@ -74,7 +76,7 @@ Two positive findings concern the reciprocal physics itself, not adaptivity:
   * Rank correlation between XY energy and the rounded discrete energy was only 0.02–0.64: a low continuous
     energy is weak evidence of a good discrete solution.
   * The strongly binarized decoder (K = 1) was optimal in only 7–80 % of runs, against 84–100 % for XY plus
-    rounding.
+    rounding (88–100 % after the rounding erratum).
 * **Can non-reciprocity unlock a solution? (A-7).**
   * Every binary configuration is an equilibrium for *any* coupling. Non-reciprocity can move a locked state
     only by destabilizing it.

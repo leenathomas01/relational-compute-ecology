@@ -134,3 +134,58 @@ def test_tts():
     assert M.tts99(1.0, 10) == 10
     assert M.tts99(0.0, 10) == float("inf")
     assert M.tts99(0.5, 10) == pytest.approx(10 * np.log(0.01) / np.log(0.5))
+
+
+# ---------------------------------------------------------------- erratum: rotation-aware rounding (2026-12-09)
+def _canon(s):
+    s = np.asarray(s)
+    return tuple(s if s[0] > 0 else -s)
+
+
+def _partitions_by_intervals(theta):
+    """Independent enumeration: one alpha strictly inside every arc between sorted sign-change angles,
+    computed from the boundaries theta_i - pi/2 and theta_i + pi/2 on the full circle (no mod-pi shortcut)."""
+    bnd = np.sort(np.mod(np.r_[theta - np.pi / 2, theta + np.pi / 2], 2 * np.pi))
+    nxt = np.r_[bnd[1:], bnd[0] + 2 * np.pi]
+    out = set()
+    for a, b in zip(bnd, nxt):
+        if b - a > 1e-12:
+            out.add(_canon(np.where(np.cos(theta - (a + b) / 2) >= 0, 1, -1)))
+    return out
+
+
+class _Pseudo:
+    def __init__(self, n, rng):
+        J = np.triu(rng.choice([-1.0, 1.0], (n, n)), 1)
+        self.J_raw = J + J.T
+        self.n, self.edges = n, n * (n - 1) // 2
+
+    def H(self, s):
+        return 0.5 * s @ self.J_raw @ s
+
+
+ADVERSARIAL = [np.array([0.0, 0.1, 0.2]), np.array([1.0, 1.05, 1.1, 1.2, 1.3]), np.array([0.3, 0.3 + np.pi, 0.9, 2.0]),
+               np.array([0.0, np.pi / 2, np.pi, 3 * np.pi / 2]), np.array([0.2, 0.2, 0.2 + 1e-7, 2.5]),
+               np.full(6, 0.7), np.array([0.0, 1e-9, np.pi - 1e-9, np.pi])]
+
+
+def test_round_xy_covers_every_partition():
+    r = np.random.default_rng(11)
+    cases = ADVERSARIAL + [r.uniform(0, 2 * np.pi, n) for n in (5, 8, 12) for _ in range(20)] + \
+        [r.normal(1.0, 0.05, n) for n in (6, 10) for _ in range(10)]
+    for theta in cases:
+        inst = _Pseudo(len(theta), r)
+        want = _partitions_by_intervals(theta)
+        best_true = min(inst.H(np.array(p, float)) for p in want)
+        _, e, _ = P.round_xy(theta, inst)
+        assert e == pytest.approx(best_true)
+        assert len(want) <= len(theta)                  # at most n distinct partitions up to global flip
+
+
+def test_superseded_rounding_can_miss_partitions():
+    theta = np.array([1.0, 1.05, 1.1, 1.2, 1.3])
+    inst = _Pseudo(5, np.random.default_rng(0))
+    inst.J_raw = np.ones((5, 5)) - np.eye(5)           # antiferromagnetic: any split beats "all equal"
+    best_true = min(inst.H(np.array(p, float)) for p in _partitions_by_intervals(theta))
+    assert P.round_xy(theta, inst)[1] == pytest.approx(best_true)
+    assert P.round_xy_superseded(theta, inst)[1] > best_true + 1e-9
