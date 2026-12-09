@@ -8,8 +8,9 @@ firmware's own C code. Run from this directory as `python -m h01.<module>`.
 | `h01.stimulus make` | Seeded schedule for a condition → `schedule.json` (ground truth) + `ground_truth_events.csv` |
 | `h01.stimulus header` | Fixture firmware header (`firmware/fixture/src/schedule_gen.h`) from a schedule and the LED calibration |
 | `h01.fixture_log` | Parse the fixture's binary UART log → sync, reference, received-packet and stimulus tables |
-| `h01.align` | Pair meter-observed sync pulses with fixture sync frames (coded widths) and fit clock maps |
-| `h01.score` | Recall, timely recall, latency, false alarms, nuisance acceptance, duplicates, characterization errors, bootstrap CIs |
+| `h01.align` | Pair meter-observed sync pulses with fixture sync frames (coded widths); node clock map from the hardware clock marker; one-way radio latency without arrival fitting |
+| `h01.score` | One-to-one matching (primary "optimal", sensitivity "causal greedy"), recall, timely recall, recognition latency, false alarms, nuisance acceptance, duplicates, ambiguity; characterization (information) errors and summary |
+| `h01.stats` | Mutually exclusive energy verdicts, boundary-targeted sample size, schedule-clustered intervals for proportions, paired differences and rates |
 | `h01.energy` | Integrate the meter trace over the observation window, apply calibration, marker-based allocation |
 | `h01.sod` | Decode packets; zero-order-hold reconstruction; loss, resynchronization, payload and latency metrics |
 | `h01.calib` | Fit meter calibration from known loads; pulse-charge check |

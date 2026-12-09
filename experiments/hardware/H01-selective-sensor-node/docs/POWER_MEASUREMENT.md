@@ -44,7 +44,7 @@ cannot meet it, the experiment reports "not resolvable with this instrument" ins
 
 * Source mode at 3.000 V; sense leads at the node's terminals if the instrument supports remote
   sensing; otherwise measure the lead drop at 15 mA once (step M0) and correct.
-* Node markers DET, WAKE, RADIO, ADC → meter logic D0–D3; fixture sync → D7. Logic-port supply from
+* Node markers DET, WAKE, RADIO, ADC → meter logic D0–D3; node clock marker → D4; fixture sync → D7. Logic-port supply from
   the fixture's 3.3 V. Verify the logic inputs draw < 100 nA from a node pin held high (step M0).
 * No other wire touches the node. No oscilloscope probe, no debugger, no serial terminal during an
   energy run (Nordic's DK guide warns that a connected serial terminal makes current measurements
@@ -64,17 +64,19 @@ cannot meet it, the experiment reports "not resolvable with this instrument" ins
 
 ## 5. Characterization of the node (K-series; before any comparison run)
 
+The order and the mandatory/optional split are in [`BENCH_CHECKLIST.md`](BENCH_CHECKLIST.md).
+
 These measurements replace the assumptions in `../estimates/parameters.toml`. They are
 **characterization**, not results, and are reported in their own table.
 
 | Step | Image / setup | Measures |
 | --- | --- | --- |
-| K0 floor | `ARM_FLOOR` with and without DK flash power-down; before and after a debugger attach + power cycle | DK floor vs PS System-ON figure; flash and debug overheads |
+| K0 floor | `ARM_FLOOR` with and without DK flash power-down, with and without the clock marker (`CLOCK_MARK=0`); before and after a debugger attach + power cycle | DK floor vs PS System-ON figure; flash, debug and clock-marker overheads |
 | K1 analog | C-board only (J2 closed, J1 to a bench source); S-board alone | comparator + ladder + divider static current; trip/release levels and offsets; τ_p; τ_b; pin leakage on TR1/TR2 (compare trace voltage with and without the ADC pin connected); DC/DC on vs off effect on thresholds; LED-path latency |
 | K2 SAADC | `ARM_B_LP` with Δ huge (no wakes) at 128/256/512/1024 Hz; event-aligned average current around each RTC tick | charge per isolated conversion (the central unknown) and its rate dependence |
 | K3 DMA | `ARM_B_RING` and `ARM_A` at the same f_s; compare with K2 | extra current of EasyDMA multi-sample buffers between samples |
 | K4 CPU | WAKE marker widths and event-aligned current in all images | wake overhead, per-sample detector time, feature time |
-| K5 LPCOMP | small test image enabling LPCOMP in System ON (not part of the arms) | whether the ≈ 17 µA forum figure holds; decides whether a B-LPCOMP variant is worth adding |
+| K5 LPCOMP | `ARM_B_LPCOMP` idle (no events) vs `ARM_FLOOR`; then on a tuning schedule | real System-ON cost of LPCOMP (prior: ≈ 17 µA forum figure), UP→wake latency, trip level vs REFSEL, behaviour with/without 50 mV hysteresis. Inclusion in B-best is decided by complete energy and quality in the tuning split, not by this current alone |
 | K6 radio | `ARM_C ... COMMS_EVENT` with a strong-event schedule; `ARM_SOD` | charge per acknowledged packet, per retry, HFXO start-up; arrival latency |
 
 ## 6. Complete-system energy accounting procedure
@@ -109,6 +111,7 @@ For each run:
 | Persistence circuitry | Arm C; K1 static + duty-dependent charging from the C-board current vs comparator-1 duty |
 | MCU sleep | K0 floor (System ON, RTC, retained RAM sections) |
 | Wake transitions | K4 event-aligned profiles × wake counts (run log) |
+| Clock marker (instrumentation, identical in all arms) | K0 difference with/without `CLOCK_MARK` |
 | ADC conversions | K2 charge per conversion × conversions (rate × time, captures × 512, trace reads × 2) |
 | Pre-trigger buffers | K3 DMA idle current; RAM retention difference (K0 with different RAM power configurations) |
 | Memory | Retained RAM sections (configured: 64 kB, RAM8 off); flash reads inside CPU charge |

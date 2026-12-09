@@ -17,12 +17,12 @@ Budget roughly: two evenings to build, one week of characterization and pilot, t
 
 ```bash
 cd experiments/hardware/H01-selective-sensor-node
-python -m pytest tests                       # 17 tests, synthetic data only
+python -m pytest tests                       # 63 tests, synthetic data only
 cd firmware/node && make matrix NRFX_DIR=... CMSIS_DIR=...
 cd ../../simulation && python3 analyze_frontend.py   # after: cd netlists && ngspice -b *.cir
 ```
 
-Expected: all tests pass; 20 node images build; simulations reproduce `simulation/results/*.md`.
+Expected: all tests pass; 25 node images build; simulations reproduce `simulation/results/*.md`.
 
 ## 2. Build the boards
 
@@ -39,12 +39,15 @@ Check: with power off, resistance from node VDD to anything in the fixture domai
 
 ## 3. Calibration and characterization (no comparisons yet)
 
+Follow [`BENCH_CHECKLIST.md`](BENCH_CHECKLIST.md) in order; it is the authoritative list of
+mandatory and optional first measurements and of the gate before confirmatory testing.
+
 1. Meter M0–M3 (`POWER_MEASUREMENT.md` §4); save `calib/meter_<date>.json` with `h01.calib`.
 2. Optical S1 (LED transfer table) and S2 (noise gain); save `calib/led_cal.json`.
 3. Node K0–K6. Fill the characterization table of the preregistration template.
 4. Set the arm-C threshold by measurement (`CIRCUITS.md`, "Setting the threshold"); record trip and
    release levels; convert to ADC counts for the digital arms.
-5. Reference ceiling runs (S recorded directly) for each condition.
+5. Offline reference benchmark runs (S recorded directly) for each condition.
 
 Stop and fix the design if: the DK floor exceeds the PS figure by > 2 µA after the flash power-down;
 trace pin leakage offsets exceed 2 mV (switch to buffered traces); M3 integration error > 3 % (use a

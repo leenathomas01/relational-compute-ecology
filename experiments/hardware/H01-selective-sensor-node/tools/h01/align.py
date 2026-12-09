@@ -2,7 +2,19 @@
 
 Three clocks: fixture TIMER1 (µs, HFXO; also the stimulus and receiver clock), the power meter
 (s; also records the node's GPIO markers and the fixture's sync pulses on its logic inputs), and
-the node RTC1 (32768 Hz ticks, LFXO). Stimulus tick k is commanded at
+the node RTC1 (32768 Hz ticks, LFXO).
+
+INDEPENDENT SYNCHRONIZATION (audit 2026-12-09). Node ticks must never be mapped to fixture time
+by fitting them against radio ARRIVAL times: the fit's offset would absorb the mean one-way delay
+(sample-to-transmit queueing, radio ramp-up, airtime to address match), so "arrival latency" would
+come out as jitter around zero. Instead the node toggles PIN_MK_CLOCK at RTC1 ticks t0 + k·P by
+hardware (RTC compare -> PPI -> GPIOTE); the meter records those edges next to the fixture's coded
+sync pulses, giving node ticks -> meter seconds -> fixture µs through two fits that never involve
+the radio. Arrival latency = arrival (fixture) - node timestamp mapped through that chain. If the
+clock marker is unavailable, only latency jitter is identifiable and the absolute one-way delay
+must be reported as unidentifiable (`arrival_fit_offset` documents what such a fit absorbs).
+
+Stimulus tick k is commanded at
     t_fixture = start_at_us + 250 µs * k   (+ a constant PWM latency measured in step K1).
 Alignment is a least-squares linear fit (offset + rate) between paired timestamps; residuals are
 reported and must be below the latency resolution required by the preregistration.
@@ -79,3 +91,38 @@ def stimulus_tick_to_fixture_us(tick, start_at_us=200_000, pwm_latency_us=0.0):
 
 def stimulus_s_to_fixture_us(t_s, start_at_us=200_000, pwm_latency_us=0.0):
     return start_at_us + 1e6 * np.asarray(t_s) + pwm_latency_us
+
+
+def node_clock_edges(edge_meter_s, t0_ticks, period_ticks, max_rel_jitter=0.01):
+    """Pair meter-observed clock-marker edges (both polarities, in order, starting with the first
+    edge after node power-up) with node RTC ticks t0 + k*period. Raises if an edge is missing or
+    spurious (spacing outside period ± 1 %)."""
+    e = np.asarray(edge_meter_s, float)
+    p_s = period_ticks / 32768.0
+    gaps = np.diff(e)
+    if len(gaps) and np.any(np.abs(gaps / p_s - 1) > max_rel_jitter):
+        raise ValueError("clock-marker edges not at the expected spacing: missing or spurious edge")
+    ticks = t0_ticks + period_ticks * np.arange(len(e), dtype=np.int64)
+    return ticks, e
+
+
+def node_to_fixture(ticks, node_fit, meter_fit):
+    """node ticks -> meter s (node_fit: meter_s = a*ticks + b) -> fixture µs (meter_fit:
+    fixture_s = a*meter_s + b, from pair_sync/fit_linear with fixture µs / 1e6)."""
+    a1, b1 = node_fit[:2]
+    a2, b2 = meter_fit[:2]
+    return 1e6 * (a2 * (a1 * np.asarray(ticks, float) + b1) + b2)
+
+
+def arrival_latency_us(node_ticks, arrival_fixture_us, node_fit, meter_fit):
+    """One-way latency from the node timestamp in a packet to its PPI-captured address match at the
+    receiver, using the independent clock chain."""
+    return np.asarray(arrival_fixture_us, float) - node_to_fixture(node_ticks, node_fit, meter_fit)
+
+
+def arrival_fit_offset(node_ticks, arrival_fixture_us):
+    """DIAGNOSTIC ONLY. Fit fixture µs against node ticks using arrivals and return the residual
+    'latencies'. Their mean is ~0 by construction: the true mean delay has been absorbed into the
+    fitted offset. Kept to show, in reports, what a radio-only alignment cannot identify."""
+    a, b, rms, n = fit_linear(np.asarray(node_ticks, float), np.asarray(arrival_fixture_us, float))
+    return np.asarray(arrival_fixture_us, float) - (a * np.asarray(node_ticks, float) + b)

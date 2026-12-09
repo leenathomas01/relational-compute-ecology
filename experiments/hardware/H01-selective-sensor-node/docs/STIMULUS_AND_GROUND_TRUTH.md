@@ -90,8 +90,10 @@ PWM 16 kHz -> 2-pole RC (1.6 kHz) -> V-to-I LED driver -> IR LED -> diffuser -> 
 4. **Detection times.** A detection is a rising DET marker on the meter's logic input, mapped to
    stimulus time. Latency is DET time minus commanded onset (minus the measured LED-path latency).
    The node's own timestamps (RTC ticks in the run log and radio packets) are used for
-   characterization and send-on-delta reconstruction, mapped through a fit of node ticks against
-   radio arrival times or DET edges.
+   characterization and send-on-delta reconstruction. They are mapped to fixture time through the
+   node's hardware clock marker (GPIO toggle every 10 s at RTC ticks t0 + k·P, recorded on meter
+   logic input D4) and the fixture sync — never by fitting them to radio arrival times or to DET
+   edges, which would absorb real delays into the clock offset.
 5. **No arm sees truth.** The node receives nothing from the fixture except light. The receiver
    learns nothing about events. The analysis joins truth and detections only after a run is closed
    and its raw files are hashed into the manifest.

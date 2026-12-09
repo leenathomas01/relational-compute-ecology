@@ -248,10 +248,43 @@ def test_fixture_log_parse_and_unwrap():
 
 
 def test_runlog_decode():
-    head = [0x48303152, 4, 2, 0, 256, 205] + [0] * 6 + [2, 0, 0, 0, 0, 0, 0]
+    head = [0x48303152, 4, 2, 0, 256, 205] + [0] * 6 + [2, 0, 0, 0, 0, 0, 0] + [327680, 327680]
     blob = struct.pack(f"<{len(head)}I", *head)
     blob += readout.REC.pack(1000, 1700, 340, 30, 5, 210, 0, 0, 0, 0x21, 3, 0)
     blob += readout.REC.pack(2000, 1690, 170, 25, 5, 205, 12, 0, 0, 0x21, 3, 1)
     blob += bytes(readout.REC.size * (readout.LOG_N - 2))
     d = readout.decode(blob)
     assert d["header"]["arm"] == 4 and len(d["records"]) == 2 and d["records"][1]["precursor"] == 12
+    assert d["header"]["clock_mark_period_ticks"] == 327680
+
+
+def test_clock_marker_alignment_preserves_one_way_latency_arrival_fit_does_not():
+    """Synthetic: node LFXO runs 30 ppm fast, meter and fixture clocks differ by offset and rate,
+    true one-way delay is 1.8 ms + jitter. Independent marker chain recovers it; a fit against
+    arrivals absorbs it into the offset."""
+    rng = np.random.default_rng(5)
+    node_rate = 32768 * (1 + 30e-6)                    # node ticks per true second
+    m_off, m_rate = 3.21, 1 - 12e-6                     # meter_s = (true_s - m_off) * m_rate
+    f_off = 0.2                                          # fixture_s = true_s + f_off
+    true_to_meter = lambda t: (t - m_off) * m_rate
+    # clock-marker edges (node ticks t0 + kP) observed by the meter
+    t0, P = 327680, 327680
+    k = np.arange(400)
+    edge_true = (t0 + k * P) / node_rate
+    ticks, e = align.node_clock_edges(true_to_meter(edge_true) + rng.normal(0, 2e-6, len(k)), t0, P)
+    node_fit = align.fit_linear(ticks, e)
+    # coded sync (fixture) observed by the meter
+    fx = _fixture_sync(4000)
+    sync_true = np.array([f["t_rise_us"] / 1e6 - f_off for f in fx])
+    x, y = align.pair_sync(true_to_meter(sync_true), np.array([f["width_us"] / 1e6 for f in fx]), fx)
+    meter_fit = align.fit_linear(x, y / 1e6)
+    # packets: sampled at node tick n, address match 1.8 ms (+ jitter) later
+    n_ticks = np.sort(rng.integers(500_000, 100_000_000, 300))
+    delay = 1.8e-3 + rng.exponential(0.2e-3, len(n_ticks))
+    arrival_us = 1e6 * (n_ticks / node_rate + delay + f_off)
+    lat = align.arrival_latency_us(n_ticks, arrival_us, node_fit, meter_fit)
+    assert abs(np.mean(lat) / 1e3 - np.mean(delay) * 1e3) < 0.05      # ms, recovered
+    absorbed = align.arrival_fit_offset(n_ticks, arrival_us)
+    assert abs(np.mean(absorbed)) < 1.0                                  # µs: delay vanished
+    with pytest.raises(ValueError):
+        align.node_clock_edges(np.delete(e, 50), t0, P)

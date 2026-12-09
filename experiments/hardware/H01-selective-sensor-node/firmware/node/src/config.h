@@ -15,6 +15,7 @@
 #define ARM_C        4   /* analog comparator + persistence wake; history per C_HIST */
 #define ARM_SOD      5   /* send-on-delta / periodic transmission study (no detection) */
 #define ARM_FLOOR    6   /* do-nothing floor: System ON idle + RTC only (step K0) */
+#define ARM_B_LPCOMP 7   /* on-chip LPCOMP wake + timed persistence check (step K5 and arm-B candidate) */
 #ifndef ARM
 #define ARM ARM_A
 #endif
@@ -66,9 +67,31 @@
 #define NOISE_SIGMA_COUNTS 68   /* 20 mV; replaced by the calibrated value */
 
 /* ---- B-adc-lp ---- */
-#define B_LP_BASELINE_PERIOD_TICKS 32768u   /* 1 s baseline/limit update */
+#ifndef B_LP_BASELINE_HZ
+#define B_LP_BASELINE_HZ 1u                 /* sparse baseline/limit update rate: 1, 4 or 16 Hz
+                                               (digital optimization budget, audit 2026-12-09) */
+#endif
+#define B_LP_BASELINE_PERIOD_TICKS (32768u / B_LP_BASELINE_HZ)
 #define B_LP_CANDIDATE_MAX_SAMPLES 64u      /* leave candidate mode after this many samples
                                                without a decision (p decayed) */
+
+/* ---- B-LPCOMP (on-chip low-power comparator) ---- */
+#ifndef LPCOMP_PSEL
+#define LPCOMP_PSEL     4u                  /* AIN4 = P0.28: second connection to S (SAADC keeps AIN0) */
+#endif
+#ifndef LPCOMP_REFSEL
+#define LPCOMP_REFSEL   9u                  /* Ref3_16Vdd: 0.5625 V at 3.0 V (fixed threshold; see docs) */
+#endif
+#ifndef LPCOMP_HYST
+#define LPCOMP_HYST     0u                  /* 1 = 50 mV on-chip hysteresis */
+#endif
+#define LPCOMP_PERSIST_TICKS 655u           /* 20 ms strict persistence (any DOWN cancels) */
+
+/* ---- node clock marker (independent node-clock synchronization, audit 2026-12-09) ---- */
+#ifndef CLOCK_MARK
+#define CLOCK_MARK      1                   /* hardware-timed toggle of PIN_MK_CLOCK every period */
+#endif
+#define CLOCK_MARK_PERIOD_TICKS 327680u     /* 10 s of RTC1 ticks */
 
 /* ---- send-on-delta ---- */
 #ifndef SOD_DELTA_COUNTS

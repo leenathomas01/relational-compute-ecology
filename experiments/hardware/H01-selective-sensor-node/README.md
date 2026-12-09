@@ -1,6 +1,6 @@
 # H01 — selective sensor node: first physical demonstrator (design package)
 
-> **Status (2026-12-08): DESIGNED, NOT BUILT, NOT EXECUTED.** This folder is a proposed engineering
+> **Status (2026-12-09): DESIGNED AND PRE-CONSTRUCTION AUDITED; NOT BUILT, NOT EXECUTED.** This folder is a proposed engineering
 > package for human review and construction. It contains no measurements and is not evidence that
 > any hardware works. Circuits are candidates (simulated only with idealized models), firmware is
 > compiled but has never run, and every energy number in it is a datasheet-based estimate or a
@@ -34,7 +34,8 @@ an AC-coupled baseline, then an RC persistence stage, which wakes the MCU only f
 excursions; the MCU then captures and characterizes the event. All arms run identical post-detection
 code, and the digital detector is the sampled form of the analog rule. Energy is the integral of
 V·I at the node's single supply entry point over identical observation windows, after a quality gate
-(including an absolute recall anchor against an offline reference ceiling) has been passed.
+(including an absolute recall anchor against an offline reference benchmark) has been passed;
+what each design retains about the events is scored against a separate information gate.
 
 ## Contents (mapped to the request)
 
@@ -57,6 +58,8 @@ V·I at the node's single supply entry point over identical observation windows,
 | Raw data schema | [`data-schema/`](data-schema/SCHEMA.md) |
 | Experimental preregistration template | [`preregistration/PREREGISTRATION_TEMPLATE.md`](preregistration/PREREGISTRATION_TEMPLATE.md) |
 | Reproduction instructions | [`docs/REPRODUCTION.md`](docs/REPRODUCTION.md) |
+| Minimal bench checklist (first measurements, mandatory vs optional, gate before confirmatory runs) | [`docs/BENCH_CHECKLIST.md`](docs/BENCH_CHECKLIST.md) |
+| Pre-construction audit: changes and unresolved risks | [`docs/AUDIT_2026-12-09.md`](docs/AUDIT_2026-12-09.md) |
 | Analysis tools and tests | [`tools/`](tools/README.md), [`tests/`](tests/test_tools.py) |
 
 ## Three kinds of evidence, kept apart
@@ -86,6 +89,20 @@ V·I at the node's single supply entry point over identical observation windows,
   assumed 15 nC per isolated SAADC conversion it predicts arm C 33–82 % below the cheaper digital
   variant at 128–1024 Hz (60 events/h, base noise), but the prediction flips to a slight loss if a
   conversion costs only 1–2 nC and 128 Hz sampling survives the quality gate. No datasheet gives that charge; it is the first thing the bench must measure (step K2).
+
+## Pre-construction audit (2026-12-09)
+
+A focused audit before freezing the protocol ([full log](docs/AUDIT_2026-12-09.md)) changed:
+one-to-one event/detection matching (the first scorer let one detection credit several events);
+recognition latency separated from retrospective onset estimation; two research questions (matched
+rule vs best system) with prospective optimization budgets for both sides; the B-LP sparse baseline
+made configurable after its noise was shown to be ≈ 13× that of the continuous baseline at 1 Hz (and
+a hard-wired 1 Hz coefficient fixed); on-chip LPCOMP turned from an a-priori exclusion into a
+measured variant; a separate information gate and energy–information frontier; mutually exclusive
+energy verdicts; sample size aimed at clearing the preregistered boundary; schedule-clustered
+intervals; "reference ceiling" renamed "offline reference benchmark"; node clock alignment made
+independent of radio arrivals through a hardware clock marker; and a minimal bench checklist. The
+original design remains in commit `c050439`.
 
 ## Known limitations and open risks
 

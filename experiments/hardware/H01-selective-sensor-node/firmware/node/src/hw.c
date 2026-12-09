@@ -1,5 +1,7 @@
 /* H01 node hardware helpers. Register-level, nRF52840. UNTESTED ON HARDWARE. */
 #include "hw.h"
+#include "config.h"
+#include "node.h"
 
 static volatile uint32_t rtc1_overflows;
 volatile uint8_t hw_timeout_flag;
@@ -10,6 +12,13 @@ void RTC1_IRQHandler(void)
         NRF_RTC1->EVENTS_OVRFLW = 0;
         rtc1_overflows++;
     }
+#if CLOCK_MARK
+    if (NRF_RTC1->EVENTS_COMPARE[2]) {
+        NRF_RTC1->EVENTS_COMPARE[2] = 0;
+        /* the edge itself was produced by PPI at the compare instant; only re-arm here */
+        NRF_RTC1->CC[2] = (NRF_RTC1->CC[2] + CLOCK_MARK_PERIOD_TICKS) & 0xFFFFFFu;
+    }
+#endif
     if (NRF_RTC1->EVENTS_COMPARE[1]) {
         NRF_RTC1->EVENTS_COMPARE[1] = 0;
         NRF_RTC1->INTENCLR = RTC_INTENCLR_COMPARE1_Msk;
@@ -91,6 +100,29 @@ static void dk_flash_deep_power_down(void)
 }
 #endif
 
+#if CLOCK_MARK
+/* Node clock marker: RTC1 COMPARE[2] -> PPI ch 8 -> GPIOTE task toggles PIN_MK_CLOCK every
+ * CLOCK_MARK_PERIOD_TICKS. Edge k occurs at RTC1 tick t0 + k * period (hardware-timed, no CPU in
+ * the timing path); the power meter records the edges on a logic input, so node timestamps map
+ * to meter time (and through the sync pulses to fixture time) without using radio arrivals.
+ * Cost: one CPU wake per period to re-arm CC[2]; identical in every arm and reported. */
+static void clock_mark_init(void)
+{
+    NRF_GPIOTE->CONFIG[7] = (GPIOTE_CONFIG_MODE_Task << GPIOTE_CONFIG_MODE_Pos) |
+                            (PIN_MK_CLOCK << GPIOTE_CONFIG_PSEL_Pos) | (1u << GPIOTE_CONFIG_PORT_Pos) |
+                            (GPIOTE_CONFIG_POLARITY_Toggle << GPIOTE_CONFIG_POLARITY_Pos) |
+                            (GPIOTE_CONFIG_OUTINIT_Low << GPIOTE_CONFIG_OUTINIT_Pos);
+    uint32_t t0 = (NRF_RTC1->COUNTER + CLOCK_MARK_PERIOD_TICKS) & 0xFFFFFFu;
+    NRF_RTC1->CC[2] = t0;
+    NRF_RTC1->EVENTS_COMPARE[2] = 0;
+    NRF_RTC1->EVTENSET = RTC_EVTENSET_COMPARE2_Msk;
+    NRF_RTC1->INTENSET = RTC_INTENSET_COMPARE2_Msk;
+    hw_ppi(8, &NRF_RTC1->EVENTS_COMPARE[2], &NRF_GPIOTE->TASKS_OUT[7]);
+    h01_runlog.clock_mark_t0_ticks = t0;            /* RTC1 starts at 0 just before: no overflow yet */
+    h01_runlog.clock_mark_period_ticks = CLOCK_MARK_PERIOD_TICKS;
+}
+#endif
+
 void hw_init(void)
 {
     NRF_POWER->DCDCEN = 1;                      /* REG1 DC/DC (DK has the inductor; verify) */
@@ -108,6 +140,9 @@ void hw_init(void)
     ram_power_init();
 #if DK_FLASH_DPD
     dk_flash_deep_power_down();
+#endif
+#if CLOCK_MARK
+    clock_mark_init();
 #endif
     SCB->SCR |= SCB_SCR_SEVONPEND_Msk;
 }

@@ -1,7 +1,9 @@
 """Send-on-delta and periodic-transmission reconstruction at the receiver.
 
 Inputs: received packets (fixture_rx.csv decoded: type, seq, node_ticks, value(s), t_addr_us,
-crc_ok, acked, deaf), a node->fixture clock map (align.fit_linear on node_ticks vs arrival), and a
+crc_ok, acked, deaf), a node->fixture clock map built from the node's hardware clock marker and
+the fixture sync pulses (align.node_to_fixture; never a fit against packet arrivals, which would
+absorb the true one-way delay into the clock offset), and a
 reference signal on the fixture timebase (expected S, from the commanded stimulus through the
 calibrated sensor model, or S measured directly in a characterization run).
 

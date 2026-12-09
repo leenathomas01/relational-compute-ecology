@@ -3,7 +3,7 @@
 Read it AFTER the measurement window ends (attaching a debugger powers the debug domain and
 changes the current; the run's energy window must already be closed). Example with nrfjprog:
     ADDR=$(arm-none-eabi-nm build/<variant>/<image>.elf | awk '/ h01_runlog$/{print $1}')
-    nrfjprog --memrd 0x$ADDR --w 32 --n 9292 > runlog.txt      # 19*4 + 256*36 bytes
+    nrfjprog --memrd 0x$ADDR --w 32 --n 9300 > runlog.txt      # 21*4 + 256*36 bytes
 then: python -m h01.readout runlog.txt --out runlog.json
 (Or dump binary with pyOCD/OpenOCD and pass --binary.) Layout sizes are enforced by
 _Static_assert in node.h, so a firmware change that breaks this decoder fails to compile.
@@ -15,7 +15,8 @@ import struct
 
 HEAD = ["magic", "arm", "c_hist", "comms", "fs_b", "delta_counts", "wakes", "limit_events",
         "candidates", "captures", "blocks", "trace_reads", "n_det", "n_dropped_log", "tx_attempts",
-        "tx_failures", "tx_bytes_ota", "sod_sent", "sod_keyframes"]
+        "tx_failures", "tx_bytes_ota", "sod_sent", "sod_keyframes", "clock_mark_t0_ticks",
+        "clock_mark_period_ticks"]
 LOG_N = 256
 REC = struct.Struct("<I6i3BxBBxx")       # t_trigger, feat_out_t (6 int32 + 3 uint8 + pad), hist, tx, pad
 assert REC.size == 36

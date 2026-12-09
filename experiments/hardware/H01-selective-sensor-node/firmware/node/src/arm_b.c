@@ -5,8 +5,9 @@
  *            PPI with a one-sample buffer, so the CPU and EasyDMA stay idle between samples. The
  *            SAADC's hardware limit (CH0 LIMITH = baseline + delta + hyst) wakes the CPU; the CPU
  *            then runs the detector on every sample ("candidate mode") until it fires or the
- *            persistence state decays. The baseline is updated once per second from a single
- *            sample (sparse EWMA with the same tau_b). After a detection a 512-sample capture at
+ *            persistence state decays. The baseline is updated B_LP_BASELINE_HZ times per second
+ *            (1, 4 or 16 Hz) from a single sample (sparse EWMA with the same tau_b). Its noise is
+ *            larger than a continuous baseline's (docs/ARMS_AND_BLOCK_DIAGRAMS.md, audit section). After a detection a 512-sample capture at
  *            1024 Hz feeds the shared feature code; the only history is the baseline state.
  *
  * ARM_B_RING (digital pre-trigger history) RTC2 TICK -> SAMPLE into an 8 s EasyDMA ring in
@@ -84,9 +85,10 @@ void arm_init(void)
 {
     det_config(&cfg, (float)FS_B, TAU_B_S, TAU_P_S, DELTA_COUNTS, HYST_COUNTS, P_TRIP, P_HYST,
                REFRACT_S, PROTECT_BASELINE);
-    /* sparse baseline: one sample per second -> a = exp(-1 / tau_b) */
+    /* sparse baseline: one sample per update period -> a = exp(-1 / (B_LP_BASELINE_HZ * tau_b)).
+     * (Before the 2026-12-09 audit the coefficient was hard-wired to 1 Hz.) */
     det_cfg_t c1;
-    det_config(&c1, 1.0f, TAU_B_S, TAU_P_S, 0, 0, P_TRIP, P_HYST, 0.0f, 0);
+    det_config(&c1, (float)B_LP_BASELINE_HZ, TAU_B_S, TAU_P_S, 0, 0, P_TRIP, P_HYST, 0.0f, 0);
     a_sparse_q16 = c1.a_b_q16;
     det_reset(&st, adc_single(AIN_S, 0));
     adc_lp_start(FS_B, -32768, limit_hi(), on_limit, on_sample);

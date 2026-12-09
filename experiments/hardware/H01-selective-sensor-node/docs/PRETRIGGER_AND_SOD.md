@@ -14,6 +14,34 @@ time before a trigger, on the same events.
 | Analog temporal trace | `ARM_C C_HIST=2` | two exponentially weighted averages (τ ≈ 1.0 s and 4.6 s) on capacitors | two 680 kΩ / film-cap networks fed from the sensor buffer; two conversions per wake |
 | None | `ARM_C C_HIST=0`; `ARM_B_LP` (keeps only its running baseline) | nothing (C) or the detector's baseline (B) | nothing |
 
+### Exactly what the two analog traces keep (audit of 2026-12-09)
+
+TR1 and TR2 are first-order RC low-pass filters of the sensor-buffer output N2 (before the second
+filter pole), with τ₁ = 680 kΩ × 1.5 µF = 1.02 s and τ₂ = 680 kΩ × 6.8 µF = 4.62 s (nominal; measured
+in K1). At the wake instant t_w the ADC reads
+
+  TR_k(t_w) = ∫₀^∞ (1/τ_k) e^(−s/τ_k) · x(t_w − s) ds,  k = 1, 2,
+
+i.e. **two numbers**: exponentially weighted means of the past signal with two memory lengths.
+Everything below follows from that (closed-form analysis, not a simulation; σ = 20 mV):
+
+| Temporal summary | Preserved? | Notes |
+| --- | --- | --- |
+| Pre-event baseline (mean level over the last few seconds) | Yes, approximately | TR2 is used. Noise ≈ 0.5 mV (TR2), 1.1 mV (TR1). Contaminated by the triggering event: at a wake 23 ms after a step onset, TR2 holds 0.5 % and TR1 2.2 % of the step. For slow events (detected 1–4 s into the rise) the contamination is a large fraction of the ramp, so the baseline is biased high; this is expected to fail I1 for the slow classes. Offset by pin leakage × 680 kΩ (K1) |
+| Recent change in level (precursor-like step) | Partially | Score TR1 − TR2. For a step of amplitude p that began L seconds before wake: p·(e^(−L/τ₂) − e^(−L/τ₁)) = 0.51p (L = 2 s), 0.40p (4 s), 0.27p (6 s). Amplitude and lead are confounded |
+| Precursor amplitude and its start time separately | **No** | Two equations, three unknowns (baseline, amplitude, lead); no unique solution without assuming one of them |
+| Onset time of the triggering event | **No** | Sub-τ₁ timing is averaged away; onset comes only from extrapolating the post-trigger capture (same as "none") |
+| Rise time, waveform shape, anything faster than ≈ τ₁ | **No** | |
+| Noise level / variance before the event | **No** | Linear averages carry no second-moment information |
+| Number, order or timing of earlier sub-events | **No** | Many different histories give the same pair of values |
+| Anything older than ≈ 3τ₂ ≈ 14 s | **No** (weight < 5 %) | |
+| Peak of a previous event | **No** | |
+
+So the analog trace can at best match the digital ring on baseline (fast classes) and provide a
+weaker, confounded precursor score; it cannot match the ring on onset estimation, shape or
+precursor timing. The characterization gate (`METRICS_AND_CRITERIA.md` §6) scores this explicitly
+instead of letting matched recall imply matched information.
+
 ### Characterization task (identical in every arm)
 
 After each detection the node estimates, with `firmware/common/evfeat.c`:
@@ -76,7 +104,13 @@ physical counterpart).
 ### Receiver reconstruction (`tools/h01/sod.py`)
 
 * Zero-order hold of the last received value (SOD); linear interpolation (periodic).
-* Node timestamps are mapped to the fixture timebase by a linear fit of node ticks vs arrival times.
+* Node timestamps are mapped to the fixture timebase **independently of the radio**: the node's
+  hardware-timed clock marker (a GPIO toggle every 10 s at known RTC ticks, recorded by the meter)
+  gives node ticks → meter time, and the fixture's coded sync pulses give meter time → fixture time
+  (`align.node_to_fixture`). The first version fitted node ticks against packet arrival times; that fit
+  absorbs the mean one-way delay into its offset, so measured "latency" would collapse to jitter
+  around zero (demonstrated in `tests/test_tools.py`). If the clock marker is unavailable for a run,
+  only latency jitter is reported and the absolute one-way delay is stated as unidentifiable.
 * A sequence gap marks the reconstruction **uncertain** from the last good packet to the next
   received packet; a keyframe bounds how long an unnoticed loss can last.
 * Reference signal: the commanded stimulus passed through the calibrated sensor model, validated
@@ -97,7 +131,7 @@ dropped-by-design). The node therefore spends real retransmission energy, as wit
 | Time flagged uncertain | fraction of time the receiver itself knows it may be wrong |
 | Unflagged error | fraction of time with |error| > 2δ while not flagged (dishonest reconstruction) |
 | Packets/h, bytes/h (over the air), payload fraction | from receiver log and node counters |
-| Arrival latency | arrival (fixture time) − sample time (node timestamp mapped to fixture time) |
+| Arrival latency | PPI-captured address match at the receiver (fixture time) − node timestamp mapped through the clock-marker chain; constant offsets (address match vs end of packet, PWM/LED path) reported separately |
 | Lost packets | sent attempts (node log) vs received; failures after all retries |
 | Resynchronization time | from the first lost packet to the next received packet or keyframe |
 | Complete node energy | as for every run |

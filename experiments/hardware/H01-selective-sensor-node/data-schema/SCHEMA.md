@@ -23,7 +23,7 @@ runs/<run_id>/
   notes.md                      operator notes, anomalies, deviations (free text, dated)
   derived/
     alignment.json              meter->fixture and node->fixture clock fits with residuals
-    detections.csv              det_meter_s, det_stim_s, matched_event_id, role (hit/duplicate/fa/nuisance)
+    detections.csv              det_meter_s, det_stim_s, credited_item_id, role (hit/duplicate/nuisance_acceptance/nuisance_duplicate/excluded/false_alarm)
     scores.json                 per-class recall, timely recall, latency, FA, duplicates, gate results
     characterization.csv        per detection: event_id, history flags, baseline/amplitude/onset/precursor errors
     energy.json                 total and allocated energy, calibration, uncertainty, window
@@ -52,7 +52,7 @@ runs/<run_id>/
 | t_s | s | meter timebase, from the instrument |
 | current_A | A | as exported (calibration applied later, never in place) |
 | voltage_V | V | node terminal voltage if the instrument records it |
-| bits | int | logic inputs: bit0 DET, bit1 WAKE, bit2 RADIO, bit3 ADC, bit7 SYNC |
+| bits | int | logic inputs: bit0 DET, bit1 WAKE, bit2 RADIO, bit3 ADC, bit4 node CLOCK marker, bit7 SYNC |
 
 ### fixture_rx.csv (receiver)
 

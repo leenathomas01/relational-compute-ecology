@@ -168,6 +168,13 @@ delivered (onset time, amplitude) and to calibrate the noise level, never by any
 
 ## 5. Grounding and interconnect
 
+Additional node connections added by the 2026-12-09 audit (no new components):
+
+* S also goes to nRF **AIN4 (P0.28)** through a short wire, for the `ARM_B_LPCOMP` variant, so that
+  LPCOMP and the SAADC never share a pin. In other arms the pin is an unused analog input (its
+  leakage is part of K1).
+* Node clock marker **P1.07** → meter logic input D4 (all arms).
+
 * Node: one star point at the meter's GND lead. The S-board and C-board connect to the DK through
   short leads (≤ 10 cm) to its P22 rail and GND.
 * No fixture ground or signal touches the node. The meter's logic-input ground is the meter's ground;

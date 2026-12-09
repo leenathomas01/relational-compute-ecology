@@ -143,6 +143,11 @@ pre-trigger information study, complete-system energy accounting and a quality g
 before energy is interpreted. **Nothing has been built or measured.** Its simulations (idealized
 circuit models) and datasheet estimates are kept apart from measurements and change no status in the
 table above, including C02. The hardware experiment ID H01 is unrelated to claim H01.
+A pre-construction audit on 2026-12-09 corrected the event scoring (one-to-one matching), separated
+the matched-rule and best-system questions, added an information gate, made energy verdicts mutually
+exclusive, re-based the sample size on the preregistered boundary, clustered uncertainty by schedule
+and made node clock alignment independent of radio arrivals
+([audit log](experiments/hardware/H01-selective-sensor-node/docs/AUDIT_2026-12-09.md)). Still design only.
 
 ## Claims explicitly rejected
 

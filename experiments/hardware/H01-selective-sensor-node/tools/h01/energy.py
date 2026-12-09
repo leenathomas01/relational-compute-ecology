@@ -17,7 +17,7 @@ import json
 
 import numpy as np
 
-MARKERS = dict(DET=0, WAKE=1, RADIO=2, ADC=3, SYNC=7)
+MARKERS = dict(DET=0, WAKE=1, RADIO=2, ADC=3, CLOCK=4, SYNC=7)
 
 
 def load_trace(path):

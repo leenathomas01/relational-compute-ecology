@@ -19,5 +19,7 @@
 #define PIN_MK_ADC     4u   /* marker: dense capture / candidate sampling active -> meter logic D3 */
 #define PIN_C_WAKE     5u   /* input: arm-C persistence comparator output (SENSE high) */
 #define PIN_C_CLR      6u   /* output (open-drain style, normally input): discharge persistence node */
+#define PIN_MK_CLOCK   7u   /* marker: node RTC clock mark (toggles every 10 s, PPI) -> meter logic D4 */
+/* ARM_B_LPCOMP: S is also wired to AIN4 (P0.28) so that LPCOMP and SAADC never share a pin. */
 
 #endif

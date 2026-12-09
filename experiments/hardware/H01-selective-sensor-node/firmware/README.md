@@ -1,6 +1,6 @@
 # H01 firmware — prototype, compiled, never run on hardware
 
-**Status (2026-12-08).** Every image listed below was compiled with `-Wall -Wextra -Werror` by
+**Status (2026-12-09).** Every image listed below was compiled with `-Wall -Wextra -Werror` by
 arm-none-eabi-gcc 13.2.1 against Nordic's nrfx MDK headers (GitHub `NordicSemiconductor/nrfx`,
 cloned 2026-12-08) and CMSIS 5 core headers. **None has been flashed or run.** Register-level code
 written without a board to test on will have bring-up bugs; the characterization steps K0–K6
@@ -20,7 +20,7 @@ events (`../tests/test_tools.py`).
 | `common/detector.[ch]` | Digital detector rule for arms A/B (fixed point): EWMA baseline, threshold with hysteresis, first-order persistence, refractory; optional event-protected baseline |
 | `common/evfeat.[ch]` | Downstream event characterization, identical in every arm; records which pre-trigger history was used |
 | `common/h01_protocol.h` | Radio packet formats (event report, send-on-delta, periodic, heartbeat, ACK) |
-| `node/src/` | Node application: `hw.c` (clocks, RTC timebase, markers, RAM power, DK flash power-down), `adc.c` (SAADC stream / low-power single-sample / capture / single), `radio.c` (ACKed link), `arm_a.c`, `arm_b.c`, `arm_c.c`, `arm_sod.c` (send-on-delta, periodic, floor) |
+| `node/src/` | Node application: `hw.c` (clocks, RTC timebase, markers, RAM power, DK flash power-down), `adc.c` (SAADC stream / low-power single-sample / capture / single), `radio.c` (ACKed link), `arm_a.c`, `arm_b.c`, `arm_b_lpcomp.c`, `arm_c.c`, `arm_sod.c` (send-on-delta, periodic, floor) |
 | `node/Makefile` | One image per arm/variant (`make matrix` builds all) |
 | `fixture/src/main.c` | Fixture: PWM stimulus, reference DAQ, coded sync pulses, radio receiver with loss injection, binary UART log |
 | `mk/` | Shared make rules; node linker script confining RAM to 64 kB so RAM8 can be powered off |
@@ -39,22 +39,33 @@ cd ../fixture && make NRFX_DIR=~/ext/nrfx CMSIS_DIR=~/ext/cmsis   # after genera
 Each image is written with a `.sha256` file; the hash goes into the run manifest. The nrfx MDK
 revision used must be recorded (`git -C ~/ext/nrfx rev-parse HEAD`).
 
-## Images built on 2026-12-08 (text / data / bss bytes)
+## Images built on 2026-12-09, after the audit (text / data / bss bytes)
 
 | image | text | data | bss |
 | --- | --- | --- | --- |
-| ARM_FLOOR (DK flash deep power-down on / off) | 2804 / 2712 | 72 | 9832 |
-| ARM_A, no radio / event reports | 7060 / 7960 | 152 | 41676 / 41756 |
-| ARM_B_LP at 1024, 512, 256, 128 Hz | ≈ 7864 | 152 | 10948 |
-| ARM_B_LP, event-protected baseline variant | 7868 | 152 | 10948 |
-| ARM_B_LP, event reports | 8772 | 152 | 11036 |
-| ARM_B_RING at 1024, 512, 256, 128 Hz | ≈ 7372 | 152 | 41668 / 26308 / 18628 / 14788 |
-| ARM_C history none / analog trace / digital ring | 5656 / 5776 / 6000 | 72 | 10868 / 10872 / 18552 |
-| ARM_C trace, event reports | 6680 | 72 | 10956 |
-| ARM_SOD send-on-delta / periodic | 4592 / 4140 | 72 | 9924 / 10056 |
-| fixture (placeholder schedule) | 5708 | 72 | 19044 |
+| ARM_FLOOR (default; DK flash power-down off; clock marker off) | 2932 / 2836 / 2804 | 72 | 9840 |
+| ARM_A, no radio / event reports | 7188 / 8088 | 152 | 41684 / 41764 |
+| ARM_B_LP at 1024, 512, 256, 128 Hz (1 Hz baseline) | ≈ 7992 | 152 | 10956 |
+| ARM_B_LP, 4 Hz / 16 Hz baseline; event-protected baseline | 7996 | 152 | 10956 |
+| ARM_B_LP, event reports | 8900 | 152 | 11044 |
+| ARM_B_RING at 1024, 512, 256, 128 Hz | ≈ 7500 | 152 | 41676 / 26316 / 18636 / 14796 |
+| ARM_B_LPCOMP (hysteresis off / on) | 5944 | 72 | 10876 |
+| ARM_C history none / analog trace / digital ring | 5784 / 5904 / 6128 | 72 | 10876 / 10880 / 18560 |
+| ARM_C trace, event reports | 6808 | 72 | 10964 |
+| ARM_SOD send-on-delta / periodic | 4720 / 4268 | 72 | 9932 / 10064 |
+| fixture (placeholder schedule; unchanged by the audit) | 5708 | 72 | 19044 |
 
-## Bugs found while compiling (fixed before commit)
+Changes in the audit: `ARM_B_LPCOMP` (new, `src/arm_b_lpcomp.c`); configurable B-LP baseline update
+rate `B_LP_BASELINE_HZ` with the sparse EWMA coefficient computed from it (it was hard-wired to 1 Hz);
+hardware-timed node clock marker on P1.07 in every image (`CLOCK_MARK`, RTC1 COMPARE[2] → PPI ch 8 →
+GPIOTE ch 7); run-log header gains `clock_mark_t0_ticks` and `clock_mark_period_ticks` (decoder and
+layout assertions updated).
+
+## Bugs found while compiling or auditing (fixed)
+
+* (Audit, 2026-12-09) B-LP's sparse-baseline EWMA coefficient was computed for 1 Hz regardless of
+  the update period. Harmless at the original 1 Hz, wrong at any other rate; now derived from
+  `B_LP_BASELINE_HZ`.
 
 * Arm C's history selection compared against a C `enum` inside `#if`; the preprocessor evaluates
   unknown identifiers as 0, so the digital-ring variant silently compiled as the no-history variant.
@@ -72,7 +83,11 @@ revision used must be recorded (`git -C ~/ext/nrfx rev-parse HEAD`).
   every arm; a lower-energy radio implementation is a possible later variant, not part of H01.
 * Arm B-ring and C-ring pause the digital ring during the 0.5 s post-trigger capture; schedules keep
   events ≥ 0.8 s apart so that no arm is structurally blind, and the gap is logged.
-* B-adc-lp updates its baseline from one sample per second (sparse EWMA), which adds baseline noise
-  that the continuous analog high-pass does not have. That is a property of the design being tested.
+* B-adc-lp updates its baseline from one sample per update (1, 4 or 16 Hz). At 1 Hz its baseline SD is
+  ≈ 4.5 mV vs ≈ 0.35 mV for a continuous baseline (docs/ARMS_AND_BLOCK_DIAGRAMS.md); RQ1's matched
+  configuration therefore uses 16 Hz or B-ring.
+* B-LPCOMP uses a fixed VDD-fraction reference: it cannot follow baseline drift, and its threshold
+  scales with supply voltage.
+* The clock marker costs one CPU wake per 10 s in every image; K0 measures it.
 * The SAADC's current between samples in each mode, the charge per isolated conversion, and the
   wake overhead are not known from any datasheet; steps K2–K4 measure them.
