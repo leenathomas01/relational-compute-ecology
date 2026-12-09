@@ -1,0 +1,24 @@
+# G1D base configuration. Dimensional parameters are SI; every count is a modeled count (no energy, no hardware time).
+[meta]
+name = "g1d_base"
+base_seed = 20261214          # fresh: G1A ...11, G1B ...12, G1C ...13
+
+[source]
+N_src = 4000                  # source development samples (the source learns its own ARX(2,2) model)
+noise = 0.02                  # measurement noise SD relative to output SD
+
+[recipient]
+noise = [0.02, 0.1]           # uniform range of the recipient's relative measurement noise
+
+[task]
+h = 10                        # prediction horizon (recipient samples)
+test_len = 3000
+floor = 0.3                   # quality floor: h-step NRMSE <= 0.3 on clean held-out outputs
+floor_frac = 0.75             # a method "meets the floor" in a cell if >= 75 % of pairs are below it
+N_cal = [8, 12, 20, 40, 80, 160]
+N_primary = 20
+
+[protocol]
+tune_pairs = 20
+eval_pairs = 60
+eval_pairs_ce = 40            # Experiments C and E
