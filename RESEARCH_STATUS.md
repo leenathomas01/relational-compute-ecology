@@ -22,7 +22,7 @@ A first reproducible digital toy model of the minimal three-timescale outline is
 
 This ledger does not change the status column above: all evidence comes from a digital toy model
 ([G1](simulations/results/README.md), [G1.1](simulations/g11/results/REPORT.md),
-[G1.2](simulations/g12/results/REPORT.md), [G1A](simulations/g1a/results/REPORT.md), [G1B](simulations/g1b/results/REPORT.md), [G1C](simulations/g1c/results/REPORT.md), [G1D](simulations/g1d/results/REPORT.md), [G1E](simulations/g1e/results/REPORT.md)), not hardware, and no energy quantity has been measured or
+[G1.2](simulations/g12/results/REPORT.md), [G1A](simulations/g1a/results/REPORT.md), [G1B](simulations/g1b/results/REPORT.md), [G1C](simulations/g1c/results/REPORT.md), [G1D](simulations/g1d/results/REPORT.md), [G1E](simulations/g1e/results/REPORT.md), [G1F](simulations/g1f/results/REPORT.md)), not hardware, and no energy quantity has been measured or
 estimated. Criterion IDs refer to the [G1.1](simulations/g11/PREREGISTRATION.md) and
 [G1.2](simulations/g12/PREREGISTRATION.md) preregistrations.
 
@@ -169,6 +169,24 @@ No G1E result is a physical or energy result, and none is evidence of abstractio
 methods are conventional: shared-parameter compositional models with an identifiability check, sparse selection for
 discovery, and revisable inheritance.
 
+**Evidence from G1F** (evaluating alternative interventions with identified models and a decoupled physical-style
+shadow; linear and double-well environments with exact causal ground truth;
+[report](simulations/g1f/results/REPORT.md), criteria in [the G1F preregistration](simulations/g1f/PREREGISTRATION.md))
+
+| Finding | Related | Criterion / status |
+| --- | --- | --- |
+| Interventional and individual-counterfactual outcomes are defined exactly; passive data carry no information about the intervention law, confounded operating data bias it (233 %), randomized probes identify it (4 %) | intervention | A-1 to A-3 met |
+| Rolling out an identified model and comparing actions captures 93–97 % of the available improvement and cuts regret 5–9× against a reactive policy, although passive forecasts are poor | intervention | B-2, B-7, B-8 |
+| A decoupled physical-style shadow is never better than the same model run conventionally (ties in the linear case, slightly worse in the double well because of the sampled-to-continuous representation change) | shadow | B-1 not met; B-4 |
+| No deployable trigger (event, confidence band, residual, value of computation, fixed) keeps always-on quality at a 25 % budget; residual triggers equal random; perfect activation knowledge would need 18–22 % | activation | B-5, C-2, C-3; F-2 not met |
+| On-demand state estimation equals continuous synchronization; a surrogate evolved autonomously is stale within one decision interval; time compression is exact only if every device element rescales | decoupling | D-1, D-2 met |
+| Residual monitors cannot see causal mismatch between contexts with identical passive behaviour; recursive re-identification recovers from an actuator reversal; a small probe beats guessing but abstaining was better | reconciliation | E-1, E-3 met; E-2, E-4 not met |
+
+No G1F result is a physical, energy or speed result, and none is evidence of imagination or reasoning. Recommended:
+conventional identified models (or the analytic rule they imply) evaluated on demand for every decision, randomized
+excitation to identify the intervention law, recursive re-identification for drift, and abstention when the causal
+structure is ambiguous.
+
 ## Hardware experiment H01 (added 2026-12-08) — design only
 
 A design package for the benchtop test G1A motivated is in
@@ -187,7 +205,7 @@ and made node clock alignment independent of radio arrivals
 
 ## Claims explicitly rejected
 
-Reality is not free RAM. Passive forgetting does not violate thermodynamics. Topological features are not universally error-proof. Non-reciprocity does not guarantee escape from local minima (in G1C it did not help at all, and destabilized optimal locked states more often than poor ones). Resonance is not semantic understanding. Synchronization is not retained transfer, and a shared dimensionless invariant is not a transferable capability by itself (G1D). Nonlinear mixing is not composition, and generating new combinations on persistent residual error is not discovery (G1E). Critical slowing down is not a universal precursor. Closed-loop regulation and prediction remain within control theory. Verification is not universally cheaper than search. The world does not execute our hypothetical interventions for free. A new physical representation does not imply consciousness.
+Reality is not free RAM. Passive forgetting does not violate thermodynamics. Topological features are not universally error-proof. Non-reciprocity does not guarantee escape from local minima (in G1C it did not help at all, and destabilized optimal locked states more often than poor ones). Resonance is not semantic understanding. Synchronization is not retained transfer, and a shared dimensionless invariant is not a transferable capability by itself (G1D). Nonlinear mixing is not composition, and generating new combinations on persistent residual error is not discovery (G1E). A shadow that generates plausible trajectories is not thereby a better decision-maker, and an autonomously evolving model is not a simulation of the environment (G1F). Critical slowing down is not a universal precursor. Closed-loop regulation and prediction remain within control theory. Verification is not universally cheaper than search. The world does not execute our hypothetical interventions for free. A new physical representation does not imply consciousness.
 
 ## What would weaken the central thesis?
 

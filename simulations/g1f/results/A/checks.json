@@ -1,0 +1,57 @@
+{
+ "A1_consistency_max": 0.0,
+ "A1_rk4_4_vs_64": 6.910944485502557e-07,
+ "A1_zoh_vs_rk4": 4.421968433782064e-12,
+ "A1_mc_vs_exact_within_3se": 1.0,
+ "A1_mc_cases": 150,
+ "A3_lin": {
+  "frac_best_not_none": 0.44,
+  "mean_gain": 0.16327739663070873,
+  "frac_gain_gt_0p05": 0.36666666666666664,
+  "best_counts": [
+   168,
+   64,
+   68
+  ],
+  "frac_no_action_resolves": 0.03666666666666667
+ },
+ "A4_lin": {
+  "frac_expected_best_not_realized_best": 0.23333333333333334,
+  "mean_cf_regret_of_interventional_optimum": 0.03957477958375265
+ },
+ "A3_nl": {
+  "frac_best_not_none": 0.5033333333333333,
+  "mean_gain": 0.4549944552055947,
+  "frac_gain_gt_0p05": 0.45666666666666667,
+  "best_counts": [
+   149,
+   139,
+   12
+  ],
+  "frac_no_action_resolves": 0.0
+ },
+ "A4_nl": {
+  "frac_expected_best_not_realized_best": 0.14333333333333334,
+  "mean_cf_regret_of_interventional_optimum": 0.03178974073217872
+ },
+ "A2": {
+  "obs_max_diff": 0.0,
+  "passive_identifiable_any": false,
+  "median_rel_err_conf": 2.3336065233058485,
+  "median_rel_err_rand": 0.04221661832449668,
+  "regret_conf": 0.6009434519769783,
+  "regret_rand": 0.00906531471704177,
+  "regret_diffs": [
+   0.7274573062282623,
+   0.9615703614793844,
+   0.3143729776169448,
+   0.42087980493683336,
+   0.9163040548448839,
+   0.047259964182394865,
+   0.7438509468036372,
+   0.44129898071108964,
+   0.5630118530027343,
+   0.7827751227932005
+  ]
+ }
+}

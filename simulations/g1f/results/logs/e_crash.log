@@ -1,0 +1,37 @@
+multiprocessing.pool.RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/multiprocessing/pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+                    ~~~~^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/multiprocessing/pool.py", line 48, in mapstar
+    return list(map(*args))
+  File "/home/claude/rce/simulations/g1f/scripts/run_e.py", line 199, in _job
+    return e_world(*a)
+  File "/home/claude/rce/simulations/g1f/scripts/run_e.py", line 116, in e_world
+    react = Dm.React(prm["react_lam"]).fit(Rdev, E, LS)
+  File "/home/claude/rce/simulations/g1f/core/decide.py", line 45, in fit
+    self.W.append(np.linalg.solve(Xa.T @ Xa + self.lam * d * np.eye(X.shape[1]), Xa.T @ Ya))
+                  ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/numpy/linalg/_linalg.py", line 463, in solve
+    r = gufunc(a, b, signature=signature)
+  File "/usr/local/lib/python3.13/site-packages/numpy/linalg/_linalg.py", line 144, in _raise_linalgerror_singular
+    raise LinAlgError("Singular matrix")
+numpy.linalg.LinAlgError: Singular matrix
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/claude/rce/simulations/g1f/scripts/run_e.py", line 221, in <module>
+    main()
+    ~~~~^^
+  File "/home/claude/rce/simulations/g1f/scripts/run_e.py", line 212, in main
+    rows = [r for rr in p.map(_job, jobs) for r in rr]
+                        ~~~~~^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/multiprocessing/pool.py", line 367, in map
+    return self._map_async(func, iterable, mapstar, chunksize).get()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/multiprocessing/pool.py", line 774, in get
+    raise self._value
+numpy.linalg.LinAlgError: Singular matrix

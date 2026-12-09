@@ -1,0 +1,64 @@
+/home/claude/rce/simulations/g1f/core/models.py:30: RuntimeWarning: overflow encountered in power
+  cols.append(P ** 3)
+/home/claude/rce/simulations/g1f/core/models.py:83: RuntimeWarning: invalid value encountered in multiply
+  Q, Qm = (X[..., 2], X[..., 3]) if self.full else (P * 0, P * 0)
+/home/claude/rce/simulations/g1f/core/models.py:84: RuntimeWarning: invalid value encountered in matmul
+  acc = _feat_p(P, Pm, Q, u, um, dt, self.nl, self.full) @ self.th
+/home/claude/rce/simulations/g1f/core/env.py:101: RuntimeWarning: overflow encountered in square
+  track = np.mean((x - E.target()) ** 2, -1)
+/home/claude/rce/simulations/g1f/scripts/run_d.py:59: RuntimeWarning: overflow encountered in square
+  fe=float(np.sum((r["mean_passive"] - g["P0"]) ** 2)), fe_var=float(np.var(g["P0"]) * len(g["P0"])),
+/usr/local/lib/python3.13/site-packages/numpy/_core/_methods.py:132: RuntimeWarning: invalid value encountered in reduce
+  ret = umr_sum(arr, axis, dtype, out, keepdims, where=where)
+/home/claude/rce/simulations/g1f/core/models.py:30: RuntimeWarning: overflow encountered in power
+  cols.append(P ** 3)
+/home/claude/rce/simulations/g1f/core/models.py:83: RuntimeWarning: invalid value encountered in multiply
+  Q, Qm = (X[..., 2], X[..., 3]) if self.full else (P * 0, P * 0)
+/home/claude/rce/simulations/g1f/core/models.py:84: RuntimeWarning: invalid value encountered in matmul
+  acc = _feat_p(P, Pm, Q, u, um, dt, self.nl, self.full) @ self.th
+/home/claude/rce/simulations/g1f/core/env.py:101: RuntimeWarning: overflow encountered in square
+  track = np.mean((x - E.target()) ** 2, -1)
+/usr/local/lib/python3.13/site-packages/numpy/_core/_methods.py:132: RuntimeWarning: invalid value encountered in reduce
+  ret = umr_sum(arr, axis, dtype, out, keepdims, where=where)
+/home/claude/rce/simulations/g1f/scripts/run_d.py:59: RuntimeWarning: overflow encountered in square
+  fe=float(np.sum((r["mean_passive"] - g["P0"]) ** 2)), fe_var=float(np.var(g["P0"]) * len(g["P0"])),
+lin SYNC regret 0.0093 fe 0.498  |err_p| 0.00316
+lin OD regret 0.0093 fe 0.498  |err_p| 0.00316
+lin PERIODIC regret 0.0723 fe 0.846  |err_p| 0.239
+lin RETAINED regret 0.1116 fe 0.900  |err_p| 0.288
+lin WARM regret 0.0091 fe 0.498  |err_p| 0.00317
+lin COLD regret 0.3534 fe 1.071  |err_p| 0.00326
+lin LONG regret 0.2451 fe 1.209  |err_p| 0.43
+lin shadow_a1 regret 0.0107 fe 0.489 dEL 0 
+lin shadow_a10 regret 0.0107 fe 0.489 dEL 5.6e-17 
+lin shadow_a100 regret 0.0107 fe 0.489 dEL 5.6e-17 
+lin shadow_a1000 regret 0.0107 fe 0.489 dEL 5.6e-17 
+lin shadow_lag_a1 regret 0.0107 fe 0.489 dEL 0.0013 
+lin shadow_lag_a100 regret 0.0078 fe 0.482 dEL 0.34 
+lin shadow_lag_a1000 regret 0.1482 fe 1.042 dEL 4.4 
+lin shadow_unscaled_a100 regret 0.0079 fe 0.481 dEL 0.24 
+lin shadow_unscaled_a1000 regret 0.0084 fe 0.481 dEL 0.24 
+lin shadow_tol_0.05 regret 0.0104 fe 0.495 dEL 0.073 
+lin shadow_tol_0.2 regret 0.0103 fe 0.587 dEL 0.28 
+lin shadow_naive regret 0.0105 fe 0.487 dEL 0.011 
+lin shadow_map regret 0.0090 fe 0.489 dEL 0.014 
+nl SYNC regret 0.0162 fe 1.004  |err_p| 0.00301
+nl OD regret 0.0162 fe 1.004  |err_p| 0.00301
+nl PERIODIC regret 0.2554 fe nan  |err_p| 0.237
+nl RETAINED regret 0.2621 fe 3.018  |err_p| 0.366
+nl WARM regret 0.0162 fe 1.004  |err_p| 0.00303
+nl COLD regret 0.4390 fe 2.737  |err_p| 0.00326
+nl LONG regret 0.5019 fe 4.392  |err_p| 1.15
+nl shadow_a1 regret 0.0264 fe 1.026 dEL 0 
+nl shadow_a10 regret 0.0264 fe 1.026 dEL 1.1e-16 
+nl shadow_a100 regret 0.0264 fe 1.026 dEL 2.8e-17 
+nl shadow_a1000 regret 0.0264 fe 1.026 dEL 8.3e-17 
+nl shadow_lag_a1 regret 0.0260 fe 1.025 dEL 0.0017 
+nl shadow_lag_a100 regret 0.0194 fe 0.987 dEL 0.26 
+nl shadow_lag_a1000 regret 0.1786 fe 1.783 dEL 2.8 
+nl shadow_unscaled_a100 regret 0.0280 fe 1.074 dEL 0.2 
+nl shadow_unscaled_a1000 regret 0.0280 fe 1.075 dEL 0.21 
+nl shadow_tol_0.05 regret 0.0250 fe 1.045 dEL 0.13 
+nl shadow_tol_0.2 regret 0.0387 fe 1.242 dEL 0.63 
+nl shadow_naive regret 0.0159 fe 0.966 dEL 0.11 
+nl shadow_map regret 0.0172 fe 0.979 dEL 0.11 

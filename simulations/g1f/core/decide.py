@@ -41,6 +41,8 @@ class React:
         self.W = []
         for a in ACTIONS:
             Xa, Ya = X[A == a], Y[A == a]
+            if len(Ya) < 2:                       # deviation (post-run crash, E4 with 10 development decisions):
+                Xa, Ya = X, Y                     # an action never tried falls back to the pooled regression
             d = np.mean(np.diag(Xa.T @ Xa))
             self.W.append(np.linalg.solve(Xa.T @ Xa + self.lam * d * np.eye(X.shape[1]), Xa.T @ Ya))
         self.W = np.array(self.W)

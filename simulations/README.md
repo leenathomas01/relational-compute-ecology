@@ -25,6 +25,7 @@ energy. Results — including the negative ones — are in [`results/`](results/
 | [`g1c/`](g1c/README.md) | G1C: physical constraint solving, frustration and adaptive reciprocity (coupled phase oscillators with W = S + a(t)A on Ising / Max-Cut instances with exhaustively verified optima; analytic correctness, reciprocal vs non-reciprocal vs SA / local search, local vs global exploration, reuse, non-idealities and scaling); [report](g1c/results/REPORT.md) |
 | [`g1d/`](g1d/README.md) | G1D: relational representation and cross-substrate capability transfer (RLC ↔ mass-spring-damper; exact and learned correspondence, ten transfer representations vs system identification, disconnection of the source, economics ledgers, limits of correspondence with detection); [report](g1d/results/REPORT.md) |
 | [`g1e/`](g1e/README.md) | G1E: relational composition and reusable capabilities (oscillatory modes; exact mixing/identifiability controls, compositional generalization to held-out combinations, persistence, interaction-discovery tax, depth and economics); [report](g1e/results/REPORT.md) |
+| [`g1f/`](g1f/README.md) | G1F: selective shadow dynamics, interventional forecasting and counterfactual exploration (exact causal ground truth, identification of intervention laws, reactive/analytic/model/shadow decision makers, activation policies, decoupling and time compression, stale models and reconciliation, resource ledgers); [report](g1f/results/REPORT.md) |
 
 ## Reproduce
 
