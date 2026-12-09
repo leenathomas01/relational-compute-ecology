@@ -22,7 +22,7 @@ A first reproducible digital toy model of the minimal three-timescale outline is
 
 This ledger does not change the status column above: all evidence comes from a digital toy model
 ([G1](simulations/results/README.md), [G1.1](simulations/g11/results/REPORT.md),
-[G1.2](simulations/g12/results/REPORT.md), [G1A](simulations/g1a/results/REPORT.md), [G1B](simulations/g1b/results/REPORT.md)), not hardware, and no energy quantity has been measured or
+[G1.2](simulations/g12/results/REPORT.md), [G1A](simulations/g1a/results/REPORT.md), [G1B](simulations/g1b/results/REPORT.md), [G1C](simulations/g1c/results/REPORT.md)), not hardware, and no energy quantity has been measured or
 estimated. Criterion IDs refer to the [G1.1](simulations/g11/PREREGISTRATION.md) and
 [G1.2](simulations/g12/PREREGISTRATION.md) preregistrations.
 
@@ -115,6 +115,24 @@ No G1B result is a physical or energy result. G1B motivates no benchtop test of 
 treating long-range coordination as a planning problem for conventional infrastructure (a directory or central
 event-triggered processing) with local decisions kept at the nodes for availability.
 
+**Evidence from G1C** (coupled phase oscillators as constraint solvers; non-reciprocal exploration W = S + a(t)A;
+[report](simulations/g1c/results/REPORT.md), criteria in [the G1C preregistration](simulations/g1c/PREREGISTRATION.md))
+
+| Finding | Related | Criterion / status |
+| --- | --- | --- |
+| Reciprocal oscillator dynamics are the gradient flow of the declared continuous objective (analytic fixed points, eigenvalues, relaxation gaps of frustrated triangles and odd rings, dissipation identity, numerical convergence all verified) | C01 | A met; B-1 met |
+| A low continuous energy is weak evidence of a correct discrete solution: the XY relaxation goes 1–6 units below the true optimum and its energy correlates only 0.02–0.64 with the rounded discrete energy | C01 | A-6, descriptive |
+| Every binary configuration is an equilibrium for any coupling; non-reciprocity moves a locked solution only by destabilizing it, and destabilizes optimal states more often than poor ones | non-reciprocal exploration | A-7 |
+| Bounded non-reciprocal exploration (fixed, error-triggered, adaptive with hysteresis and dwell) does not beat reciprocal relaxation with restarts; its returned quality depends on a global best-so-far evaluation, while the physical end state gets worse (0.62 vs 0.81 optimal at n = 20) and found optima are lost in 20–37 % of runs | non-reciprocal exploration, H02 | B-2 not met; B-4 |
+| Simulated annealing and multistart local search dominate every oscillator variant (visit-based time-to-solution 68–162× lower at n = 20; 0.97–1.00 vs 0.24–0.32 success at n = 64) | C01 (scope) | B-3 not met; E-3 |
+| A local frustration trigger points at the right nodes (3× enrichment) but fires on ~0.1 % of node-time and changes nothing versus no exploration, a matched random trigger or a noise burst; a global trigger harms good configurations | H02, non-reciprocal exploration | C-2 not met; C-3 met; C-4 |
+| Ordinary warm starts help re-optimization when ~5 % of constraints change (+0.20) and not at 20 % or for unrelated problems; keeping the physical state running adds nothing beyond a warm start | — | D-1 not met; D-2 |
+| Frequency mismatch, coupling mismatch (unintended non-reciprocity) and drift degrade the oscillator physical state sharply; apparent robustness of the adaptive method is its digital best-so-far memory | C01 (feasibility) | E-2 |
+
+No G1C result is a physical, speed or energy result. The recommended solver for this problem class is simulated
+annealing (or local search); within oscillator dynamics, reciprocal relaxation, with restarts and rounding done by
+a digital controller; for related problems, an ordinary warm start.
+
 ## Hardware experiment H01 (added 2026-12-08) — design only
 
 A design package for the benchtop test G1A motivated is in
@@ -128,7 +146,7 @@ table above, including C02. The hardware experiment ID H01 is unrelated to claim
 
 ## Claims explicitly rejected
 
-Reality is not free RAM. Passive forgetting does not violate thermodynamics. Topological features are not universally error-proof. Non-reciprocity does not guarantee escape from local minima. Resonance is not semantic understanding. Critical slowing down is not a universal precursor. Closed-loop regulation and prediction remain within control theory. Verification is not universally cheaper than search. The world does not execute our hypothetical interventions for free. A new physical representation does not imply consciousness.
+Reality is not free RAM. Passive forgetting does not violate thermodynamics. Topological features are not universally error-proof. Non-reciprocity does not guarantee escape from local minima (in G1C it did not help at all, and destabilized optimal locked states more often than poor ones). Resonance is not semantic understanding. Critical slowing down is not a universal precursor. Closed-loop regulation and prediction remain within control theory. Verification is not universally cheaper than search. The world does not execute our hypothetical interventions for free. A new physical representation does not imply consciousness.
 
 ## What would weaken the central thesis?
 

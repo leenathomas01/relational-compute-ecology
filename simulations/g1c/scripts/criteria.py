@@ -164,7 +164,13 @@ def main():
     tab = []
     for m in meths:
         rs = [r for r in b20 if r["method"] == m]
-        tab.append([m] + [f"{np.nanmean([r.get(cn, np.nan) if r.get(cn, '') != '' else np.nan for r in rs]):.3g}" for cn, _ in cols])
+        vals = []
+        for cn, _ in cols:
+            if cn == "c_steps":  # [deviation] the steps counter was not multiplied by the batch size; steps = T / dt
+                vals.append(f"{np.nanmean([r['sim_time'] for r in rs]) / 0.1:.0f}" if m not in ("SA", "LS") else "nan")
+            else:
+                vals.append(f"{np.nanmean([r.get(cn, np.nan) for r in rs]):.3g}")
+        tab.append([m] + vals)
     md.append(table(["method"] + [c[1] for c in cols], tab))
     md.append("\nDiscrete methods: interactions are the budget (they run to the same budget); their first-visit counts are the "
               "time-to-target column in B.\n")

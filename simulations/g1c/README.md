@@ -7,6 +7,7 @@ optimization behaviour beyond reciprocal relaxation and competent conventional o
 
 * Protocol and criteria: [`PREREGISTRATION.md`](PREREGISTRATION.md) (committed before held-out runs)
 * Design notes: [`docs/DESIGN.md`](docs/DESIGN.md)
+* Report: [`results/REPORT.md`](results/REPORT.md); verdicts: [`results/CRITERIA.md`](results/CRITERIA.md)
 
 ```
 cd simulations

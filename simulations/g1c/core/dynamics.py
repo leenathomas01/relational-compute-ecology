@@ -158,7 +158,7 @@ def run(inst, theta0, spec, cfg, seed, phys=None, steps=None, record=False, A_ov
         theta = theta + dth
         if phys.drift_sd:
             omega = omega + phys.drift_sd * np.sqrt(dt) * r.standard_normal((R, n))
-        C["steps"] += 1
+        C["steps"] += R  # per-run steps summed over the batch (fixed after the held-out run; see report)
         C["interactions"] += R * per_step
         # ---------------- controllers at checks
         if (k + 1) % d["check_every"] == 0:

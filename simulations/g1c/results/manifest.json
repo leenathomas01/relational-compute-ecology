@@ -1,0 +1,28 @@
+{
+ "preregistration_commit": "82a06b7",
+ "base_seed": 20261213,
+ "python": "3.13.18",
+ "numpy": "2.5.3",
+ "scipy": "1.18.1",
+ "numba": "0.68.1",
+ "platform": "Linux-6.18.44-fc-v1422-x86_64-with-glibc2.39",
+ "processes": 2,
+ "wall_clock_seconds": {
+  "A": 95,
+  "B": 438,
+  "C": 281,
+  "D": 337,
+  "E": 1325
+ },
+ "commands": [
+  "python g1c/scripts/run_a.py --out g1c/results/A",
+  "python g1c/scripts/run_b.py --out g1c/results",
+  "python g1c/scripts/run_c.py --out g1c/results",
+  "python g1c/scripts/run_d.py --out g1c/results",
+  "python g1c/scripts/run_e.py --out g1c/results",
+  "python g1c/scripts/criteria.py --root g1c/results",
+  "post-run: criteria.py steps column derived as T/dt (counter bug)",
+  "post-run: python g1c/scripts/plot_g1c.py"
+ ],
+ "note": "Modeled counts only; no energy, no hardware time."
+}

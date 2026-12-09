@@ -1,0 +1,78 @@
+{
+ "R0": {
+  "setting": 0,
+  "prm": {
+   "K_max": 0.06,
+   "anneal_frac": 0.5
+  },
+  "tune_p": 0.8446180555555556,
+  "tune_median_first_hit": 38600.0
+ },
+ "R1": {
+  "setting": 1,
+  "prm": {
+   "K_max": 0.06,
+   "restarts": 4
+  },
+  "tune_p": 0.8715277777777778,
+  "tune_median_first_hit": 31690.0
+ },
+ "R2": {
+  "setting": 0,
+  "prm": {
+   "K_max": 0.06,
+   "sigma0": 0.1
+  },
+  "tune_p": 0.8454861111111112,
+  "tune_median_first_hit": 33490.0
+ },
+ "N1": {
+  "setting": 0,
+  "prm": {
+   "K_max": 0.06,
+   "mode": "fixed",
+   "a": 0.1
+  },
+  "tune_p": 0.8229166666666666,
+  "tune_median_first_hit": 42100.0
+ },
+ "N2": {
+  "setting": 2,
+  "prm": {
+   "K_max": 0.06,
+   "mode": "trigger",
+   "a": 8.0,
+   "best_so_far": true
+  },
+  "tune_p": 0.84375,
+  "tune_median_first_hit": 46990.0
+ },
+ "N3": {
+  "setting": 0,
+  "prm": {
+   "K_max": 0.06,
+   "mode": "adaptive",
+   "a": 1.0,
+   "best_so_far": true
+  },
+  "tune_p": 0.8732638888888888,
+  "tune_median_first_hit": 45840.0
+ },
+ "SA": {
+  "setting": 0,
+  "prm": {
+   "T0": 0.25,
+   "T1": 0.02
+  },
+  "tune_p": 1.0,
+  "tune_median_first_hit": 180.25
+ },
+ "LS": {
+  "setting": 1,
+  "prm": {
+   "steepest": false
+  },
+  "tune_p": 1.0,
+  "tune_median_first_hit": 602.5
+ }
+}
