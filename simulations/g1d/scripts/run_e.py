@@ -60,8 +60,19 @@ def fit_method(m, prm, rep, cal, dt, rng=None):
     return TR.transfer(m, prm, rep, cal, dt, rng=rng)
 
 
-def val_err(th, y, u, h=5):
+def val_err_superseded(th, y, u, h=5):
+    """Preregistered version. ERRATUM (G1D REJ): the 25 % validation block has 5 samples (+2 history) at N_cal = 20,
+    so no 5-step window fits, nrmse() averages an empty set and returns NaN, and `NaN > kappa * NaN` is False: REJ
+    never rejected anything. Kept for reproduction of the preregistered rows; see results/ERRATUM_rej.md."""
     return X.nrmse(th, y, y, u, h, stride=1)
+
+
+def val_err(th, y, u, h=1):
+    """Corrected: one-step validation error on the held-back block (4 windows at N_cal = 20); must be finite."""
+    e = X.nrmse(th, y, y, u, h, stride=1)
+    if not np.isfinite(e) and e != float("inf"):
+        raise ValueError("REJ validation error is not finite (validation block too short)")
+    return e
 
 
 def with_rej(m, prm, rep, cal, dt, kappa, rng=None):
@@ -174,7 +185,11 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="g1d/results")
     ap.add_argument("--quick", action="store_true")
+    ap.add_argument("--superseded-rej", action="store_true", help="reproduce the preregistered (inoperative) REJ check")
     a = ap.parse_args()
+    if a.superseded_rej:
+        global val_err
+        val_err = val_err_superseded
     cfg = load()
     sel = load_json(f"{a.out}/B/selected.json")
     tsplit, esplit = ("test", "test") if a.quick else ("tune", "evalE")

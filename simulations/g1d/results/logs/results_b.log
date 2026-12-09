@@ -1,0 +1,11 @@
+NT4     shared 0.676 mismatch 0.617 {}
+SYSID   shared 0.354 mismatch 0.304 {}
+RAW     shared 1.150 mismatch 1.150 {'w': 0.03}
+NORM    shared 0.770 mismatch 0.775 {'w': 0.03}
+PHASE   shared 0.326 mismatch 0.268 {'w': 1.0}
+LDO     shared 0.183 mismatch 0.508 {}
+LRM     shared 0.181 mismatch 0.590 {}
+CPT     shared 0.717 mismatch 0.648 {'lam': 1.0}
+TOT     shared 0.346 mismatch 0.585 {}
+FULLFT  shared 0.287 mismatch 0.519 {'lam': 1.0}
+ORACLE  shared 0.000 mismatch 0.000 {}

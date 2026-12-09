@@ -1,0 +1,12 @@
+/home/claude/rce/simulations/g1d/scripts/run_e.py:54: RuntimeWarning: invalid value encountered in divide
+  th = np.r_[th[:2], th[2:] * g_src / g_rec]
+/home/claude/rce/simulations/g1d/scripts/run_e.py:54: RuntimeWarning: invalid value encountered in divide
+  th = np.r_[th[:2], th[2:] * g_src / g_rec]
+E0_shared {'SYSID': 0.148, 'LDO': 0.044, 'LRM': 0.108, 'TOT': 0.157, 'CPT': 0.285, 'PHO': 0.988, 'NOTIME': 0.642}
+E1_phase_amp {'SYSID': 0.083, 'LDO': 0.042, 'LRM': 0.111, 'TOT': 0.141, 'CPT': 0.355, 'PHO': 1.669, 'NOTIME': 0.643}
+E2_abs_time {'SYSID': 0.104, 'LDO': 0.046, 'LRM': 0.114, 'TOT': 0.139, 'CPT': 0.339, 'PHO': 1.405, 'NOTIME': 0.639}
+E3_intervention {'SYSID': 1.949, 'LDO': 1.994, 'LRM': 3.211, 'TOT': 1.08, 'CPT': 1.087, 'PHO': inf, 'NOTIME': 0.99}
+E4_hidden_mode {'SYSID': 0.883, 'LDO': 0.665, 'LRM': 0.659, 'TOT': 0.987, 'CPT': 0.783, 'PHO': 1.815, 'NOTIME': 1.284}
+E5_validity {'SYSID': 1.565, 'LDO': 1.49, 'LRM': 1.365, 'TOT': 1.496, 'CPT': 1.374, 'PHO': 1.439, 'NOTIME': 1.54}
+E6_mismatch {'SYSID': 0.189, 'LDO': 0.363, 'LRM': 0.537, 'TOT': 0.708, 'CPT': 0.409, 'PHO': 1.047, 'NOTIME': 0.669}
+DONE

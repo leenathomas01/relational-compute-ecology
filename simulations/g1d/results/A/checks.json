@@ -1,0 +1,18 @@
+{
+ "dims": {
+  "omega0_elec_is_1_per_s": true,
+  "omega0_mech_is_1_per_s": true,
+  "zeta_elec_dimensionless": true,
+  "zeta_mech_dimensionless": true,
+  "gain_elec_C_per_V": true,
+  "gain_mech_m_per_N": true
+ },
+ "unit_change_max_err": 3.1086244689504383e-15,
+ "rk4_substep_convergence": 4.9691907079299144e-11,
+ "exact_vs_rk4_linear": 1.8667089554333274e-12,
+ "A1_max_err": 4.6106077051112044e-14,
+ "time_direction": {
+  "alpha": 4.801752515697889e-15,
+  "1/alpha": 1.5174062298538482
+ }
+}

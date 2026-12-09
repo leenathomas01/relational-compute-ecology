@@ -27,3 +27,8 @@ python3 g1d/scripts/run_e.py --out g1d/results
 python3 g1d/scripts/criteria.py --res g1d/results
 ```
 `--quick` (B–E) runs a few pairs on the development `test` split. `G1D_PROCS` caps worker processes.
+
+Erratum: the REJ validation check in `run_e.py` was inoperative in the preregistered run (empty validation windows);
+see `results/ERRATUM_rej.md`. Reproduce the corrected Experiment E with
+`python3 g1d/scripts/run_e.py --out g1d/results/rejfix` (copy `results/B/selected.json` to `results/rejfix/B/` first),
+the preregistered one with `--superseded-rej`.

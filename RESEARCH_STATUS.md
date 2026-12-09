@@ -22,7 +22,7 @@ A first reproducible digital toy model of the minimal three-timescale outline is
 
 This ledger does not change the status column above: all evidence comes from a digital toy model
 ([G1](simulations/results/README.md), [G1.1](simulations/g11/results/REPORT.md),
-[G1.2](simulations/g12/results/REPORT.md), [G1A](simulations/g1a/results/REPORT.md), [G1B](simulations/g1b/results/REPORT.md), [G1C](simulations/g1c/results/REPORT.md)), not hardware, and no energy quantity has been measured or
+[G1.2](simulations/g12/results/REPORT.md), [G1A](simulations/g1a/results/REPORT.md), [G1B](simulations/g1b/results/REPORT.md), [G1C](simulations/g1c/results/REPORT.md), [G1D](simulations/g1d/results/REPORT.md)), not hardware, and no energy quantity has been measured or
 estimated. Criterion IDs refer to the [G1.1](simulations/g11/PREREGISTRATION.md) and
 [G1.2](simulations/g12/PREREGISTRATION.md) preregistrations.
 
@@ -133,6 +133,25 @@ No G1C result is a physical, speed or energy result. The recommended solver for 
 annealing (or local search); within oscillator dynamics, reciprocal relaxation, with restarts and rounding done by
 a digital controller; for related problems, an ordinary warm start.
 
+G1C erratum (2026-12-09): the rotation-aware rounding missed some partitions; corrected, only the SK n = 16 rounding
+quality changed (0.84 → 0.91 optimal), no G1C verdict changed ([erratum](simulations/g1c/results/ERRATUM_round_xy.md)).
+
+**Evidence from G1D** (cross-substrate transfer between RLC circuits and mass-spring-dampers; ten transfer
+representations vs conventional identification; [report](simulations/g1d/results/REPORT.md), criteria in
+[the G1D preregistration](simulations/g1d/PREREGISTRATION.md))
+
+| Finding | Related | Criterion / status |
+| --- | --- | --- |
+| After nondimensionalization the two substrates correspond exactly (error 5 × 10⁻¹⁴) with time map Φ_B(αt), α = ω₀ᴬ/ω₀ᴮ; the correspondence is learnable from data for compatible systems and correctly absent for first-order, van der Pol and overdamped targets | task equivalence | A-1, A-3 met |
+| Raw or normalized waveforms, standardized coefficients and impulse templates transfer poorly; templates and phase lags carry the measurement coordinate (charge vs velocity) with them | task equivalence | B-5, B-6 |
+| One transmitted dimensionless value (ζ) halves the median 10-step error at 20 calibration samples (0.18 vs 0.35) and survives disconnection of the source, but does not reach the quality floor, does not lower the budget needed to reach it, and vanishes after 50 own samples | task equivalence | B-1 not met; B-2 met; B-3; C-2 met at K = 0 only |
+| When the relation is not actually shared, transfer harms and more data does not repair it (hard constraint); soft-prior transfer recovers by 40 samples | — | B-4, C-5 |
+| A driven (synchronized) recipient tracks only roughly while connected and keeps nothing after disconnection | — | C-1 not met |
+| A local validation check (after a bug fix) catches 77 % of harmful transfers but rejects 23 % of good ones; an on-board library of 8 normalized models is safer under mismatch and worse when the relation is shared | — | E-3 not met; D-4 |
+
+No G1D result is a physical or energy result. The recommended method for this problem class is conventional system
+identification; transmitting a dimensionless invariant is justified only when it is shared by construction.
+
 ## Hardware experiment H01 (added 2026-12-08) — design only
 
 A design package for the benchtop test G1A motivated is in
@@ -151,7 +170,7 @@ and made node clock alignment independent of radio arrivals
 
 ## Claims explicitly rejected
 
-Reality is not free RAM. Passive forgetting does not violate thermodynamics. Topological features are not universally error-proof. Non-reciprocity does not guarantee escape from local minima (in G1C it did not help at all, and destabilized optimal locked states more often than poor ones). Resonance is not semantic understanding. Critical slowing down is not a universal precursor. Closed-loop regulation and prediction remain within control theory. Verification is not universally cheaper than search. The world does not execute our hypothetical interventions for free. A new physical representation does not imply consciousness.
+Reality is not free RAM. Passive forgetting does not violate thermodynamics. Topological features are not universally error-proof. Non-reciprocity does not guarantee escape from local minima (in G1C it did not help at all, and destabilized optimal locked states more often than poor ones). Resonance is not semantic understanding. Synchronization is not retained transfer, and a shared dimensionless invariant is not a transferable capability by itself (G1D). Critical slowing down is not a universal precursor. Closed-loop regulation and prediction remain within control theory. Verification is not universally cheaper than search. The world does not execute our hypothetical interventions for free. A new physical representation does not imply consciousness.
 
 ## What would weaken the central thesis?
 

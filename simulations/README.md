@@ -23,6 +23,7 @@ energy. Results — including the negative ones — are in [`results/`](results/
 | [`g1a/`](g1a/README.md) | G1A: computational avoidance, selective retention and utility-sensitive recruitment (substrate-agnostic; detection architectures with resource ledgers, gate-saturation theory, bounded memory, recruitment, frontiers); [report](g1a/results/REPORT.md) |
 | [`g1b/`](g1b/README.md) | G1B: emergent coordination, information locality and adaptive computational topology (networks of 8–64 simple nodes; information map with analytical bounds, seven coordination architectures incl. locally adaptive links vs a central directory, specialization and removal, recruitment vs observation, scaling and failure); [report](g1b/results/REPORT.md) |
 | [`g1c/`](g1c/README.md) | G1C: physical constraint solving, frustration and adaptive reciprocity (coupled phase oscillators with W = S + a(t)A on Ising / Max-Cut instances with exhaustively verified optima; analytic correctness, reciprocal vs non-reciprocal vs SA / local search, local vs global exploration, reuse, non-idealities and scaling); [report](g1c/results/REPORT.md) |
+| [`g1d/`](g1d/README.md) | G1D: relational representation and cross-substrate capability transfer (RLC ↔ mass-spring-damper; exact and learned correspondence, ten transfer representations vs system identification, disconnection of the source, economics ledgers, limits of correspondence with detection); [report](g1d/results/REPORT.md) |
 
 ## Reproduce
 

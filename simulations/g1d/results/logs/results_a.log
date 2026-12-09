@@ -1,0 +1,28 @@
+/home/claude/rce/simulations/g1d/core/systems.py:83: RuntimeWarning: overflow encountered in scalar multiply
+  return np.array([v, -w * w * x + mu * w * (1 - x * x) * v + g * w * w * u])
+/home/claude/rce/simulations/g1d/core/systems.py:83: RuntimeWarning: invalid value encountered in scalar add
+  return np.array([v, -w * w * x + mu * w * (1 - x * x) * v + g * w * w * u])
+/home/claude/rce/simulations/g1d/core/systems.py:114: RuntimeWarning: invalid value encountered in add
+  z = z + h / 6 * (k1 + 2 * k2 + 2 * k3 + k4)
+/home/claude/rce/simulations/g1d/core/systems.py:111: RuntimeWarning: invalid value encountered in add
+  k2 = _rhs(sub, z + 0.5 * h * k1, u[k])
+/home/claude/rce/simulations/g1d/core/systems.py:77: RuntimeWarning: overflow encountered in scalar multiply
+  return np.array([v, -w * w * np.sin(x) - 2 * ze * w * v + g * w * w * u])
+/home/claude/rce/simulations/g1d/core/systems.py:114: RuntimeWarning: overflow encountered in multiply
+  z = z + h / 6 * (k1 + 2 * k2 + 2 * k3 + k4)
+/home/claude/rce/simulations/g1d/core/systems.py:77: RuntimeWarning: invalid value encountered in sin
+  return np.array([v, -w * w * np.sin(x) - 2 * ze * w * v + g * w * w * u])
+/home/claude/rce/simulations/g1d/scripts/run_a.py:94: RuntimeWarning: overflow encountered in square
+  rr = float(np.sum((ZA @ M - ZB) ** 2) / max(np.sum(ZB ** 2), 1e-300))
+/home/claude/rce/simulations/g1d/core/systems.py:85: RuntimeWarning: overflow encountered in scalar multiply
+  return np.array([(-x + g * u) * w, 0.0])
+/home/claude/rce/simulations/g1d/core/systems.py:115: RuntimeWarning: invalid value encountered in matmul
+  y = Z @ sub.C() if sub.linear else Z[:, :2] @ np.array(sub.c, float)
+/home/claude/rce/simulations/g1d/scripts/run_a.py:94: RuntimeWarning: invalid value encountered in scalar divide
+  rr = float(np.sum((ZA @ M - ZB) ** 2) / max(np.sum(ZB ** 2), 1e-300))
+{'dims': {'omega0_elec_is_1_per_s': True, 'omega0_mech_is_1_per_s': True, 'zeta_elec_dimensionless': True, 'zeta_mech_dimensionless': True, 'gain_elec_C_per_V': True, 'gain_mech_m_per_N': True}, 'unit_change_max_err': 3.1086244689504383e-15, 'rk4_substep_convergence': 4.9691907079299144e-11, 'exact_vs_rk4_linear': 1.8667089554333274e-12, 'A1_max_err': 4.6106077051112044e-14, 'time_direction': {'alpha': 4.801752515697889e-15, '1/alpha': 1.5174062298538482}}
+A1_mech median held-out err 0.0058 alpha_hat/true [0.995 1.    1.001 0.997]
+A2_pendulum_small median held-out err 0.0097 alpha_hat/true [276.053   0.998   1.002   1.004]
+A3_overdamped median held-out err 1.1542 alpha_hat/true [17.744 16.371  1.836  2.036]
+A3_rc median held-out err 1.249 alpha_hat/true []
+A3_vdp median held-out err 0.9905 alpha_hat/true []

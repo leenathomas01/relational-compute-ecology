@@ -139,3 +139,16 @@ def test_reproducible(cfg):
     assert A1.omega0 == A2.omega0 and B1.coord == B2.coord
     A3, _ = PR.make_pair(cfg, "tune", "shared", 3)
     assert A3.omega0 != A1.omega0
+
+
+def test_rej_validation_is_finite_and_rejects_a_wrong_model(cfg):
+    """Erratum test (REJ): the preregistered 5-step validation on the 25 % block was empty (NaN) at N_cal = 20."""
+    import run_e as E
+    A, B, cal, _ = E.scenario_data(cfg, "E6_mismatch", "test", 0)
+    y, u = cal
+    k = int(0.75 * len(y))
+    th, *_ = TR.transfer("SYSID", {}, None, (y[:k], u[:k]), B.dt)
+    assert np.isnan(E.val_err_superseded(th, y[k - 2:], u[k - 2:]))      # documents the bug
+    e_ok = E.val_err(th, y[k - 2:], u[k - 2:])
+    bad = np.r_[-0.5, 0.2, th[2:]]                                         # far from the true poles
+    assert np.isfinite(e_ok) and E.val_err(bad, y[k - 2:], u[k - 2:]) > 1.5 * e_ok

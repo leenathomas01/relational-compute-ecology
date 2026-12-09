@@ -66,6 +66,8 @@ def fmt(x, nd=3):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--res", default="g1d/results")
+    ap.add_argument("--edir", default="E", help="Experiment E directory under --res (erratum re-run: rejfix/E)")
+    ap.add_argument("--tag", default="", help="suffix for the output files")
     a = ap.parse_args()
     cfg = load()
     R, out, md = a.res, {}, ["# G1D — preregistered criteria (mechanical verdicts)", ""]
@@ -215,8 +217,8 @@ def main():
            + f"; LDO on the same pairs: shared {base_ldo['shared']:.3f}, mismatch {base_ldo['mismatch']:.3f}.", ""]
 
     # ---------------- E
-    er = read_csv(f"{R}/E/eval.csv")
-    kap = load_json(f"{R}/E/selected.json")["kappa"]
+    er = read_csv(f"{R}/{a.edir}/eval.csv")
+    kap = load_json(f"{R}/{a.edir}/selected.json")["kappa"]
     target = dict(E1_phase_amp="PHO", E2_abs_time="NOTIME", E3_intervention="LDO", E4_hidden_mode="LDO", E5_validity="LDO")
     e1 = {}
     for s, m in target.items():
@@ -267,8 +269,9 @@ def main():
                ("with the REJ validation check (E-3 met)." if out["E-3"]["met"] else "but E-3 is not met, so SYSID where mismatch is possible."))
     out["recommendation"] = rec
     md += ["## Recommendation (preregistered rule)", "", rec, ""]
-    save_json(f"{R}/criteria.json", out)
-    with open(f"{R}/CRITERIA.md", "w") as f:
+    sfx = f"_{a.tag}" if a.tag else ""
+    save_json(f"{R}/criteria{sfx}.json", out)
+    with open(f"{R}/CRITERIA{sfx}.md", "w") as f:
         f.write("\n".join(md))
     print("\n".join(md))
 
