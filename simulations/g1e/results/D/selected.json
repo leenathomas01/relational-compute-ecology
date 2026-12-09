@@ -1,0 +1,11 @@
+{
+ "FIXED": null,
+ "RAND": 0.01,
+ "RESID": 1.5,
+ "CONF": 8.0,
+ "SPARSE": 0.001,
+ "UTIL": 0.005,
+ "PHYS1": null,
+ "PHYSFB": 0.001,
+ "ORACLE": null
+}

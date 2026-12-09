@@ -237,7 +237,7 @@ def main():
     for d, c in cellsE:
         for m in ("CMP_HARD", "CMP_REV", "DIRECT", "MNL", "LIB"):
             et.append(f"| {d} / {c} | {m} | " + " | ".join(f"{med(er, depth=d, cur=c, test=t, method=m):.3f}" for t in tE) + " |")
-    md += ["## E — depth, limits and economics (20 worlds per cell; median NRMSE on held-out triples)", ""] + et + ["",
+    md += ["## E — depth, limits and economics (30 worlds per cell; median NRMSE on held-out triples)", ""] + et + ["",
            f"* **E-1.** depth 3 (7 terms) minus wide depth 1 (7 terms), CMP_REV: {f3(out['E-1']['depth3_vs_wide'])}; under 5× sensor noise by depth: "
            + ", ".join(f"{k}: {v:.3f}" for k, v in growth.items()) + ".",
            f"* **E-2 {'met' if out['E-2']['met'] else 'not met'}.** revisable minus immutable inheritance (component 0 inherited with a 0.6 gain error): "

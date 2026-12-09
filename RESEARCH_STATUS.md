@@ -22,7 +22,7 @@ A first reproducible digital toy model of the minimal three-timescale outline is
 
 This ledger does not change the status column above: all evidence comes from a digital toy model
 ([G1](simulations/results/README.md), [G1.1](simulations/g11/results/REPORT.md),
-[G1.2](simulations/g12/results/REPORT.md), [G1A](simulations/g1a/results/REPORT.md), [G1B](simulations/g1b/results/REPORT.md), [G1C](simulations/g1c/results/REPORT.md), [G1D](simulations/g1d/results/REPORT.md)), not hardware, and no energy quantity has been measured or
+[G1.2](simulations/g12/results/REPORT.md), [G1A](simulations/g1a/results/REPORT.md), [G1B](simulations/g1b/results/REPORT.md), [G1C](simulations/g1c/results/REPORT.md), [G1D](simulations/g1d/results/REPORT.md), [G1E](simulations/g1e/results/REPORT.md)), not hardware, and no energy quantity has been measured or
 estimated. Criterion IDs refer to the [G1.1](simulations/g11/PREREGISTRATION.md) and
 [G1.2](simulations/g12/PREREGISTRATION.md) preregistrations.
 
@@ -152,6 +152,23 @@ representations vs conventional identification; [report](simulations/g1d/results
 No G1D result is a physical or energy result. The recommended method for this problem class is conventional system
 identification; transmitting a dimensionless invariant is justified only when it is shared by construction.
 
+**Evidence from G1E** (composition of independently acquired relationships among oscillatory modes; nine composition
+methods, eight interaction-discovery policies; [report](simulations/g1e/results/REPORT.md), criteria in
+[the G1E preregistration](simulations/g1e/PREREGISTRATION.md))
+
+| Finding | Related | Criterion / status |
+| --- | --- | --- |
+| Mixing products, collisions and identifiability behave exactly as derived; a rank-one interaction law is identifiable from a pair curriculum only if the training graph has an odd cycle | — | A-1 to A-4 met |
+| A compositional model with shared interaction parameters (9–17 values) predicts combinations never seen together at noise level (0.05 vs 0.36 additive); per-pair, polynomial, random-feature and MLP models reproduce familiar combinations but not unfamiliar ones | composition | B-2, B-3, E-3 met |
+| Physical-style square-law mixing adds no utility: its plain-superposition mixer equals a uniform-rule prior (ties when the rule is uniform), and random couplings make unfamiliar combinations worse than not interacting (0.57 vs 0.36) | composition | P-1 not met |
+| Generating new products when residual error persists (the original proposal) fails from 8 modes on; one physical mixer creates all products cheaply but separating them by frequency fails (band collisions) at about 2–3× the modeled operations of sparse selection, which finds the true interactions up to 32 modes | discovery | D-2, D-3 met (against the mechanism) |
+| Composite capability persists only in stored parameters: fading traces lose it, a synchronized recipient never has it; conflicting contexts need explicit separation; a reversed interaction is not unlearned within 8 scenes by any arm tested | retention | C-1, C-2, C-6 met; C-7 |
+| Inherited relations used as revisable priors repair a wrong inheritance (0.21 → 0.04); choosing a law by validation on familiar combinations picks one that does not generalize; an unfamiliar interaction rule defeats every method | composition | E-2, E-4 met; E-6 |
+
+No G1E result is a physical or energy result, and none is evidence of abstraction or concept formation. The recommended
+methods are conventional: shared-parameter compositional models with an identifiability check, sparse selection for
+discovery, and revisable inheritance.
+
 ## Hardware experiment H01 (added 2026-12-08) — design only
 
 A design package for the benchtop test G1A motivated is in
@@ -170,7 +187,7 @@ and made node clock alignment independent of radio arrivals
 
 ## Claims explicitly rejected
 
-Reality is not free RAM. Passive forgetting does not violate thermodynamics. Topological features are not universally error-proof. Non-reciprocity does not guarantee escape from local minima (in G1C it did not help at all, and destabilized optimal locked states more often than poor ones). Resonance is not semantic understanding. Synchronization is not retained transfer, and a shared dimensionless invariant is not a transferable capability by itself (G1D). Critical slowing down is not a universal precursor. Closed-loop regulation and prediction remain within control theory. Verification is not universally cheaper than search. The world does not execute our hypothetical interventions for free. A new physical representation does not imply consciousness.
+Reality is not free RAM. Passive forgetting does not violate thermodynamics. Topological features are not universally error-proof. Non-reciprocity does not guarantee escape from local minima (in G1C it did not help at all, and destabilized optimal locked states more often than poor ones). Resonance is not semantic understanding. Synchronization is not retained transfer, and a shared dimensionless invariant is not a transferable capability by itself (G1D). Nonlinear mixing is not composition, and generating new combinations on persistent residual error is not discovery (G1E). Critical slowing down is not a universal precursor. Closed-loop regulation and prediction remain within control theory. Verification is not universally cheaper than search. The world does not execute our hypothetical interventions for free. A new physical representation does not imply consciousness.
 
 ## What would weaken the central thesis?
 

@@ -79,7 +79,7 @@ def run_policy(name, prm, H, fitd, vald, K, Bmax, seed, true_pairs, fhat=None, s
     elif name == "RESID":
         L.add("monitor", 1)
         e = np.sqrt(vmse(Xf, rf, Xv, rv, sel))
-        while e > prm * sig and len(sel) < Bmax:
+        while e > prm * sig and len(sel) < min(Bmax, npairs):   # deviation: stop when no new pair remains (K = 4 crash)
             pool = [k for k in range(npairs) if k not in sel]
             k = int(rng.choice(pool))
             sel.append(k)

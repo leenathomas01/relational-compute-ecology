@@ -1,0 +1,17 @@
+selected {'ADD': None, 'LIN': 0.0001, 'FNB': 1.0, 'POLY': 0.001, 'POLYRAW': 0.01, 'MNL': 0.01, 'CMP': None, 'PMIX': 0.2, 'SPS': 0.05}
+B1 heldout {'ORACLE': 0.047, 'ADD': 0.052, 'LIN': 0.052, 'FNB': 0.249, 'POLY': 0.053, 'POLYRAW': 0.055, 'MNL': 0.053, 'CMP': 0.053, 'PMIX': 0.052, 'SPS': 0.052}
+B1 familiar {'ORACLE': 0.046, 'ADD': 0.051, 'LIN': 0.05, 'FNB': 0.222, 'POLY': 0.051, 'POLYRAW': 0.051, 'MNL': 0.052, 'CMP': 0.051, 'PMIX': 0.051, 'SPS': 0.051}
+B1 single {'ORACLE': 0.065, 'ADD': 0.071, 'LIN': 0.07, 'FNB': 0.187, 'POLY': 0.071, 'POLYRAW': 0.07, 'MNL': 0.072, 'CMP': 0.071, 'PMIX': 0.071, 'SPS': 0.071}
+B2 heldout {'ORACLE': 0.044, 'ADD': 0.38, 'LIN': 0.38, 'FNB': 0.476, 'POLY': 0.381, 'POLYRAW': 0.383, 'MNL': 0.328, 'CMP': 0.05, 'PMIX': 0.051, 'SPS': 0.38}
+B2 disjoint {'ORACLE': 0.045, 'ADD': 0.361, 'LIN': 0.361, 'FNB': 0.494, 'POLY': 0.361, 'POLYRAW': 0.362, 'MNL': 0.34, 'CMP': 0.052, 'PMIX': 0.053, 'SPS': 0.361}
+B2 familiar {'ORACLE': 0.044, 'ADD': 0.383, 'LIN': 0.383, 'FNB': 0.397, 'POLY': 0.05, 'POLYRAW': 0.048, 'MNL': 0.171, 'CMP': 0.052, 'PMIX': 0.052, 'SPS': 0.051}
+B2 single {'ORACLE': 0.065, 'ADD': 0.073, 'LIN': 0.073, 'FNB': 0.224, 'POLY': 0.074, 'POLYRAW': 0.072, 'MNL': 0.082, 'CMP': 0.075, 'PMIX': 0.075, 'SPS': 0.074}
+B3 heldout {'ORACLE': 0.044, 'ADD': 0.36, 'LIN': 0.36, 'FNB': 0.427, 'POLY': 0.36, 'POLYRAW': 0.359, 'MNL': 0.29, 'CMP': 0.05, 'PMIX': 0.566, 'SPS': 0.36}
+B3 familiar {'ORACLE': 0.045, 'ADD': 0.365, 'LIN': 0.364, 'FNB': 0.396, 'POLY': 0.05, 'POLYRAW': 0.05, 'MNL': 0.137, 'CMP': 0.051, 'PMIX': 0.171, 'SPS': 0.169}
+B3 single {'ORACLE': 0.066, 'ADD': 0.074, 'LIN': 0.072, 'FNB': 0.194, 'POLY': 0.074, 'POLYRAW': 0.073, 'MNL': 0.077, 'CMP': 0.076, 'PMIX': 0.078, 'SPS': 0.074}
+B3BIP heldout {'ORACLE': 0.044, 'ADD': 0.362, 'LIN': 0.362, 'FNB': 0.432, 'POLY': 0.362, 'POLYRAW': 0.363, 'MNL': 0.311, 'CMP': 0.47, 'PMIX': 0.553, 'SPS': 0.362}
+B3BIP within {'ORACLE': 0.044, 'ADD': 0.344, 'LIN': 0.344, 'FNB': 0.417, 'POLY': 0.344, 'POLYRAW': 0.342, 'MNL': 0.351, 'CMP': 0.537, 'PMIX': 0.487, 'SPS': 0.344}
+B3BIP familiar {'ORACLE': 0.044, 'ADD': 0.36, 'LIN': 0.359, 'FNB': 0.398, 'POLY': 0.05, 'POLYRAW': 0.049, 'MNL': 0.125, 'CMP': 0.053, 'PMIX': 0.14, 'SPS': 0.12}
+B3BIP single {'ORACLE': 0.066, 'ADD': 0.071, 'LIN': 0.072, 'FNB': 0.187, 'POLY': 0.072, 'POLYRAW': 0.071, 'MNL': 0.073, 'CMP': 0.076, 'PMIX': 0.078, 'SPS': 0.072}
+B3U heldout {'ORACLE': 0.044, 'ADD': 0.367, 'LIN': 0.367, 'FNB': 0.465, 'POLY': 0.37, 'POLYRAW': 0.373, 'MNL': 0.367, 'CMP': 0.367, 'PMIX': 0.367, 'SPS': 0.367}
+B3U single {'ORACLE': 0.065, 'ADD': 0.073, 'LIN': 0.072, 'FNB': 0.203, 'POLY': 0.073, 'POLYRAW': 0.072, 'MNL': 0.073, 'CMP': 0.073, 'PMIX': 0.073, 'SPS': 0.073}

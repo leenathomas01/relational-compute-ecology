@@ -1,0 +1,11 @@
+{
+ "ADD": null,
+ "LIN": 0.0001,
+ "FNB": 1.0,
+ "POLY": 0.001,
+ "POLYRAW": 0.01,
+ "MNL": 0.01,
+ "CMP": null,
+ "PMIX": 0.2,
+ "SPS": 0.05
+}

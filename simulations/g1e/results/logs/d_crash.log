@@ -1,0 +1,36 @@
+selected {'FIXED': None, 'RAND': 0.01, 'RESID': 1.5, 'CONF': 8.0, 'SPARSE': 0.001, 'UTIL': 0.005, 'PHYS1': None, 'PHYSFB': 0.001, 'ORACLE': None}
+multiprocessing.pool.RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/multiprocessing/pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+                    ~~~~^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/multiprocessing/pool.py", line 48, in mapstar
+    return list(map(*args))
+  File "/home/claude/rce/simulations/g1e/scripts/run_d.py", line 88, in _job
+    return evaluate(*a)
+  File "/home/claude/rce/simulations/g1e/scripts/run_d.py", line 64, in evaluate
+    sel, L, pred = S.run_policy(pol, prm, H, pf, pv, K, cfg["D"]["B_max"], w.seed, true, fhat=fh, sig=np.sqrt(sig2))
+                   ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/rce/simulations/g1e/core/select.py", line 84, in run_policy
+    k = int(rng.choice(pool))
+            ~~~~~~~~~~^^^^^^
+  File "numpy/random/_generator.pyx", line 874, in numpy.random._generator.Generator.choice
+ValueError: a cannot be empty unless no samples are taken
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/claude/rce/simulations/g1e/scripts/run_d.py", line 125, in <module>
+    main()
+    ~~~~^^
+  File "/home/claude/rce/simulations/g1e/scripts/run_d.py", line 116, in main
+    rows = [r for rr in p.map(_job, jobs) for r in rr]
+                        ~~~~~^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/multiprocessing/pool.py", line 367, in map
+    return self._map_async(func, iterable, mapstar, chunksize).get()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/multiprocessing/pool.py", line 774, in get
+    raise self._value
+ValueError: a cannot be empty unless no samples are taken
