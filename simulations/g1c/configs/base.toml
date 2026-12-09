@@ -1,0 +1,37 @@
+# G1C base configuration. Dimensionless units: couplings are normalized so that the largest absolute row sum of
+# the symmetric coupling matrix is 1; time is in units of the inverse normalized coupling. Every count produced
+# with this configuration is a modeled count, never energy or hardware time.
+[meta]
+name = "g1c_base"
+base_seed = 20261213          # fresh: G1A ...11, G1B ...12
+families = ["sk", "reg3", "torus"]
+exact_sizes = [12, 16, 20]
+scale_sizes = [32, 48, 64]    # beyond exact enumeration: best-known references, labelled
+base_size = 20
+
+[protocol]
+tune_instances = 6            # per family, base size
+eval_instances = 20           # per family per size
+runs = 64                     # matched random initial conditions per instance
+d_instances = 10              # sequences per condition (Experiment D)
+d_length = 5                  # problems per sequence (first one is solved cold)
+
+[dynamics]
+dt = 0.1                      # Euler-Maruyama step (verified against dt/2, dt/4 and RK4 in A)
+steps = 2000                  # per run: T = 200 (budget defined in coupling interactions = steps x 2|E|)
+check_every = 20              # steps between controller / best-so-far checks (global or local reads)
+audit_every = 10              # steps between audit-side optimality checks (not charged; time-to-target only)
+anneal_frac = 0.7             # SHIL ramps linearly 0 -> K_max over this fraction of the run, then holds
+binarized = 0.1               # mean |sin theta| below this counts as phase-locked to {0, pi}
+stationary = 1e-3             # mean |dtheta/dt| below this over the last window counts as stationary
+
+[explore]
+eps_on = 1e-3                 # stall: continuous-energy decrease over the window below eps_on x |E| -> trigger
+window = 20                   # time units for the stall statistic
+t_on = 20                     # error-triggered (N2): exploration duration once triggered
+dwell_on = 10                 # adaptive (N3/local): minimum ON dwell
+dwell_off = 10                # adaptive (N3/local): minimum OFF dwell
+ramp = 0.1                    # adaptive: max change of a per time unit (bounded slew)
+cap = 0.3                     # adaptive: max fraction of run time with exploration ON (per node for local)
+end_relax = 0.1               # adaptive/triggered methods keep a = 0 in the last fraction of the run
+frus_off_gap = 0.1            # local trigger: OFF threshold = ON threshold - gap (hysteresis)
