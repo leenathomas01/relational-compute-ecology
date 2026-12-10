@@ -152,6 +152,8 @@ class LagModel:
                 d[k] = 1e-6
                 F[:, k] = (self.step(x + d, ut, um) - fx) / 1e-6
             x, Pc = fx, F @ Pc @ F.T + Qd
+            if not (np.all(np.isfinite(x)) and np.all(np.isfinite(Pc))):
+                raise ValueError("non-finite propagated state")       # G1F audit: diverging open-loop propagation
         return x, Pc
 
     # ---------------------------------------------------------------- rollouts
@@ -181,6 +183,8 @@ def summarize(trajs, seqs, E_loss):
         Vs.append(Vk)
     Ls, Vs = np.array(Ls), np.array(Vs)
     EL = Ls.mean(1)
+    if not np.all(np.isfinite(EL)):
+        raise ValueError("non-finite rollout")                          # G1F audit: never argmin over NaN/inf
     b = int(np.argmin(EL))
     se = np.array([np.std(Ls[k] - Ls[b]) / np.sqrt(Ls.shape[1]) for k in range(len(seqs))])
     return dict(EL=EL, V=Vs.mean(1), se=se, mean_passive=trajs[0].mean(0))

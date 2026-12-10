@@ -107,3 +107,46 @@ def test_world_reproducible(cfg):
     a = Dm.make_world(cfg, "nl", "dev", 0)
     b = Dm.make_world(cfg, "nl", "dev", 0)
     assert np.array_equal(a[3]["y"], b[3]["y"]) and np.array_equal(a[2]["acts"], b[2]["acts"])
+
+
+# ---------------------------------------------------------------- G1F audit: non-finite decision handling
+def test_nonfinite_propagation_and_rollout_raise(cfg):
+    rng = np.random.default_rng(9)
+    E = draw_env(rng, cfg, "nl")
+    R = run(E, 3000, rng, warm=200)
+    rom = LagModel(E.dt, True, False, E.sv).fit(R["y"], R["logged_u"])
+    with pytest.raises(ValueError):                       # infinite state
+        rom.propagate(np.array([np.inf, 0.0]), np.eye(2), R["u"], 300, 305)
+    with pytest.raises(ValueError):                       # divergent open-loop propagation of the cubic model
+        rom.propagate(np.array([1e3, -1e3]), np.eye(2), R["u"], 300, 340)
+    seqs = [action_seq(E, a) for a in ACTIONS]
+    with np.errstate(all="ignore"), pytest.raises(ValueError):   # divergent rollouts
+        rom.rollout(np.array([1e3, -1e3]), np.eye(2) * 1e-6, seqs, 0.0, 8, E.H, np.random.default_rng(0), LossSpec(E))
+    with pytest.raises(ValueError):                       # NaN state
+        rom.rollout(np.array([np.nan, 0.0]), np.eye(2) * 1e-6, seqs, 0.0, 8, E.H, np.random.default_rng(0), LossSpec(E))
+
+
+def test_guarded_fallback_counts_failures():
+    def bad():
+        raise ValueError("non-finite")
+    out, failed = Dm.guarded(bad)
+    assert out is None and failed
+    out, failed = Dm.guarded(lambda: 3)
+    assert out == 3 and not failed
+
+
+def test_run_d_periodic_falls_back_to_no_action(cfg, monkeypatch):
+    import run_d
+    from core import models as Mm
+    calls = {"n": 0}
+    orig = Mm.LagModel.propagate
+
+    def boom(self, *a, **k):
+        calls["n"] += 1
+        raise ValueError("non-finite propagated state")
+    monkeypatch.setattr(Mm.LagModel, "propagate", boom)
+    c2 = dict(cfg, eval=dict(cfg["eval"], n_dec=13))
+    rows = run_d.d1_world(c2, "lin", 0, dict(react_lam=0.1, vc=0.5), "dev", inits=["PERIODIC"], shadows=False)
+    monkeypatch.setattr(Mm.LagModel, "propagate", orig)
+    assert rows and all(r["failure"] == 1 for r in rows) and calls["n"] == len(rows)
+    assert all(np.isfinite(r["regret"]) and r["regret"] >= 0 for r in rows)

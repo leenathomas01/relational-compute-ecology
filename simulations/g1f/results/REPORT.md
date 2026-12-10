@@ -181,6 +181,8 @@ optimum 0.04 / 0.03).
    diverged in 14 of 1080 decisions (5 worlds). The rollouts were non-finite and `argmin` silently picked an action
    instead of raising, contrary to the preregistration. Excluding those decisions, PERIODIC's regret is 0.248 instead
    of 0.255; no verdict changes. This failure is itself evidence that open-loop surrogates can diverge.
+   **Audit (2026-12-10):** corrected and reproduced for PERIODIC only — 14 explicit failures with the bounded
+   no-action fallback, identical numbers, no verdict change ([`ERRATUM_nonfinite.md`](ERRATUM_nonfinite.md)).
 3. No threshold, setting or method was changed after the preregistration commit.
 
 ## What this changes for the programme

@@ -38,7 +38,7 @@ def estimate(rom, y, u, t, how, cfg, cache):
     return rom.propagate(x, P, u, tp, t, use_inputs=False)      # autonomous evolution, no observations, no inputs
 
 
-def d1_world(cfg, kind, idx, prm, split):
+def d1_world(cfg, kind, idx, prm, split, inits=INITS, shadows=True):
     E, Edep, Rdev, Rev = Dm.make_world(cfg, kind, split, idx, exp=5)
     T = Dm.train(cfg, E, Rdev, prm)
     rom, LS = T["rom"], T["LS"]
@@ -50,14 +50,25 @@ def d1_world(cfg, kind, idx, prm, split):
         t = int(Rev["dec"][k])
         g = ground_truth(Edep, Rev["S"][t], Rev["w"][t:], rng_gt, cfg["env"]["M_gt"])
         seed = int(rng_m.integers(2**31))
-        for how in INITS:
-            x, P = estimate(rom, y, u, t, how, cfg, cache)
-            r, _ = rom.rollout(x, P, seqs, u[t - 1], cfg["eval"]["M"], E.H, np.random.default_rng(seed), LS)
+        for how in inits:
+            def est_roll():
+                with np.errstate(all="ignore"):
+                    x, P = estimate(rom, y, u, t, how, cfg, cache)
+                    r, _ = rom.rollout(x, P, seqs, u[t - 1], cfg["eval"]["M"], E.H, np.random.default_rng(seed), LS)
+                return x, r
+            res, failed = Dm.guarded(est_roll)
+            if failed:                                       # bounded no-action fallback, counted
+                rows.append(dict(kind=kind, world=idx, k=k, init=how, err_p=float("nan"), err_v=float("nan"), fe=float("nan"),
+                                 fe_var=float(np.var(g["P0"]) * len(g["P0"])), regret=float(g["EL"][0] - g["EL"].min()), failure=1))
+                continue
+            x, r = res
             c = int(np.argmin(r["EL"]))
             rows.append(dict(kind=kind, world=idx, k=k, init=how, err_p=float(x[0] - Rev["S"][t, 0]),
                              err_v=float((x[0] - x[1]) / E.dt - (Rev["S"][t, 0] - Rev["S"][t - 1, 0]) / E.dt),
                              fe=float(np.sum((r["mean_passive"] - g["P0"]) ** 2)), fe_var=float(np.var(g["P0"]) * len(g["P0"])),
-                             regret=float(g["EL"][c] - g["EL"].min())))
+                             regret=float(g["EL"][c] - g["EL"].min()), failure=0))
+        if not shadows:
+            continue
         # shadow variants (time compression, device lag, noise scaling, tolerance) on the on-demand estimate
         if k % 3 == 0:
             x, P = estimate(rom, y, u, t, "OD", cfg, cache)

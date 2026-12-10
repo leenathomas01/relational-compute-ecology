@@ -232,3 +232,12 @@ def thresholds(dev, Wv):
         for name in ("FULL", "ROM", "SHADOW"):
             th[("VOC", b, name)] = float(np.quantile([voc_score(Wv, name, d) for d in dev], 1 - b))
     return th
+
+
+def guarded(fn, *a, **k):
+    """Preregistered failure handling (G1F audit): a non-finite state estimate, propagation or rollout is an explicit
+    failure; the decision falls back to the bounded no-action choice and the failure is counted."""
+    try:
+        return fn(*a, **k), False
+    except (ValueError, np.linalg.LinAlgError, FloatingPointError):
+        return None, True

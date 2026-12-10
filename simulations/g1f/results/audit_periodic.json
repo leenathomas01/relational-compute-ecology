@@ -1,0 +1,26 @@
+{
+ "lin": {
+  "decisions": 1080,
+  "failures": 0,
+  "finite_rows_identical": "1080/1080",
+  "failure_worlds": [],
+  "regret_original": 0.07230567522987795,
+  "regret_corrected": 0.07230567522987795,
+  "original_nonfinite_rows": 0
+ },
+ "nl": {
+  "decisions": 1080,
+  "failures": 14,
+  "finite_rows_identical": "1066/1066",
+  "failure_worlds": [
+   5,
+   7,
+   9,
+   10,
+   11
+  ],
+  "regret_original": 0.25537159377849833,
+  "regret_corrected": 0.25537159377849833,
+  "original_nonfinite_rows": 14
+ }
+}
