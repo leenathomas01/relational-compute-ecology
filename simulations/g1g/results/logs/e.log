@@ -1,0 +1,4 @@
+{'memory_dear': {'c_int': 1646592.0, 'c_ext': 329698.2953909859, 'c_ver': 167984.0, 'c_cal': 4405104.0, 'saving_per_exec': 1148909.704609014, 'N_star': 3.834160319412658}, 'balanced': {'c_int': 172032.0, 'c_ext': 147221.4953909859, 'c_ver': 16841.600000000002, 'c_cal': 3869424.0, 'saving_per_exec': 7968.904609014109, 'N_star': 485.5653555725916}, 'actuation_dear': {'c_int': 172032.0, 'c_ext': 531978.153909859, 'c_ver': 16841.600000000002, 'c_cal': 3942336.0, 'saving_per_exec': -376787.753909859, 'N_star': None}}
+memory_dear {'NEVER': 1.0, 'ALWAYS': 2.13, 'FIXED': 4.416, 'THRESHOLD': 1.784, 'COSTAWARE': 0.907, 'ADAPTIVE': 1.086, 'ORACLE': 0.767}
+balanced {'NEVER': 1.0, 'ALWAYS': 14.206, 'FIXED': 4.988, 'THRESHOLD': 9.967, 'COSTAWARE': 1.0, 'ADAPTIVE': 2.167, 'ORACLE': 0.997}
+actuation_dear {'NEVER': 1.0, 'ALWAYS': 16.586, 'FIXED': 6.137, 'THRESHOLD': 11.931, 'COSTAWARE': 1.0, 'ADAPTIVE': 2.259, 'ORACLE': 1.0}

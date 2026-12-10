@@ -1,0 +1,6 @@
+C1 {('FIXED', 0, None): 0.293, ('LIBRARY', 1024, None): 0.144, ('LIBRARY', 256, None): 0.144, ('LIBRARY', 4096, None): 0.144, ('LIBRARY', 64, None): 0.144, ('REVPRIOR', 1024, None): 0.096, ('REVPRIOR', 256, None): 0.1, ('REVPRIOR', 4096, None): 0.096, ('REVPRIOR', 64, None): 0.106, ('SYSID', 1024, None): 0.046, ('SYSID', 256, None): 0.048, ('SYSID', 4096, None): 0.045, ('SYSID', 64, None): 0.061}
+C2_drift {('CAL_ONCE', None, None): 0.342, ('VERIFY_FALLBACK', None, None): 0.084, ('VERIFY_RECAL', None, None): 0.096, ('VERIFY_REVPRIOR', None, None): 0.128}
+C3_access {('COLD', None, None): 0.181, ('INTERNAL', None, None): 0.0, ('NONE', None, None): 0.471, ('WARM', None, None): 0.05}
+C3_switch {('SWITCH_COLD', None, None): 0.442, ('SWITCH_PREDRIVE', None, None): 0.092}
+C4_loading {('CAL', None, 0.0): 0.03, ('CAL', None, 0.1): 0.079, ('CAL', None, 0.3): 0.044, ('FIXED', None, 0.0): 0.137, ('FIXED', None, 0.1): 0.277, ('FIXED', None, 0.3): 0.522}
+C4_release {('PASSIVE', None, None): nan}

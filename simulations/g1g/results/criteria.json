@@ -1,0 +1,1031 @@
+{
+ "A-1": {
+  "met": true,
+  "zoh": 4.234425365901018e-09,
+  "sup": 1.3322676295501878e-15
+ },
+ "A-2": {
+  "met": true,
+  "ratios": [
+   0.9838,
+   0.9956,
+   0.9944,
+   0.9927,
+   0.9762
+  ]
+ },
+ "A-3": {
+  "met": true,
+  "delay": [
+   10,
+   10
+  ],
+  "res": 0.0005308205548000053
+ },
+ "A-4": {
+  "met": true,
+  "loading": 0.6990550835343539,
+  "settle": {
+   "ladder": 2156,
+   "line": 370,
+   "resonator": 359
+  },
+  "cost": {
+   "DELAY": {
+    "drive_power": 0.02507052679507125,
+    "impairment": 0.501410535901425
+   },
+   "FRAC": {
+    "drive_power": 3.8815007797273826,
+    "impairment": 0.3460269131831984
+   },
+   "BAND": {
+    "drive_power": 0.0021891647701120587,
+    "impairment": 0.44984889227437963
+   }
+  }
+ },
+ "B-1": {
+  "per_task": {
+   "DELAY": {
+    "internal_meeting": [
+     "INT_OPT",
+     "INT_ROM"
+    ],
+    "external_meeting": [
+     "EXT_CAL",
+     "EXT_SELECT"
+    ],
+    "dominates": {
+     "EXT_CAL": false,
+     "EXT_SELECT": false
+    },
+    "tradeoff_against": {
+     "EXT_CAL": [
+      "INT_OPT",
+      "INT_ROM"
+     ],
+     "EXT_SELECT": [
+      "INT_OPT",
+      "INT_ROM"
+     ]
+    }
+   },
+   "FRAC": {
+    "internal_meeting": [
+     "INT_OPT",
+     "INT_ROM"
+    ],
+    "external_meeting": [
+     "EXT_CAL",
+     "EXT_SELECT"
+    ],
+    "dominates": {
+     "EXT_CAL": true,
+     "EXT_SELECT": true
+    },
+    "tradeoff_against": {
+     "EXT_CAL": [],
+     "EXT_SELECT": []
+    }
+   },
+   "BAND": {
+    "internal_meeting": [
+     "INT_OPT",
+     "INT_ROM"
+    ],
+    "external_meeting": [],
+    "dominates": {},
+    "tradeoff_against": {}
+   }
+  },
+  "met": true
+ },
+ "B-2": {
+  "met": true,
+  "band": {
+   "INT_OPT": [
+    0.0,
+    5.0
+   ],
+   "EXT_CAL": [
+    0.17546239844432027,
+    68.0
+   ],
+   "EXT_SELECT": [
+    0.16748013265068162,
+    68.0
+   ]
+  }
+ },
+ "B-3": {
+  "DELAY": {
+   "analog_floor": true,
+   "analog_ops": 8.0,
+   "analog_storage": 37.0,
+   "constructed": 370.0
+  },
+  "FRAC": {
+   "analog_floor": true,
+   "analog_ops": 10.0,
+   "analog_storage": 7.0,
+   "constructed": 120.0
+  },
+  "BAND": {
+   "analog_floor": false,
+   "analog_ops": 68.0,
+   "analog_storage": 67.0,
+   "constructed": 3.0
+  }
+ },
+ "B-4": {
+  "met": true,
+  "nrmse": {
+   "DELAY": 0.4491792301058399,
+   "FRAC": 0.25807118220249703,
+   "BAND": 0.4626923148148797
+  }
+ },
+ "B-5": {
+  "DELAY": {
+   "floor": true,
+   "deadline": true,
+   "relaxed_floor": true
+  },
+  "FRAC": {
+   "floor": false,
+   "deadline": false,
+   "relaxed_floor": true
+  },
+  "BAND": {
+   "floor": false,
+   "deadline": false,
+   "relaxed_floor": true
+  }
+ },
+ "C-1": {
+  "DELAY": {
+   "SYSID": {
+    "64": 0.057095554059293,
+    "256": 0.04549742053944912,
+    "1024": 0.044294817940041205,
+    "4096": 0.044343688102245774
+   },
+   "SYSID_N_floor": 64,
+   "REVPRIOR": {
+    "64": 0.07307586059954385,
+    "256": 0.06617752632369228,
+    "1024": 0.07821365324813667,
+    "4096": 0.07815722463709163
+   },
+   "REVPRIOR_N_floor": null,
+   "LIBRARY": {
+    "64": 0.15490263788354774,
+    "256": 0.15490263788354774,
+    "1024": 0.15490263788354774,
+    "4096": 0.15490263788354774
+   },
+   "LIBRARY_N_floor": null,
+   "FIXED": 0.35232182049464833
+  },
+  "FRAC": {
+   "SYSID": {
+    "64": 0.0765102840625562,
+    "256": 0.10089304469778784,
+    "1024": 0.06339939818651572,
+    "4096": 0.04817731315537001
+   },
+   "SYSID_N_floor": 1024,
+   "REVPRIOR": {
+    "64": 0.12660447948467318,
+    "256": 0.1027453758982195,
+    "1024": 0.10453568506718514,
+    "4096": 0.10269477238628832
+   },
+   "REVPRIOR_N_floor": null,
+   "LIBRARY": {
+    "64": 0.12973546588544313,
+    "256": 0.13046744362806093,
+    "1024": 0.12973546588544313,
+    "4096": 0.12973546588544313
+   },
+   "LIBRARY_N_floor": null,
+   "FIXED": 0.28024675548602274
+  }
+ },
+ "C-2": {
+  "per": {
+   "CAL_ONCE": {
+    "nrmse": 0.34169081182148353,
+    "late": 0.47502776967082977,
+    "floor_late": false,
+    "cal_samples": 1024.0,
+    "ver_ops": 0.0,
+    "ver_storage": 0.0,
+    "int_storage": 46.5,
+    "recals": 0.0
+   },
+   "VERIFY_RECAL": {
+    "nrmse": 0.09633074179846457,
+    "late": 0.07646361671478534,
+    "floor_late": true,
+    "cal_samples": 8192.0,
+    "ver_ops": 0.01171875,
+    "ver_storage": 41.0,
+    "int_storage": 87.0,
+    "recals": 7.0
+   },
+   "VERIFY_FALLBACK": {
+    "nrmse": 0.08401780110814674,
+    "late": 0.0,
+    "floor_late": true,
+    "cal_samples": 1024.0,
+    "ver_ops": 0.00146484375,
+    "ver_storage": 41.0,
+    "int_storage": 487.5,
+    "recals": 0.0
+   },
+   "VERIFY_REVPRIOR": {
+    "nrmse": 0.12825077233684076,
+    "late": 0.14147368774275665,
+    "floor_late": false,
+    "cal_samples": 15360.0,
+    "ver_ops": 0.01171875,
+    "ver_storage": 41.0,
+    "int_storage": 85.5,
+    "recals": 14.0
+   }
+  },
+  "detection_lag_median": -8192.0,
+  "met": true
+ },
+ "C-3": {
+  "per": {
+   "NONE": {
+    "nrmse": 0.4710886293300206,
+    "floor": false,
+    "storage": 46.5
+   },
+   "COLD": {
+    "nrmse": 0.18106505919136287,
+    "floor": false,
+    "storage": 400.0
+   },
+   "WARM": {
+    "nrmse": 0.050094174760508474,
+    "floor": true,
+    "storage": 446.5
+   },
+   "INTERNAL": {
+    "nrmse": 0.0,
+    "floor": true,
+    "storage": 400.0
+   }
+  },
+  "met": true
+ },
+ "C-4": {
+  "SWITCH_COLD": 0.4417835162132756,
+  "SWITCH_PREDRIVE": 0.09227933548513075
+ },
+ "C-5": {
+  "FIXED@0.0": 0.13663277760498743,
+  "FIXED@0.1": 0.27745042308355655,
+  "FIXED@0.3": 0.521747208260033,
+  "CAL@0.0": 0.030367342961578975,
+  "CAL@0.1": 0.0786276631703417,
+  "CAL@0.3": 0.0436605000958972
+ },
+ "C-6": {
+  "release_samples": 2486.5,
+  "settle_model": 2322.0,
+  "residual_impairment": 0.09125996181788401,
+  "never_released": 0
+ },
+ "D-1": {
+  "per": {
+   "DELAY": {
+    "curve": {
+     "0.1": {
+      "nrmse": 0.06588745092098705,
+      "imp": 0.09988844543120776
+     },
+     "0.25": {
+      "nrmse": 0.05539726656784581,
+      "imp": 0.24972111357801935
+     },
+     "0.5": {
+      "nrmse": 0.04572485797235064,
+      "imp": 0.49944222715603875
+     },
+     "1.0": {
+      "nrmse": 0.03893300339780267,
+      "imp": 0.9988844543120774
+     },
+     "2.0": {
+      "nrmse": 0.03355786137606792,
+      "imp": 1.997768908624155
+     },
+     "4.0": {
+      "nrmse": 0.031405605888763524,
+      "imp": 3.9955378172483096
+     }
+    },
+    "feasible": [
+     0.1,
+     0.25,
+     0.5,
+     1.0
+    ]
+   },
+   "FRAC": {
+    "curve": {
+     "0.1": {
+      "nrmse": 0.08683179986444545,
+      "imp": 0.07790007300918222
+     },
+     "0.25": {
+      "nrmse": 0.05828719226288771,
+      "imp": 0.1947501825229555
+     },
+     "0.5": {
+      "nrmse": 0.0681474710070474,
+      "imp": 0.389500365045911
+     },
+     "1.0": {
+      "nrmse": 0.060107802423481835,
+      "imp": 0.779000730091822
+     },
+     "2.0": {
+      "nrmse": 0.05764351436593064,
+      "imp": 1.558001460183644
+     },
+     "4.0": {
+      "nrmse": 0.05970361337474599,
+      "imp": 3.116002920367288
+     }
+    },
+    "feasible": [
+     0.5,
+     1.0
+    ]
+   },
+   "BAND": {
+    "curve": {
+     "0.1": {
+      "nrmse": 0.33522787667410525,
+      "imp": 0.10901356243599906
+     },
+     "0.25": {
+      "nrmse": 0.23237425285832078,
+      "imp": 0.2725339060899976
+     },
+     "0.5": {
+      "nrmse": 0.18805370964511964,
+      "imp": 0.5450678121799952
+     },
+     "1.0": {
+      "nrmse": 0.16081934929949013,
+      "imp": 1.0901356243599905
+     },
+     "2.0": {
+      "nrmse": 0.15427758322580135,
+      "imp": 2.180271248719981
+     },
+     "4.0": {
+      "nrmse": 0.15227052967042037,
+      "imp": 4.360542497439962
+     }
+    },
+    "feasible": []
+   }
+  },
+  "met": true
+ },
+ "D-1s": {
+  "0.5": {
+   "nrmse": 0.07004764680019285,
+   "clipped": 0.00234375
+  },
+  "1.0": {
+   "nrmse": 0.1349166830612633,
+   "clipped": 0.13425292968750002
+  },
+  "2.0": {
+   "nrmse": 0.22022188869869103,
+   "clipped": 0.4558349609375
+  },
+  "4.0": {
+   "nrmse": 0.2539949005739485,
+   "clipped": 0.7069580078125
+  }
+ },
+ "D-2": {
+  "per": {
+   "1:SIMULTANEOUS": {
+    "nrmse": 0.046418931870028046,
+    "imp": 0.49917432250273996,
+    "meet": 1.0,
+    "storage": 45.0
+   },
+   "1:SPLIT_POWER": {
+    "nrmse": 0.04596885882494027,
+    "imp": 0.49917432250273996,
+    "meet": 1.0,
+    "storage": 45.0
+   },
+   "1:SCHEDULED_COLD": {
+    "nrmse": 0.04628572449051886,
+    "imp": 0.49917432250273996,
+    "meet": 1.0,
+    "storage": 445.0
+   },
+   "1:SCHEDULED_WARM": {
+    "nrmse": 0.04628572449051886,
+    "imp": 0.49917432250273996,
+    "meet": 1.0,
+    "storage": 445.0
+   },
+   "1:ALLOCATED": {
+    "nrmse": 0.04625007798958661,
+    "imp": 0.49917432250273996,
+    "meet": 1.0,
+    "storage": 45.0
+   },
+   "1:INTERNAL": {
+    "nrmse": 0.0,
+    "imp": 0.0,
+    "meet": 1.0,
+    "storage": 400.0
+   },
+   "2:SIMULTANEOUS": {
+    "nrmse": 1.0001765305698849,
+    "imp": 0.9951370691436292,
+    "meet": 0.0,
+    "storage": 90.0
+   },
+   "2:SPLIT_POWER": {
+    "nrmse": 0.9996491153939799,
+    "imp": 0.4975685345718145,
+    "meet": 0.0,
+    "storage": 92.0
+   },
+   "2:SCHEDULED_COLD": {
+    "nrmse": 0.44487908724231706,
+    "imp": 0.5032212765344348,
+    "meet": 0.0,
+    "storage": 890.0
+   },
+   "2:SCHEDULED_WARM": {
+    "nrmse": 0.08132116365598499,
+    "imp": 0.5032212765344348,
+    "meet": 2.0,
+    "storage": 890.0
+   },
+   "2:ALLOCATED": {
+    "nrmse": 0.023152106478752342,
+    "imp": 0.49917432250273996,
+    "meet": 2.0,
+    "storage": 445.0
+   },
+   "2:INTERNAL": {
+    "nrmse": 0.0,
+    "imp": 0.0,
+    "meet": 2.0,
+    "storage": 800.0
+   },
+   "4:SIMULTANEOUS": {
+    "nrmse": 1.732655342937779,
+    "imp": 2.000269427983046,
+    "meet": 0.0,
+    "storage": 180.0
+   },
+   "4:SPLIT_POWER": {
+    "nrmse": 1.7300016330267627,
+    "imp": 0.5000673569957615,
+    "meet": 0.0,
+    "storage": 224.0
+   },
+   "4:SCHEDULED_COLD": {
+    "nrmse": 0.4427567135322427,
+    "imp": 0.5017881908663584,
+    "meet": 0.0,
+    "storage": 1780.0
+   },
+   "4:SCHEDULED_WARM": {
+    "nrmse": 0.05925051158055379,
+    "imp": 0.5017881908663584,
+    "meet": 4.0,
+    "storage": 1780.0
+   },
+   "4:ALLOCATED": {
+    "nrmse": 0.011558510466586654,
+    "imp": 0.49917432250273996,
+    "meet": 4.0,
+    "storage": 1245.0
+   },
+   "4:INTERNAL": {
+    "nrmse": 0.0,
+    "imp": 0.0,
+    "meet": 4.0,
+    "storage": 1600.0
+   }
+  },
+  "met": true
+ },
+ "D-3": {
+  "1.0:COLD": {
+   "nrmse": 0.04819910249723994,
+   "storage": 45.0,
+   "borrowed": 1.0
+  },
+  "1.0:WARM": {
+   "nrmse": 0.04819910249723994,
+   "storage": 445.0,
+   "borrowed": 1.0
+  },
+  "0.5:COLD": {
+   "nrmse": 0.30992411060013547,
+   "storage": 445.0,
+   "borrowed": 0.4527587890625
+  },
+  "0.5:WARM": {
+   "nrmse": 0.05193580190185565,
+   "storage": 445.0,
+   "borrowed": 0.4527587890625
+  },
+  "0.25:COLD": {
+   "nrmse": 0.3090728318362399,
+   "storage": 445.0,
+   "borrowed": 0.22637939453125
+  },
+  "0.25:WARM": {
+   "nrmse": 0.03629977428878257,
+   "storage": 445.0,
+   "borrowed": 0.22637939453125
+  }
+ },
+ "D-4": {
+  "DELAY": 0.0,
+  "FRAC": 0.0,
+  "BAND": 0.0
+ },
+ "E-1": {
+  "memory_dear": {
+   "N_star": 3.834160319412658,
+   "saving_per_exec": 1148909.704609014
+  },
+  "balanced": {
+   "N_star": 485.5653555725916,
+   "saving_per_exec": 7968.904609014109
+  },
+  "actuation_dear": {
+   "N_star": null,
+   "saving_per_exec": -376787.753909859
+  }
+ },
+ "E-2": {
+  "memory_dear": {
+   "mean_rel_cost": {
+    "NEVER": 1.0,
+    "ALWAYS": 2.1298716556477237,
+    "FIXED": 4.415820686152732,
+    "THRESHOLD": 1.784317897888438,
+    "COSTAWARE": 0.9065235594453562,
+    "ADAPTIVE": 1.0864881802834585,
+    "ORACLE": 0.7668964282151105
+   },
+   "best_counts": {
+    "NEVER": 6,
+    "ALWAYS": 3,
+    "FIXED": 0,
+    "THRESHOLD": 0,
+    "COSTAWARE": 3,
+    "ADAPTIVE": 0
+   },
+   "cells": 12,
+   "never_best": 6,
+   "fixed_vs_adaptive": 3.3293325058692735
+  },
+  "balanced": {
+   "mean_rel_cost": {
+    "NEVER": 1.0,
+    "ALWAYS": 14.206009208637331,
+    "FIXED": 4.987969693460894,
+    "THRESHOLD": 9.967285037981943,
+    "COSTAWARE": 1.0,
+    "ADAPTIVE": 2.166673635160972,
+    "ORACLE": 0.9973819070454785
+   },
+   "best_counts": {
+    "NEVER": 12,
+    "ALWAYS": 0,
+    "FIXED": 0,
+    "THRESHOLD": 0,
+    "COSTAWARE": 0,
+    "ADAPTIVE": 0
+   },
+   "cells": 12,
+   "never_best": 12,
+   "fixed_vs_adaptive": 2.8212960582999216
+  },
+  "actuation_dear": {
+   "mean_rel_cost": {
+    "NEVER": 1.0,
+    "ALWAYS": 16.586352025833637,
+    "FIXED": 6.137130246616564,
+    "THRESHOLD": 11.931390458498258,
+    "COSTAWARE": 1.0,
+    "ADAPTIVE": 2.25894015109628,
+    "ORACLE": 1.0
+   },
+   "best_counts": {
+    "NEVER": 12,
+    "ALWAYS": 0,
+    "FIXED": 0,
+    "THRESHOLD": 0,
+    "COSTAWARE": 0,
+    "ADAPTIVE": 0
+   },
+   "cells": 12,
+   "never_best": 12,
+   "fixed_vs_adaptive": 3.8781900955202837
+  }
+ },
+ "F": {
+  "DELAY": {
+   "eligible": [
+    "INT_OPT",
+    "INT_ROM",
+    "INT_ANALOG",
+    "EXT_CAL",
+    "EXT_SELECT",
+    "OFFLOAD"
+   ],
+   "share": {
+    "marginal": {
+     "INT_OPT": 0.194,
+     "INT_ROM": 0.57825,
+     "INT_ANALOG": 0.0,
+     "EXT_CAL": 0.00525,
+     "EXT_SELECT": 0.2225,
+     "OFFLOAD": 0.0
+    },
+    "total": {
+     "INT_OPT": 0.194,
+     "INT_ROM": 0.806,
+     "INT_ANALOG": 0.0,
+     "EXT_CAL": 0.0,
+     "EXT_SELECT": 0.0,
+     "OFFLOAD": 0.0
+    }
+   },
+   "ledger": {
+    "INT_OPT": {
+     "int_ops": 2.0,
+     "int_storage": 400.0,
+     "ext_act": 0.0,
+     "ext_obs": 0.0,
+     "drive_power": 0.0,
+     "impairment": 0.0,
+     "cal_samples": 0.0,
+     "cal_ops": 0.0,
+     "ports": 0.0,
+     "constructed": 0.0,
+     "comm": 0.0,
+     "remote_ops": 0.0,
+     "remote_storage": 0.0,
+     "latency": 0.0,
+     "settle": 0.0,
+     "cal_act": 0.0,
+     "infra": 0.0
+    },
+    "INT_ROM": {
+     "int_ops": 4.0,
+     "int_storage": 102.0,
+     "ext_act": 0.0,
+     "ext_obs": 0.0,
+     "drive_power": 0.0,
+     "impairment": 0.0,
+     "cal_samples": 0.0,
+     "cal_ops": 0.0,
+     "ports": 0.0,
+     "constructed": 0.0,
+     "comm": 0.0,
+     "remote_ops": 0.0,
+     "remote_storage": 0.0,
+     "latency": 0.0,
+     "settle": 0.0,
+     "cal_act": 0.0,
+     "infra": 0.0
+    },
+    "INT_ANALOG": {
+     "int_ops": 8.0,
+     "int_storage": 37.0,
+     "ext_act": 1.0,
+     "ext_obs": 1.0,
+     "drive_power": 0.02496373949094958,
+     "impairment": 0.0,
+     "cal_samples": 1024.0,
+     "cal_ops": 3800976.0,
+     "ports": 2.0,
+     "constructed": 370.0,
+     "comm": 0.0,
+     "remote_ops": 0.0,
+     "remote_storage": 0.0,
+     "latency": 0.0,
+     "settle": 369.0,
+     "cal_act": 1488.0,
+     "infra": 0.0
+    },
+    "EXT_FIXED": {
+     "int_ops": 20.0,
+     "int_storage": 49.0,
+     "ext_act": 1.0,
+     "ext_obs": 1.0,
+     "drive_power": 0.02496373949094958,
+     "impairment": 0.49927478981899154,
+     "cal_samples": 0.0,
+     "cal_ops": 0.0,
+     "ports": 2.0,
+     "constructed": 0.0,
+     "comm": 0.0,
+     "remote_ops": 0.0,
+     "remote_storage": 0.0,
+     "latency": 0.0,
+     "settle": 369.0,
+     "cal_act": 0.0,
+     "infra": 370
+    },
+    "EXT_CAL": {
+     "int_ops": 20.0,
+     "int_storage": 49.5,
+     "ext_act": 1.0,
+     "ext_obs": 1.0,
+     "drive_power": 0.02496373949094958,
+     "impairment": 0.49927478981899154,
+     "cal_samples": 1024.0,
+     "cal_ops": 3800976.0,
+     "ports": 2.0,
+     "constructed": 0.0,
+     "comm": 0.0,
+     "remote_ops": 0.0,
+     "remote_storage": 0.0,
+     "latency": 0.0,
+     "settle": 369.0,
+     "cal_act": 1488.0,
+     "infra": 370
+    },
+    "EXT_SELECT": {
+     "int_ops": 20.0,
+     "int_storage": 48.5,
+     "ext_act": 1.0,
+     "ext_obs": 1.0,
+     "drive_power": 0.02496373949094958,
+     "impairment": 0.49927478981899154,
+     "cal_samples": 1023.0,
+     "cal_ops": 3593382.0,
+     "ports": 6.0,
+     "constructed": 0.0,
+     "comm": 0.0,
+     "remote_ops": 0.0,
+     "remote_storage": 0.0,
+     "latency": 0.0,
+     "settle": 370.5,
+     "cal_act": 2415.0,
+     "infra": 370
+    },
+    "OFFLOAD": {
+     "int_ops": 2.0,
+     "int_storage": 0.0,
+     "ext_act": 0.0,
+     "ext_obs": 0.0,
+     "drive_power": 0.0,
+     "impairment": 0.0,
+     "cal_samples": 0.0,
+     "cal_ops": 0.0,
+     "ports": 0.0,
+     "constructed": 0.0,
+     "comm": 2.0,
+     "remote_ops": 2.0,
+     "remote_storage": 400.0,
+     "latency": 0.0,
+     "settle": 0.0,
+     "cal_act": 0.0,
+     "infra": 0.0
+    },
+    "OFFLOAD_RELAXED": {
+     "int_ops": 2.0,
+     "int_storage": 0.0,
+     "ext_act": 0.0,
+     "ext_obs": 0.0,
+     "drive_power": 0.0,
+     "impairment": 0.0,
+     "cal_samples": 0.0,
+     "cal_ops": 0.0,
+     "ports": 0.0,
+     "constructed": 0.0,
+     "comm": 2.0,
+     "remote_ops": 2.0,
+     "remote_storage": 400.0,
+     "latency": 0.0,
+     "settle": 0.0,
+     "cal_act": 0.0,
+     "infra": 0.0
+    }
+   }
+  },
+  "FRAC": {
+   "eligible": [
+    "INT_OPT",
+    "INT_ROM",
+    "INT_ANALOG",
+    "EXT_CAL",
+    "EXT_SELECT"
+   ],
+   "share": {
+    "marginal": {
+     "INT_OPT": 0.0,
+     "INT_ROM": 0.708,
+     "INT_ANALOG": 0.10625,
+     "EXT_CAL": 0.00225,
+     "EXT_SELECT": 0.1835
+    },
+    "total": {
+     "INT_OPT": 0.0,
+     "INT_ROM": 0.86025,
+     "INT_ANALOG": 0.111,
+     "EXT_CAL": 0.0,
+     "EXT_SELECT": 0.02875
+    }
+   },
+   "ledger": {
+    "INT_OPT": {
+     "int_ops": 512.0,
+     "int_storage": 512.0,
+     "ext_act": 0.0,
+     "ext_obs": 0.0,
+     "drive_power": 0.0,
+     "impairment": 0.0,
+     "cal_samples": 0.0,
+     "cal_ops": 0.0,
+     "ports": 0.0,
+     "constructed": 0.0,
+     "comm": 0.0,
+     "remote_ops": 0.0,
+     "remote_storage": 0.0,
+     "latency": 0.0,
+     "settle": 0.0,
+     "cal_act": 0.0,
+     "infra": 0.0
+    },
+    "INT_ROM": {
+     "int_ops": 16.0,
+     "int_storage": 8.0,
+     "ext_act": 0.0,
+     "ext_obs": 0.0,
+     "drive_power": 0.0,
+     "impairment": 0.0,
+     "cal_samples": 0.0,
+     "cal_ops": 0.0,
+     "ports": 0.0,
+     "constructed": 0.0,
+     "comm": 0.0,
+     "remote_ops": 0.0,
+     "remote_storage": 0.0,
+     "latency": 0.0,
+     "settle": 0.0,
+     "cal_act": 0.0,
+     "infra": 0.0
+    },
+    "INT_ANALOG": {
+     "int_ops": 10.0,
+     "int_storage": 7.0,
+     "ext_act": 1.0,
+     "ext_obs": 1.0,
+     "drive_power": 3.881489195872469,
+     "impairment": 0.0,
+     "cal_samples": 1024.0,
+     "cal_ops": 4299008.0,
+     "ports": 2.0,
+     "constructed": 120.0,
+     "comm": 0.0,
+     "remote_ops": 0.0,
+     "remote_storage": 0.0,
+     "latency": 0.0,
+     "settle": 2251.5,
+     "cal_act": 1536.0,
+     "infra": 0.0
+    },
+    "EXT_FIXED": {
+     "int_ops": 22.0,
+     "int_storage": 19.0,
+     "ext_act": 1.0,
+     "ext_obs": 1.0,
+     "drive_power": 3.881489195872469,
+     "impairment": 0.39113080379926757,
+     "cal_samples": 0.0,
+     "cal_ops": 0.0,
+     "ports": 2.0,
+     "constructed": 0.0,
+     "comm": 0.0,
+     "remote_ops": 0.0,
+     "remote_storage": 0.0,
+     "latency": 0.0,
+     "settle": 2345.0,
+     "cal_act": 0.0,
+     "infra": 120
+    },
+    "EXT_CAL": {
+     "int_ops": 10.0,
+     "int_storage": 7.0,
+     "ext_act": 1.0,
+     "ext_obs": 1.0,
+     "drive_power": 3.881489195872469,
+     "impairment": 0.39113080379926757,
+     "cal_samples": 1024.0,
+     "cal_ops": 4299008.0,
+     "ports": 2.0,
+     "constructed": 0.0,
+     "comm": 0.0,
+     "remote_ops": 0.0,
+     "remote_storage": 0.0,
+     "latency": 0.0,
+     "settle": 2345.0,
+     "cal_act": 1536.0,
+     "infra": 120
+    },
+    "EXT_SELECT": {
+     "int_ops": 8.5,
+     "int_storage": 5.5,
+     "ext_act": 1.0,
+     "ext_obs": 1.0,
+     "drive_power": 3.881489195872469,
+     "impairment": 0.37997223896881227,
+     "cal_samples": 1023.0,
+     "cal_ops": 4077321.0,
+     "ports": 6.0,
+     "constructed": 0.0,
+     "comm": 0.0,
+     "remote_ops": 0.0,
+     "remote_storage": 0.0,
+     "latency": 0.0,
+     "settle": 2548.0,
+     "cal_act": 2559.0,
+     "infra": 120
+    },
+    "OFFLOAD": {
+     "int_ops": 2.0,
+     "int_storage": 0.0,
+     "ext_act": 0.0,
+     "ext_obs": 0.0,
+     "drive_power": 0.0,
+     "impairment": 0.0,
+     "cal_samples": 0.0,
+     "cal_ops": 0.0,
+     "ports": 0.0,
+     "constructed": 0.0,
+     "comm": 2.0,
+     "remote_ops": 512.0,
+     "remote_storage": 512.0,
+     "latency": 20.0,
+     "settle": 0.0,
+     "cal_act": 0.0,
+     "infra": 0.0
+    },
+    "OFFLOAD_RELAXED": {
+     "int_ops": 2.0,
+     "int_storage": 0.0,
+     "ext_act": 0.0,
+     "ext_obs": 0.0,
+     "drive_power": 0.0,
+     "impairment": 0.0,
+     "cal_samples": 0.0,
+     "cal_ops": 0.0,
+     "ports": 0.0,
+     "constructed": 0.0,
+     "comm": 2.0,
+     "remote_ops": 512.0,
+     "remote_storage": 512.0,
+     "latency": 0.0,
+     "settle": 0.0,
+     "cal_act": 0.0,
+     "infra": 0.0
+    }
+   }
+  }
+ },
+ "F-sym": {
+  "dStorage": 350.5,
+  "dOps": 18.0,
+  "act": 1.0,
+  "obs": 1.0,
+  "imp": 0.49927478981899154,
+  "cal_act": 1488.0,
+  "cal_ops": 3800976.0
+ },
+ "recommendation": [
+  "B-1 met: calibrated borrowing uses fewer internal operations and less storage than every internal implementation meeting the floor in ['FRAC']; counting actuation, observation, impairment and calibration, it is the cheapest eligible method in DELAY 23%, FRAC 19% of sampled price space (marginal perspective) and DELAY 0%, FRAC 3% (total perspective).",
+  "Recommend internal computation (reduced-order where it meets the floor) by default; borrow an existing structure only in the price regions where it wins (stored values expensive relative to actuation, observation and impairment), with exclusive, long-lived access, verification and an affordable fallback."
+ ]
+}

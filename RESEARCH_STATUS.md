@@ -22,7 +22,7 @@ A first reproducible digital toy model of the minimal three-timescale outline is
 
 This ledger does not change the status column above: all evidence comes from a digital toy model
 ([G1](simulations/results/README.md), [G1.1](simulations/g11/results/REPORT.md),
-[G1.2](simulations/g12/results/REPORT.md), [G1A](simulations/g1a/results/REPORT.md), [G1B](simulations/g1b/results/REPORT.md), [G1C](simulations/g1c/results/REPORT.md), [G1D](simulations/g1d/results/REPORT.md), [G1E](simulations/g1e/results/REPORT.md), [G1F](simulations/g1f/results/REPORT.md)), not hardware, and no energy quantity has been measured or
+[G1.2](simulations/g12/results/REPORT.md), [G1A](simulations/g1a/results/REPORT.md), [G1B](simulations/g1b/results/REPORT.md), [G1C](simulations/g1c/results/REPORT.md), [G1D](simulations/g1d/results/REPORT.md), [G1E](simulations/g1e/results/REPORT.md), [G1F](simulations/g1f/results/REPORT.md), [G1G](simulations/g1g/results/REPORT.md)), not hardware, and no energy quantity has been measured or
 estimated. Criterion IDs refer to the [G1.1](simulations/g11/PREREGISTRATION.md) and
 [G1.2](simulations/g12/PREREGISTRATION.md) preregistrations.
 
@@ -187,6 +187,27 @@ conventional identified models (or the analytic rule they imply) evaluated on de
 excitation to identify the intervention law, recursive re-identification for drift, and abstention when the causal
 structure is ambiguous.
 
+G1F audit (2026-12-10): the preregistered non-finite handling was implemented for Experiment D's PERIODIC variant and
+reproduced with the original seeds — 14 explicit failures, identical numbers, no verdict change
+([erratum](simulations/g1f/results/ERRATUM_nonfinite.md)).
+
+**Evidence from G1G** (borrowing an existing passive structure — transmission line, thermal RC ladder, structural
+resonator — for delay, half-order integration and bandpass tasks; [report](simulations/g1g/results/REPORT.md), criteria in
+[the G1G preregistration](simulations/g1g/PREREGISTRATION.md))
+
+| Finding | Related | Criterion / status |
+| --- | --- | --- |
+| The structures perform the claimed transformations (delay within one sample; the unloaded ladder integrates to half order within 2 %), but driving and sensing them costs power, impairs their primary function, loads them (a sensor changes the ladder's response by 70 %) and leaves state that takes thousands of samples to release | incorporation | A-1 to A-4 met |
+| Calibrated borrowing cuts internal storage 8× for the delay (at 5–10× the operations) and narrowly undercuts the best reduced-order internal half-integrator (10 vs 16 ops, 7 vs 8 values, 3× less accurate); a datasheet decoder fails every task; a resonator is no substitute for a biquad | incorporation | B-1 met (narrowly), B-2, B-4 met |
+| An internally constructed copy of the same physics achieves the same internal savings; the external structure's advantage is only that its elements already exist | incorporation | B-3 |
+| Drift needs verification and recalibration; intermittent or shared access needs a warm internal fallback that restores (or exceeds) the internal storage; simultaneous sharing destroys every user's output; the resonator cannot meet the floor within its admissible impairment | incorporation | C-2, C-3, D-1, D-2 met |
+| Never borrowing is the best deployable policy in 30/36 economic cells; cost-aware selection is the only policy never worse than it; one calibration takes 4–486 executions to pay back depending on prices | selection | E-1, E-2 |
+| Over sampled prices, borrowing is cheapest in about a fifth of price space if the structure counts as free, and in 0–3 % if its elements are counted | accounting | F |
+
+No G1G result is an energy, speed or free-computation result. Recommended: internal computation (reduced order where it
+meets the floor) by default; borrow only where stored values are expensive relative to actuation, observation and
+impairment, with exclusive, long-lived, verifiable access and an affordable fallback.
+
 ## Hardware experiment H01 (added 2026-12-08) — design only
 
 A design package for the benchtop test G1A motivated is in
@@ -205,7 +226,7 @@ and made node clock alignment independent of radio arrivals
 
 ## Claims explicitly rejected
 
-Reality is not free RAM. Passive forgetting does not violate thermodynamics. Topological features are not universally error-proof. Non-reciprocity does not guarantee escape from local minima (in G1C it did not help at all, and destabilized optimal locked states more often than poor ones). Resonance is not semantic understanding. Synchronization is not retained transfer, and a shared dimensionless invariant is not a transferable capability by itself (G1D). Nonlinear mixing is not composition, and generating new combinations on persistent residual error is not discovery (G1E). A shadow that generates plausible trajectories is not thereby a better decision-maker, and an autonomously evolving model is not a simulation of the environment (G1F). Critical slowing down is not a universal precursor. Closed-loop regulation and prediction remain within control theory. Verification is not universally cheaper than search. The world does not execute our hypothetical interventions for free. A new physical representation does not imply consciousness.
+Reality is not free RAM. Passive forgetting does not violate thermodynamics. Topological features are not universally error-proof. Non-reciprocity does not guarantee escape from local minima (in G1C it did not help at all, and destabilized optimal locked states more often than poor ones). Resonance is not semantic understanding. Synchronization is not retained transfer, and a shared dimensionless invariant is not a transferable capability by itself (G1D). Nonlinear mixing is not composition, and generating new combinations on persistent residual error is not discovery (G1E). A shadow that generates plausible trajectories is not thereby a better decision-maker, and an autonomously evolving model is not a simulation of the environment (G1F). Environmental dynamics are not free computation: borrowing them moves cost into actuation, observation, calibration, impairment and fallback (G1G). Critical slowing down is not a universal precursor. Closed-loop regulation and prediction remain within control theory. Verification is not universally cheaper than search. The world does not execute our hypothetical interventions for free. A new physical representation does not imply consciousness.
 
 ## What would weaken the central thesis?
 

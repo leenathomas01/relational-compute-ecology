@@ -1,0 +1,53 @@
+{
+ "A1_ladder_zoh_vs_rk4": 4.234425365901018e-09,
+ "A1_ladder_superposition": 1.3322676295501878e-15,
+ "A2_ladder_kernel_over_gl_at_10_100_300_500_800": [
+  0.9838,
+  0.9956,
+  0.9944,
+  0.9927,
+  0.9762
+ ],
+ "A3_line_delay_within_1": [
+  10,
+  10
+ ],
+ "A3_line_delay_errors": [
+  0,
+  0,
+  1,
+  0,
+  0,
+  1,
+  0,
+  1,
+  0,
+  1
+ ],
+ "A4_resonator_peak_rel_err_max": 0.0005308205548000053,
+ "A5_loading_changes_kernel_rel": 0.6990550835343539,
+ "A5_settle_samples": {
+  "ladder": 2156,
+  "line": 370,
+  "resonator": 359
+ },
+ "A5_borrowing_cost_nonzero": {
+  "DELAY": {
+   "drive_power": 0.02507052679507125,
+   "impairment": 0.501410535901425
+  },
+  "FRAC": {
+   "drive_power": 3.8815007797273826,
+   "impairment": 0.3460269131831984
+  },
+  "BAND": {
+   "drive_power": 0.0021891647701120587,
+   "impairment": 0.44984889227437963
+  }
+ },
+ "A6_frac_internal": {
+  "INT_FIR": 0.0,
+  "INT_OPT": 0.0,
+  "INT_ROM": 0.01760457131432957
+ }
+}
