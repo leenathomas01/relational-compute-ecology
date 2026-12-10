@@ -1,0 +1,48 @@
+# G1G — environmental incorporation and borrowed physical computation. Frozen with the preregistration.
+[meta]
+base_seed = 20261211
+
+[run]
+T_eval = 16384       # evaluation samples per world
+T_warm = 4096        # structure settling before evaluation
+N_cal = 1024         # primary calibration budget (samples)
+floor = 0.1          # task NRMSE quality floor
+floor_frac = 0.75    # fraction of worlds that must meet it
+eval_worlds = 30
+tune_worlds = 8
+
+[delay]
+D_task = 400
+D_nom = 370          # nominal length of the borrowed line (the remaining 30 samples give the decoder filtering slack)
+dD = 4               # true length = nominal ± dD
+a = [0.6, 1.0]       # attenuation (nominal 0.8)
+rho = [0.1, 0.4]     # dispersion pole (nominal 0.25)
+traffic_sd = 0.1     # primary traffic on the line, band 0.15-0.35 cycles/sample
+power_budget = 0.05  # admissible computational signal power on the line
+noise = 0.005
+
+[ladder]
+N = 60
+p_node = 15          # occupied node (primary function: comfort band)
+band = 0.5           # admissible deviation at the occupied node (RMS)
+het = 0.1            # section heterogeneity
+kappa = [0.7, 1.3]   # coupling gain (nominal 1)
+g_s = [0.0, 0.2]     # sensor loading conductance (nominal 0)
+amb_sd = 0.5
+amb_tau = 3000
+noise = 0.01
+L_task = 512         # half-integration memory (Grünwald–Letnikov weights, tapered over the last quarter)
+
+[res]
+f_task = 0.05
+Q_task = 10
+df = 0.05            # true resonance within ±5 % of the task frequency
+zeta = [0.03, 0.07]
+wind_sd = 0.2
+x_allow = 0.5        # admissible added vibration (RMS, velocity units)
+noise = 0.005
+
+[offload]
+latency = 20         # round trip (samples)
+bits = 12
+loss = 0.01
