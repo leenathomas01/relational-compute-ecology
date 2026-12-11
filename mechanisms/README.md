@@ -1,5 +1,7 @@
 # Mechanism catalogue
 
+> **Historical v0.1.0 catalogue; content unchanged since `ce7ad32` apart from this note.** For each mechanism's evidence and current status see the [claim matrix](../research/CLAIM_MATRIX.md#5-proposed-mechanisms-from-the-mechanism-catalogue).
+
 Each row is a proposed engineering option. Established ingredients do not establish the proposed integration.
 
 | Mechanism | Intended benefit | Distinguishing test / failure |

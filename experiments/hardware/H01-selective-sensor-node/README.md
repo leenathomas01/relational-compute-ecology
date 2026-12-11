@@ -6,6 +6,10 @@
 > compiled but has never run, and every energy number in it is a datasheet-based estimate or a
 > simulation, labelled as such.
 
+*Naming note (v0.2.0):* from the v0.2.0 checkpoint on, project-level documents call this package **HW01**; the
+directory keeps its name so that links stay valid. The next physical step is an independent human electrical review,
+then the [bench checklist](docs/BENCH_CHECKLIST.md) (see the [roadmap](../../../ROADMAP.md)).
+
 *Naming note:* "H01" here is the first **hardware experiment** ID (`experiments/hardware/H01-…`). It
 is unrelated to claim **H01** ("multiscale residual mesh") in [`RESEARCH_STATUS.md`](../../../RESEARCH_STATUS.md).
 

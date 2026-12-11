@@ -1,5 +1,7 @@
 # Nine candidate primitives
 
+> **Historical v0.1.0 text; content unchanged since `ce7ad32` apart from this note.** For each primitive's evidence and current status see the [claim matrix](../research/CLAIM_MATRIX.md#4-primitives).
+
 This is a provisional design vocabulary, not a proof of minimality or independence.
 
 | Primitive | Role | Operational test | Caveat |

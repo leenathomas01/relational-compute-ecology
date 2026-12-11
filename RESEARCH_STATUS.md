@@ -1,5 +1,13 @@
 # Research status and claim ledger
 
+> **v0.2.0 checkpoint (2026-12-11, draft for review).** The first numerical programme (G1–G1G) is complete. This ledger
+> is preserved as written, including the status column below, which still reflects the founding classification. The
+> evidence-to-architecture matrix, with the v0.2.0 status categories (no entry is physically measured), is in
+> [research/CLAIM_MATRIX.md](research/CLAIM_MATRIX.md). Module summaries: [research/FIRST_NUMERICAL_PROGRAMME.md](research/FIRST_NUMERICAL_PROGRAMME.md).
+> Methodological issues: [research/AUDIT_REGISTER.md](research/AUDIT_REGISTER.md). Architecture:
+> [architecture/v0.2.0.md](architecture/v0.2.0.md). The hardware experiment is called HW01 in v0.2.0 documents (directory
+> `H01-selective-sensor-node`); it is unrelated to claim H01.
+
 As of 2026-12-08: conceptual checkpoint only. No RCE hardware, empirical energy benchmark, validated simulations or proof of universal computation are presented. The following statuses apply to the proposed architecture, not to the entire underlying scientific field.
 
 | ID | Claim | Status | How to challenge |

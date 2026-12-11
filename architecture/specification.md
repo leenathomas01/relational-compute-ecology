@@ -1,5 +1,7 @@
 # RCE architecture specification — draft 0.1
 
+> **Historical v0.1.0 specification; content unchanged since `ce7ad32` apart from this note.** The evidence-informed revision is [v0.2.0.md](v0.2.0.md); what happened to each component is in the [claim matrix](../research/CLAIM_MATRIX.md).
+
 Status: proposed, not implemented. Normative terms below describe desired prototype behavior, not proven properties.
 
 ## A. System boundary

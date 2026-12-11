@@ -1,5 +1,7 @@
 # Complete cost or it doesn't count
 
+> **v0.1.0 protocol, still in force.** Extended at v0.2.0 by [resource-accounting-v0.2.md](resource-accounting-v0.2.md) (resource categories, perspectives, task-constrained optimization, avoided vs relocated computation).
+
 Primary criterion: performance-constrained total resource cost over a common operating horizon. Compare equal service, error distribution, throughput, response deadlines, reliability and availability.
 
 Partition energy at a declared physical boundary into encoding/sensing, reservoir dynamics, memory, communication, adaptation, verification, maintenance/calibration, actuation and shared infrastructure. Include idle, power conversion and cooling when relevant. Avoid double-counting components that perform several functions; measure total supply energy first and allocate subcategories second.

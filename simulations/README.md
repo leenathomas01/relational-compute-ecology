@@ -1,5 +1,11 @@
 # Simulation workbench
 
+> **v0.2.0 checkpoint (2026-12-11).** The first numerical programme — G1 and the nine modules below — is complete.
+> A single summary of all ten modules (questions, preregistration and results commits, comparators, outcomes, verdicts,
+> errata and reproduction) is in [research/FIRST_NUMERICAL_PROGRAMME.md](../research/FIRST_NUMERICAL_PROGRAMME.md);
+> known methodological issues are indexed in [research/AUDIT_REGISTER.md](../research/AUDIT_REGISTER.md). Each module
+> keeps its own README with reproduction commands. Nothing in this directory is a physical or energy result.
+
 **Status (2026-12-08): a first reproducible numerical model for gate G1 is implemented,
 tested and executed.** It is a digital toy model of hypothetical dynamics. It contains no
 physical performance data, it is not validated against hardware, and nothing it computes is
